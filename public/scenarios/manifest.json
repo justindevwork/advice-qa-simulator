@@ -1,0 +1,94 @@
+{
+  "manifestVersion": "1.0.0",
+  "appTitle": "AU Paraplanning Pre-Vet QA Simulator",
+  "schemaVersion": "1.0",
+  "lastReviewedDate": "2026-12-14",
+  "nextScheduledRegulatoryCheck": "2027-03-20",
+  "canonicalFlawCategories": [
+    "Superannuation Caps & Legislation",
+    "Replacement of Product & Insurance Loss (s947D)",
+    "Taxation & Capital Gains (CGT)",
+    "Centrelink & Social Security",
+    "Cashflow, Liquidity & Modelling",
+    "Risk Profile & Asset Allocation",
+    "Fee Reconciliation & Disclosure"
+  ],
+  "scenarios": [
+    {
+      "id": "case-01",
+      "file": "case-01.json",
+      "title": "Level 1 Foundational — Mid-Career Accumulators (Daniel & Priya Mercer)",
+      "difficulty": "Level 1 — Foundational",
+      "targetExperience": "3–4 months FP Admin / Junior Paraplanner",
+      "domains": [
+        "Superannuation",
+        "Non-Super Investments",
+        "Cashflow & Budgeting"
+      ],
+      "regulatoryBaseline": "FY2026–27 (ATO caps eff. 1 July 2026; ASIC Financial Advice Update Sept 2026; Corporations Act 2001 s961B & s947D)",
+      "reviewDueDate": "2027-07-01",
+      "passThresholdPct": 80,
+      "clauseCount": 15,
+      "flawCount": 5,
+      "status": "active",
+      "version": "1.0.0"
+    },
+    {
+      "id": "case-02",
+      "file": "case-02.json",
+      "title": "Level 2 Intermediate — Pre-Retirement & Age Pension Transition (Alex & Sam Mercer)",
+      "difficulty": "Level 2 — Intermediate",
+      "targetExperience": "1+ year experience (Junior Paraplanner / Experienced FP Admin)",
+      "domains": [
+        "Superannuation",
+        "Non-Super Investments",
+        "Retirement & Centrelink",
+        "Cashflow & Budgeting"
+      ],
+      "regulatoryBaseline": "FY2026–27 (ATO Super Caps eff. 1 July 2026; Services Australia Age Pension eff. 20 Sept 2026; Corporations Act 2001 s961B & s947D; ASIC RG 175 & Sept 2026 Financial Advice Update)",
+      "reviewDueDate": "2027-03-20",
+      "passThresholdPct": 80,
+      "clauseCount": 15,
+      "flawCount": 5,
+      "status": "active",
+      "version": "1.0.0"
+    },
+    {
+      "id": "case-03-ai-qa",
+      "file": null,
+      "title": "Level 3 Expansion — AI-Assisted Paraplanning & Governance QA (Coming in v1.1)",
+      "difficulty": "Level 3 — Advanced",
+      "targetExperience": "Experienced Paraplanner / QA Reviewer",
+      "domains": [
+        "AI Governance & Privacy",
+        "Superannuation",
+        "Compliance & Disclosures"
+      ],
+      "regulatoryBaseline": "Planned v1.1 (Privacy Act Dec 2026 ADM transparency, ASIC REP 798 / INFO 292)",
+      "reviewDueDate": "2027-07-01",
+      "passThresholdPct": 80,
+      "clauseCount": 15,
+      "flawCount": 5,
+      "status": "coming_soon",
+      "version": "1.1.0-planned"
+    },
+    {
+      "id": "case-00-fy2526-legacy",
+      "file": "case-00-fy2526-legacy.json",
+      "title": "Archived Legacy Baseline — FY2025–26 Super & Cashflow (Retired)",
+      "difficulty": "Level 1 — Foundational",
+      "targetExperience": "3–4 months FP Admin / Junior Paraplanner",
+      "domains": [
+        "Superannuation",
+        "Cashflow & Budgeting"
+      ],
+      "regulatoryBaseline": "FY2025–26 (Superseded by 1 July 2026 ATO caps — retained for archive-handling QA)",
+      "reviewDueDate": "2026-07-01",
+      "passThresholdPct": 80,
+      "clauseCount": 15,
+      "flawCount": 5,
+      "status": "archived",
+      "version": "0.9.0"
+    }
+  ]
+}

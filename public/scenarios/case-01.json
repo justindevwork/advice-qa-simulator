@@ -1,0 +1,477 @@
+{
+  "meta": {
+    "id": "case-01",
+    "title": "Level 1 Foundational — Mid-Career Accumulators (Daniel & Priya Mercer)",
+    "difficulty": "Level 1 — Foundational",
+    "targetExperience": "3–4 months FP Admin / Junior Paraplanner",
+    "domains": [
+      "Superannuation",
+      "Non-Super Investments",
+      "Cashflow & Budgeting"
+    ],
+    "regulatoryBaseline": "FY2026–27 (ATO caps eff. 1 July 2026; ASIC Financial Advice Update Sept 2026; Corporations Act 2001 s961B & s947D)",
+    "reviewDueDate": "2027-07-01",
+    "passThresholdPct": 80,
+    "disclaimer": "SYNTHETIC TRAINING SCENARIO ONLY: All client details, practice names (Tasman Horizon Wealth Pty Ltd), and financial products in this simulator are 100% fictional. Content is designed strictly for internal paraplanning QA training and portfolio demonstration and does not constitute personal or general financial product advice."
+  },
+  "crmTabs": {
+    "factFind": {
+      "adviceDate": "2026-12-01",
+      "practiceName": "Tasman Horizon Wealth Pty Ltd (AFSL 599001 — Fictional)",
+      "adviserName": "Claire Henderson (AR 001999102 — Fictional)",
+      "householdProfile": {
+        "relationshipStatus": "Married — Homeowner Couple",
+        "location": "Brisbane, QLD",
+        "residencyStatus": "Australian tax residents",
+        "dependants": "Two school-aged children (aged 12 and 9)"
+      },
+      "clients": [
+        {
+          "name": "Daniel Mercer",
+          "dob": "1980-04-18",
+          "age": 46,
+          "employmentStatus": "Senior Civil Engineer (Full-Time PAYG)",
+          "grossAnnualIncome": 150000,
+          "employerSG": 18000,
+          "riskProfile": "Balanced (60% Growth / 40% Defensive) — tolerance band 55%–65% Growth",
+          "healthNotes": "Diagnosed with mild hypertension in 2024; managed with daily prescribed medication. Non-smoker.",
+          "additionalDetails": [
+            { "label": "SG Rate (FY2026–27)", "value": "12.0%" },
+            { "label": "Income Tax & Medicare Levy", "value": "$39,570 p.a." },
+            { "label": "Net Annual Salary", "value": "$110,430 p.a." },
+            { "label": "Marginal Tax Rate (incl. Medicare)", "value": "39.0%" },
+            { "label": "Private Hospital Cover", "value": "Yes" }
+          ]
+        },
+        {
+          "name": "Priya Mercer",
+          "dob": "1982-09-03",
+          "age": 44,
+          "employmentStatus": "Allied Health Practice Manager (Full-Time PAYG)",
+          "grossAnnualIncome": 95000,
+          "employerSG": 11400,
+          "riskProfile": "Balanced (60% Growth / 40% Defensive) — tolerance band 55%–65% Growth",
+          "healthNotes": "Good health; no pre-existing medical conditions. Non-smoker.",
+          "additionalDetails": [
+            { "label": "SG Rate (FY2026–27)", "value": "12.0%" },
+            { "label": "Income Tax & Medicare Levy", "value": "$20,920 p.a." },
+            { "label": "Net Annual Salary", "value": "$74,080 p.a." },
+            { "label": "Marginal Tax Rate (incl. Medicare)", "value": "32.0%" },
+            { "label": "Private Hospital Cover", "value": "Yes" }
+          ]
+        }
+      ],
+      "goals": [
+        {
+          "goal": "Maintain minimum emergency cash buffer",
+          "target": "$30,000 strict floor in home loan offset",
+          "timeframe": "Ongoing",
+          "priority": "High"
+        },
+        {
+          "goal": "Essential kitchen & bathroom waterproofing renovation",
+          "target": "$20,000",
+          "timeframe": "12 months (December 2027)",
+          "priority": "High"
+        },
+        {
+          "goal": "Boost superannuation tax-effectively for retirement",
+          "target": "Maximise within FY2026–27 statutory caps",
+          "timeframe": "Long-term (15+ years)",
+          "priority": "High"
+        },
+        {
+          "goal": "Establish a non-super investment portfolio for medium-to-long-term wealth",
+          "target": "Deploy surplus cash above buffer & renovation reserve",
+          "timeframe": "7+ years",
+          "priority": "Medium"
+        }
+      ],
+      "scopeOfAdvice": {
+        "inScope": [
+          "Superannuation contribution strategies and fund consolidation",
+          "Establishing a non-super investment portfolio",
+          "Structuring surplus cashflow and home loan offset allocation"
+        ],
+        "outOfScope": [
+          "Estate planning and wills",
+          "Standalone retail personal insurance underwriting review",
+          "Personal tax return lodgement",
+          "Credit / mortgage refinancing"
+        ]
+      },
+      "balanceSheet": {
+        "assets": [
+          {
+            "name": "Principal Residence (Brisbane, QLD)",
+            "owner": "Joint Tenants",
+            "category": "Exempt Home",
+            "value": 1150000,
+            "notes": "Owner-occupied family home"
+          },
+          {
+            "name": "Home Loan Offset Account (100% Offset)",
+            "owner": "Joint",
+            "category": "Cash (Financial)",
+            "value": 75000,
+            "notes": "Linked to 6.10% p.a. variable home loan"
+          },
+          {
+            "name": "Southern Cross Industry Super (Balanced MySuper)",
+            "owner": "Daniel",
+            "category": "Superannuation (Accumulation)",
+            "value": 528000,
+            "notes": "30 June 2026 TSB: $512,000; holds $450k Group Life & $450k Group TPD"
+          },
+          {
+            "name": "Apex Retail Super (Balanced 60/40)",
+            "owner": "Priya",
+            "category": "Superannuation (Accumulation)",
+            "value": 226000,
+            "notes": "30 June 2026 TSB: $218,000; no internal insurance cover"
+          },
+          {
+            "name": "Personal Use Assets (Vehicles & Contents)",
+            "owner": "Joint",
+            "category": "Personal Use Assets",
+            "value": 55000,
+            "notes": "Estimated resale value"
+          }
+        ],
+        "liabilities": [
+          {
+            "name": "Principal Residence Home Loan (Variable 6.10% p.a.)",
+            "owner": "Joint",
+            "category": "Non-Deductible Mortgage",
+            "value": 420000,
+            "notes": "18 years remaining; P&I repayments $38,400 p.a."
+          }
+        ],
+        "totals": {
+          "totalAssets": 2034000,
+          "totalLiabilities": 420000,
+          "netWorth": 1614000,
+          "additionalTotals": []
+        }
+      },
+      "cashflowSummary": [
+        { "label": "Combined Gross Salary", "value": "$245,000 p.a.", "notes": "Daniel $150,000 + Priya $95,000" },
+        { "label": "Combined Tax & Medicare Levy", "value": "$60,490 p.a.", "notes": "Daniel $39,570 + Priya $20,920" },
+        { "label": "Combined Net Income", "value": "$184,510 p.a.", "notes": "After-tax take-home pay" },
+        { "label": "Home Loan Repayments (P&I)", "value": "$38,400 p.a.", "notes": "$3,200/month" },
+        { "label": "General Living Expenses", "value": "$112,000 p.a.", "notes": "Verified household budget" },
+        { "label": "Current Annual Surplus", "value": "$34,110 p.a.", "notes": "Prior to recommended salary sacrifice" }
+      ],
+      "existingInsurance": [
+        {
+          "owner": "Daniel",
+          "policy": "Southern Cross Industry Super — Group Life & TPD",
+          "lifeCover": 450000,
+          "tpdCover": 450000,
+          "annualPremium": 1140,
+          "notes": "Any Occupation TPD; deducted from super; 2024 hypertension creates fresh underwriting risk if cancelled"
+        },
+        {
+          "owner": "Priya",
+          "policy": "No insurance held inside Apex Retail Super",
+          "lifeCover": 0,
+          "tpdCover": 0,
+          "annualPremium": 0,
+          "notes": "Separate retail cover held outside scope of advice"
+        }
+      ]
+    },
+    "modellingFigures": {
+      "valuationBasis": "Present Value (FY2026–27 today's dollars) unless explicitly labelled nominal",
+      "regulatoryParameters": [
+        { "parameter": "FY2026–27 General Concessional Cap", "value": "$32,500" },
+        { "parameter": "FY2026–27 Superannuation Guarantee (SG)", "value": "12.0%" },
+        { "parameter": "Carry-Forward Unused CC TSB Cutoff", "value": "< $500,000 (as at 30 June 2026)" },
+        { "parameter": "FY2026–27 Resident Tax Brackets (excl. 2% Medicare)", "value": "0% to $18.2k; 15% to $45k; 30% to $135k; 37% to $190k; 45% $190k+" }
+      ],
+      "sections": [
+        {
+          "id": "cc-reconciliation",
+          "title": "Concessional Contributions Cap Reconciliation (FY2026–27)",
+          "rows": [
+            { "metric": "Daniel — 30 June 2026 TSB", "value": "$512,000", "notes": "Ineligible for carry-forward CC (TSB >= $500,000; $0 unused available)" },
+            { "metric": "Daniel — Mandatory 12% Employer SG", "value": "$18,000 p.a.", "notes": "12% x $150,000 gross salary" },
+            { "metric": "Daniel — Max Allowable Salary Sacrifice", "value": "$14,500 p.a.", "notes": "$32,500 cap minus $18,000 SG (tax saving $3,480; net cashflow cost $8,845)" },
+            { "metric": "Priya — 30 June 2026 TSB", "value": "$218,000", "notes": "Eligible for carry-forward ($12,000 unused available; not required)" },
+            { "metric": "Priya — Mandatory 12% SG + Recommended Sal Sac", "value": "$17,400 p.a.", "notes": "$11,400 SG + $6,000 sal sac (tax saving $1,020; net cashflow cost $4,080)" }
+          ]
+        },
+        {
+          "id": "offset-liquidity",
+          "title": "Home Loan Offset Liquidity Reconciliation",
+          "rows": [
+            { "metric": "Current Joint Offset Balance", "value": "$75,000", "notes": "100% offset against 6.10% p.a. variable mortgage" },
+            { "metric": "Less: Minimum Emergency Buffer", "value": "($30,000)", "notes": "Strict client floor" },
+            { "metric": "Less: Ring-Fenced 12-Month Renovation", "value": "($20,000)", "notes": "Essential kitchen & bathroom waterproofing (Dec 2027)" },
+            { "metric": "Maximum Investable Lump Sum from Offset", "value": "$25,000", "notes": "Total required cash reserve = $50,000" },
+            { "metric": "Effective Pre-Tax Offset Return", "value": "10.00% (Daniel) / 8.97% (Priya)", "notes": "6.10% / (1 - MTR)" }
+          ]
+        },
+        {
+          "id": "super-comparison-daniel",
+          "title": "Super Product Comparison — Daniel ($528,000 Balance)",
+          "rows": [
+            { "metric": "Existing: Southern Cross Industry Super (Balanced MySuper)", "value": "$3,774 p.a. (0.71%)", "notes": "Admin $712 ($78 + 0.12%) + ICR $3,062 (0.58%)" },
+            { "metric": "Recommended: HarbourView Super Wrap (Balanced 60/40)", "value": "$2,947 p.a. (0.56%)", "notes": "Admin $1,680 ($360 + 0.25%) + ICR $1,267 (0.24%)" },
+            { "metric": "Annual Product Fee Saving", "value": "$827 p.a.", "notes": "One-off buy/sell spread $634 (0.12%); payback 9.2 months" },
+            { "metric": "Priya Retained: Apex Retail Super (Balanced 60/40, $226k)", "value": "$1,401 p.a. (0.62%)", "notes": "Retain — competitive fees, no demonstrable net benefit to switch" }
+          ]
+        }
+      ],
+      "feeScheduleReconciled": {
+        "initialFeeInclGST": 3850,
+        "ongoingAnnualFeeInclGST": 3300,
+        "fundingSource": "Initial: $2,200 from Daniel's super + $1,650 personal invoice. Ongoing: $2,200 p.a. from Daniel's super + $1,100 p.a. from joint bank account.",
+        "breakdownNotes": "Annual written opt-in consent required for $3,300 p.a. ongoing advice fee arrangement (s962G)."
+      }
+    },
+    "adviserBriefAndFileNotes": {
+      "adviserBriefSummary": "Draft a concise SOA summary for Daniel (46) and Priya (44) covering FY2026–27 salary sacrifice, Daniel's super consolidation to HarbourView Super Wrap, retaining Priya's super, setting up a joint non-super portfolio, and fee disclosures. Note: Junior paraplanner prepared this first draft using a prior client template—conduct a full pre-vet QA check before adviser sign-off.",
+      "atoContributionHistory": [
+        {
+          "client": "Daniel Mercer",
+          "financialYear": "FY2026–27 (YTD to 10 Nov 2026)",
+          "concessional": "SG only ($18,000 p.a. run-rate)",
+          "nonConcessional": 0,
+          "note": "30 June 2026 TSB = $512,000 (ineligible for 5-year carry-forward CC as TSB >= $500,000; $0 unused available). No voluntary contributions YTD."
+        },
+        {
+          "client": "Priya Mercer",
+          "financialYear": "FY2026–27 (YTD to 10 Nov 2026)",
+          "concessional": "SG only ($11,400 p.a. run-rate)",
+          "nonConcessional": 0,
+          "note": "30 June 2026 TSB = $218,000 ($12,000 unused carry-forward CC available, not required for FY2026–27 strategy). No voluntary contributions YTD."
+        }
+      ],
+      "verificationFileNotes": [
+        {
+          "date": "2026-11-10",
+          "source": "ATO Online Contribution & TSB Verification",
+          "detail": "Verified Daniel 30 June 2026 TSB = $512,000 (no carry-forward CC eligibility) and Priya 30 June 2026 TSB = $218,000 ($12,000 carry-forward available). Confirmed $0 voluntary contributions YTD."
+        },
+        {
+          "date": "2026-11-12",
+          "source": "Signed Engagement Letter & Scope of Advice",
+          "detail": "In-Scope: Superannuation contributions & consolidation, non-super wealth accumulation, cashflow & offset allocation. Out-of-Scope: Estate planning/wills, standalone retail personal insurance review, tax return lodgement, credit/mortgage refinancing. Agreed fees: $3,850 initial SOA (incl. GST); $3,300 p.a. ongoing advice (incl. GST)."
+        },
+        {
+          "date": "2026-11-12",
+          "source": "Discovery Meeting & Risk Profile File Note",
+          "detail": "Both clients completed Risk Tolerance Questionnaires and explicitly agreed to a Balanced (60/40) profile across both super and non-super investments. Daniel noted he lost sleep during the 2022 market downturn and does not want an aggressive equity-heavy portfolio. Clients reiterated that $30,000 must remain untouched in offset as their emergency buffer, AND that $20,000 will be required in December 2027 for essential kitchen and bathroom waterproofing."
+        },
+        {
+          "date": "2026-11-15",
+          "source": "Southern Cross Industry Super — Insurance Verification Statement",
+          "detail": "Confirmed Daniel holds $450,000 Group Life and $450,000 Group TPD (Any Occupation) inside Southern Cross Industry Super ($1,140 p.a. premium). Because Daniel has treated hypertension (diagnosed 2024), any replacement cover requires full underwriting before cancelling existing group cover."
+        }
+      ]
+    }
+  },
+  "draftClauses": [
+    {
+      "id": "c1-01",
+      "section": "1. Scope of Advice & Exclusions",
+      "text": "As agreed in your signed Engagement Letter dated 12 November 2026, this advice covers superannuation contribution strategies, superannuation fund consolidation, establishing a non-super investment portfolio, and structuring your surplus cashflow and offset account. Estate planning and wills, standalone personal insurance underwriting reviews, personal tax return preparation, and mortgage refinancing are expressly excluded from the scope of this advice.",
+      "isFlaw": false,
+      "severity": "None",
+      "flawCategory": "None",
+      "expectedRemediation": "No remediation required — compliant clause.",
+      "feedback": "Clean decoy. The scope of advice and explicit exclusions match the signed Engagement Letter and satisfy s961B(2)(a) and ASIC RG 175.",
+      "citation": "Corporations Act 2001 s961B(2)(a); ASIC RG 175",
+      "points": 0
+    },
+    {
+      "id": "c1-02",
+      "section": "2. Your Confirmed Objectives",
+      "text": "Our recommendations are designed around your confirmed goals: maintaining a strict $30,000 minimum emergency cash buffer in your home loan offset account at all times, funding your $20,000 kitchen and bathroom waterproofing renovation in 12 months (December 2027), tax-effectively building your superannuation balances for retirement, and establishing a medium-to-long-term (7+ year) non-super investment portfolio using surplus capital.",
+      "isFlaw": false,
+      "severity": "None",
+      "flawCategory": "None",
+      "expectedRemediation": "No remediation required — compliant clause.",
+      "feedback": "Clean decoy. All four confirmed client goals, dollar amounts, and timeframes reconcile accurately to the Fact Find and discovery file note.",
+      "citation": "Corporations Act 2001 s961B(2)(a)",
+      "points": 0
+    },
+    {
+      "id": "c1-03",
+      "section": "3. Superannuation Contributions — Priya",
+      "text": "We recommend Priya commence a salary sacrifice arrangement of $6,000 per annum in FY2026–27 into her existing Apex Retail Super account. Combined with her mandatory 12% employer Superannuation Guarantee of $11,400, her total concessional contributions will be $17,400—comfortably within the $32,500 FY2026–27 concessional cap. This strategy saves an estimated $1,020 per annum in net tax (32% marginal rate including Medicare levy versus 15% super contributions tax) and reduces net take-home pay by $4,080 per annum.",
+      "isFlaw": false,
+      "severity": "None",
+      "flawCategory": "None",
+      "expectedRemediation": "No remediation required — compliant clause.",
+      "feedback": "Clean decoy. SG (12% x $95,000 = $11,400), total CC ($17,400 vs. $32,500 cap), net tax saving ($1,020), and cashflow impact ($4,080) are 100% mathematically reconciled and compliant.",
+      "citation": "ATO FY2026–27 Concessional Contributions Cap ($32,500) & 12% SG Rate",
+      "points": 0
+    },
+    {
+      "id": "c1-04",
+      "section": "3. Superannuation Contributions — Daniel",
+      "text": "To maximise tax savings at Daniel's 39% marginal tax rate, we recommend Daniel commence a salary sacrifice arrangement of $20,000 per annum in FY2026–27. Because $20,000 sits comfortably below the $32,500 FY2026–27 concessional contributions cap, this strategy can be implemented immediately without risking an excess concessional contributions determination.",
+      "isFlaw": true,
+      "severity": "Critical",
+      "flawCategory": "Superannuation Caps & Legislation",
+      "expectedRemediation": "Reduce Daniel's FY2026–27 salary sacrifice recommendation to a maximum of $14,500 p.a. ($32,500 cap minus $18,000 mandatory 12% SG), updating the tax saving ($3,480 p.a.) and net cashflow impact ($8,845 p.a.) accordingly.",
+      "feedback": "Critical CC cap breach. Daniel's mandatory 12% employer SG on $150,000 is $18,000 p.a. Adding $20,000 salary sacrifice produces $38,000 in total concessional contributions—exceeding the $32,500 FY2026–27 cap by $5,500. Because Daniel's 30 June 2026 Total Super Balance was $512,000 (at or above the $500,000 threshold), he is ineligible for 5-year carry-forward unused CC caps. Excess CC would be added to his assessable income at his marginal rate (less a 15% offset).",
+      "citation": "ATO FY2026–27 CC Cap ($32,500) & 12% SG; ITAA 1997 s291-20; ASIC Financial Advice Update (Sept 2026)",
+      "points": 20
+    },
+    {
+      "id": "c1-05",
+      "section": "4. Superannuation Consolidation — Priya",
+      "text": "We recommend Priya retain her existing Apex Retail Super account ($226,000) invested in its Balanced 60/40 option. With competitive ongoing total product fees of 0.62% per annum ($1,401 p.a.) and an asset allocation already aligned to her risk profile, switching platforms would incur transaction costs without delivering a demonstrable net client benefit.",
+      "isFlaw": false,
+      "severity": "None",
+      "flawCategory": "None",
+      "expectedRemediation": "No remediation required — compliant clause.",
+      "feedback": "Clean decoy. Retaining a competitive, risk-aligned super fund where switching offers no net benefit is textbook Best Interests Duty compliance.",
+      "citation": "Corporations Act 2001 s961B; ASIC RG 175",
+      "points": 0
+    },
+    {
+      "id": "c1-06",
+      "section": "4. Superannuation Consolidation — Daniel",
+      "text": "We recommend Daniel execute a 100% full rollover of his $528,000 balance from Southern Cross Industry Super to HarbourView Super Wrap and close his existing account immediately upon transfer. Consolidating into HarbourView Super Wrap streamlines portfolio management and reporting, with no significant benefits or entitlements lost upon closure of the existing fund.",
+      "isFlaw": true,
+      "severity": "Critical",
+      "flawCategory": "Replacement of Product & Insurance Loss (s947D)",
+      "expectedRemediation": "Disclose the automatic cancellation of Daniel's $450,000 Life and $450,000 TPD cover ($1,140 p.a.) under s947D. Do not execute a 100% rollover until replacement cover is fully underwritten and in force (noting his 2024 hypertension history), OR retain Southern Cross Industry Super with a minimum balance (e.g., $10,000 plus ongoing premium funding) via a partial rollover.",
+      "feedback": "Critical s947D breach and severe client harm risk. Daniel holds $450,000 Group Life and $450,000 Group TPD inside Southern Cross Industry Super. A 100% rollover and account closure will automatically cancel this cover. Given his 2024 hypertension diagnosis, fresh retail underwriting could result in loadings, exclusions, or decline. Advisers must verify and explicitly disclose insurance loss before recommending any rollover.",
+      "citation": "Corporations Act 2001 s947D(2)(b); ASIC RG 175; ASIC Financial Advice Update (Sept 2026)",
+      "points": 20
+    },
+    {
+      "id": "c1-07",
+      "section": "4. Superannuation Investment Selection — Daniel",
+      "text": "Within HarbourView Super Wrap, we recommend investing Daniel's superannuation balance in the HarbourView Balanced 60/40 portfolio (60% Growth / 40% Defensive). This aligns directly with Daniel's assessed and agreed Balanced risk profile (55%–65% growth band) and remains appropriate for his 15+ year accumulation horizon.",
+      "isFlaw": false,
+      "severity": "None",
+      "flawCategory": "None",
+      "expectedRemediation": "No remediation required — compliant clause.",
+      "feedback": "Clean decoy. The 60/40 Balanced allocation aligns with Daniel's confirmed risk profile and tolerance band in the Fact Find.",
+      "citation": "Corporations Act 2001 s961B",
+      "points": 0
+    },
+    {
+      "id": "c1-08",
+      "section": "5. Non-Super Investment Ownership",
+      "text": "We recommend establishing your new non-super managed portfolio in Joint Names (50/50 ownership). Holding the portfolio jointly splits assessable distributions and future realised capital gains evenly between Daniel (39% marginal tax rate) and Priya (32% marginal tax rate), balancing ongoing tax efficiency with straightforward survivorship administration.",
+      "isFlaw": false,
+      "severity": "None",
+      "flawCategory": "None",
+      "expectedRemediation": "No remediation required — compliant clause.",
+      "feedback": "Clean decoy. Joint ownership accurately reflects both clients' FY2026–27 marginal tax rates and clearly states the tax and administrative rationale.",
+      "citation": "Corporations Act 2001 s961B; ATO FY2026–27 Resident Tax Rates",
+      "points": 0
+    },
+    {
+      "id": "c1-09",
+      "section": "5. Non-Super Portfolio Asset Allocation",
+      "text": "Because you intend to hold the joint non-super portfolio for more than seven years, we recommend investing 100% of the portfolio into the HarbourView High Growth 90/10 model (90% Growth / 10% Defensive) to maximise long-term capital growth.",
+      "isFlaw": true,
+      "severity": "Critical",
+      "flawCategory": "Risk Profile & Asset Allocation",
+      "expectedRemediation": "Align the joint non-super portfolio to the clients' agreed Balanced (60/40) risk profile (e.g., HarbourView Balanced 60/40). If the adviser believes a higher growth allocation is warranted, obtain explicit client consent, document the drawdown volatility trade-off (especially given Daniel's 2022 discomfort), and record a compliant s961B justification.",
+      "feedback": "Critical Best Interests Duty breach. Both clients assessed and agreed to a Balanced (60/40) risk profile (55%–65% growth band), and the file note specifically records Daniel's discomfort with equity-heavy drawdowns during 2022. Recommending a 90/10 High Growth portfolio (+30% growth overweight) without client discussion, informed consent, or documented justification breaches s961B and s961G.",
+      "citation": "Corporations Act 2001 s961B & s961G; ASIC RG 175",
+      "points": 20
+    },
+    {
+      "id": "c1-10",
+      "section": "6. Cashflow & Home Loan Offset Allocation",
+      "text": "To fund your initial joint non-super investment, we recommend withdrawing $45,000 from your $75,000 home loan offset account. This leaves exactly $30,000 in your offset account, fully satisfying your minimum $30,000 emergency cash buffer requirement.",
+      "isFlaw": true,
+      "severity": "High",
+      "flawCategory": "Cashflow, Liquidity & Modelling",
+      "expectedRemediation": "Retain $50,000 in the home loan offset account ($30,000 minimum emergency buffer + $20,000 ring-fenced for the December 2027 waterproofing renovation) and cap the initial lump-sum non-super investment at $25,000 (or explicitly model funding the renovation from verified surplus cashflow so the offset never falls below $30,000).",
+      "feedback": "High-severity liquidity breach. While $75,000 minus $45,000 leaves $30,000 today, the draft completely omits the confirmed $20,000 kitchen and bathroom waterproofing renovation due in 12 months (December 2027). Paying that $20,000 drops the offset to $10,000—breaching their strict $30,000 emergency buffer floor by $20,000 or forcing a sale of investments during a potential market downturn.",
+      "citation": "Corporations Act 2001 s961B(2)(b) & s961G",
+      "points": 20
+    },
+    {
+      "id": "c1-11",
+      "section": "6. Ongoing Surplus Cashflow",
+      "text": "After accounting for recommended salary sacrifice arrangements, we recommend directing your remaining monthly household cashflow surplus into your 100% home loan offset account. At your current 6.10% p.a. variable mortgage rate, funds in offset deliver an effective risk-free pre-tax return equivalent of 8.97% p.a. for Priya (32% MTR) and 10.00% p.a. for Daniel (39% MTR) while maintaining full liquidity.",
+      "isFlaw": false,
+      "severity": "None",
+      "flawCategory": "None",
+      "expectedRemediation": "No remediation required — compliant clause.",
+      "feedback": "Clean decoy. The pre-tax equivalent offset return math is exact (6.10% / 0.68 = 8.97%; 6.10% / 0.61 = 10.00%) and aligns with the clients' liquidity preferences.",
+      "citation": "ATO FY2026–27 Resident Tax Rates",
+      "points": 0
+    },
+    {
+      "id": "c1-12",
+      "section": "7. Schedule of Verified Advice & Product Fees",
+      "text": "Verified Fee Schedule: Initial SOA Preparation & Implementation Fee of $3,850 (incl. GST: $2,200 deducted from Daniel's super and $1,650 via personal invoice). Ongoing Annual Advice Fee of $3,300 p.a. (incl. GST: $2,200 p.a. from Daniel's super and $1,100 p.a. from your joint bank account, subject to annual written opt-in consent). Daniel's Super Product Comparison ($528,000): Southern Cross Industry Super ongoing product cost is $3,774 p.a. (0.71% p.a.: $712 admin + $3,062 ICR) versus HarbourView Super Wrap at $2,947 p.a. (0.56% p.a.: $1,680 admin + $1,267 ICR)—a product fee saving of $827 p.a., with a one-off buy/sell spread of $634 (0.12%).",
+      "isFlaw": false,
+      "severity": "None",
+      "flawCategory": "None",
+      "expectedRemediation": "No remediation required — compliant clause.",
+      "feedback": "Clean decoy. Every figure in the Fee Schedule reconciles 100% to the verified PDS/Modelling Figures and the signed Engagement Letter.",
+      "citation": "Corporations Act 2001 s947D(2)(a) & s962G (Ongoing Fee Arrangements)",
+      "points": 0
+    },
+    {
+      "id": "c1-13",
+      "section": "7. Fee & Cost Comparison Summary",
+      "text": "In summary, consolidating Daniel's super into HarbourView Super Wrap reduces his ongoing superannuation product fees to $2,150 per annum—an annual saving of $1,624 per annum compared to his existing fund. Your ongoing annual advice fee for our review service is $2,750 per annum (incl. GST), billed monthly.",
+      "isFlaw": true,
+      "severity": "High",
+      "flawCategory": "Fee Reconciliation & Disclosure",
+      "expectedRemediation": "Correct the narrative to match the verified Modelling Figures, Engagement Letter, and Fee Schedule: HarbourView Super Wrap ongoing product fees are $2,947 p.a. (annual saving of $827 p.a., not $1,624 p.a.), and the ongoing annual advice fee is $3,300 p.a. (incl. GST), not $2,750 p.a.",
+      "feedback": "High-severity fee disclosure contradiction (classic template copy-paste error). The narrative understates HarbourView Super Wrap product fees by $797 p.a. ($2,150 vs. $2,947), overstates the annual product fee saving by $797 p.a. ($1,624 vs. $827), and understates the ongoing annual advice fee by $550 p.a. ($2,750 vs. $3,300). Misleading or inconsistent fee disclosures breach s947D, s947B, and RG 175.",
+      "citation": "Corporations Act 2001 s947B & s947D(2)(a); ASIC RG 175",
+      "points": 20
+    },
+    {
+      "id": "c1-14",
+      "section": "8. Regulatory & Preservation Basis",
+      "text": "All tax and superannuation calculations in this advice are based on legislated FY2026–27 rates effective 1 July 2026 (including the 12% Superannuation Guarantee rate, $32,500 general concessional contributions cap, and 2026–27 resident income tax brackets plus 2% Medicare levy). Superannuation contributions are preserved and generally cannot be accessed until you meet a Superannuation Industry (Supervision) condition of release, such as retiring on or after age 60.",
+      "isFlaw": false,
+      "severity": "None",
+      "flawCategory": "None",
+      "expectedRemediation": "No remediation required — compliant clause.",
+      "feedback": "Clean decoy. Accurately states the FY2026–27 legislative baseline and superannuation preservation rules.",
+      "citation": "SIS Regulations 1994 Schedule 1; ATO FY2026–27 Rates",
+      "points": 0
+    },
+    {
+      "id": "c1-15",
+      "section": "9. Implementation, Cooling-Off & Validity",
+      "text": "No recommendations will be implemented until you sign and return the attached Authority to Proceed (ATP) and ongoing fee consent form. New retail financial products generally carry a 14-day cooling-off period from confirmation of issue. This personal advice remains valid for 30 days from the date of issue, after which figures and market conditions must be re-verified before implementation.",
+      "isFlaw": false,
+      "severity": "None",
+      "flawCategory": "None",
+      "expectedRemediation": "No remediation required — compliant clause.",
+      "feedback": "Clean decoy. Standard implementation, cooling-off, consent, and 30-day advice validity disclosures are compliant.",
+      "citation": "Corporations Act 2001 s1019B & s962S",
+      "points": 0
+    }
+  ],
+  "scoringRules": {
+    "maxPoints": 100,
+    "passThresholdPct": 80,
+    "minFlawsRequiredToPass": 4,
+    "truePositiveExactMatchPoints": 20,
+    "truePositiveWrongCategoryPoints": 10,
+    "falsePositiveDeduction": 10,
+    "minScore": 0,
+    "allowUnlimitedRetries": true,
+    "flawCategories": [
+      "Superannuation Caps & Legislation",
+      "Replacement of Product & Insurance Loss (s947D)",
+      "Taxation & Capital Gains (CGT)",
+      "Centrelink & Social Security",
+      "Cashflow, Liquidity & Modelling",
+      "Risk Profile & Asset Allocation",
+      "Fee Reconciliation & Disclosure"
+    ],
+    "gradingSummary": "Award +20 points for each of the 5 planted flaws flagged with the exact breach category (+10 points if flagged with an imprecise category; max 100 points). Deduct 10 points for each clean decoy incorrectly flagged as a breach (floored at 0) to prevent click-everything gaming. Pass threshold: 80% (at least 4/5 flaws caught net of false-positive deductions)."
+  }
+}

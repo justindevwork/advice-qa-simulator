@@ -1,0 +1,530 @@
+{
+  "meta": {
+    "id": "case-02",
+    "title": "Level 2 Intermediate — Pre-Retirement & Age Pension Transition (Alex & Sam Mercer)",
+    "difficulty": "Level 2 — Intermediate",
+    "targetExperience": "1+ year experience (Junior Paraplanner / Experienced FP Admin)",
+    "domains": [
+      "Superannuation",
+      "Non-Super Investments",
+      "Retirement & Centrelink",
+      "Cashflow & Budgeting"
+    ],
+    "regulatoryBaseline": "FY2026–27 (ATO Super Caps eff. 1 July 2026; Services Australia Age Pension eff. 20 Sept 2026; Corporations Act 2001 s961B & s947D; ASIC RG 175 & Sept 2026 Financial Advice Update)",
+    "reviewDueDate": "2027-03-20",
+    "passThresholdPct": 80,
+    "disclaimer": "SYNTHETIC TRAINING SCENARIO ONLY: All client details, practice names (Tasman Horizon Wealth Pty Ltd), and financial products in this simulator are 100% fictional. Content is designed strictly for internal paraplanning QA training and portfolio demonstration and does not constitute personal or general financial product advice."
+  },
+  "crmTabs": {
+    "factFind": {
+      "adviceDate": "2026-10-15",
+      "practiceName": "Tasman Horizon Wealth Pty Ltd (AFSL 000999 — Synthetic)",
+      "adviserName": "Claire Holloway, CFP (Synthetic)",
+      "householdProfile": {
+        "relationshipStatus": "Married — Homeowner Couple",
+        "location": "Geelong, VIC",
+        "residencyStatus": "Australian citizens; lifelong residents (meets 10-year Age Pension residency rule)",
+        "dependants": "Two financially independent adult children (ages 35 and 32)"
+      },
+      "clients": [
+        {
+          "name": "Alex Mercer",
+          "dob": "1959-12-10",
+          "age": 66,
+          "employmentStatus": "Permanently retired (ceased employment June 2026; unrestricted non-preserved super access)",
+          "grossAnnualIncome": 0,
+          "employerSG": 0,
+          "riskProfile": "Balanced (50% Growth / 50% Defensive) — signed RPQ dated 2026-10-05",
+          "healthNotes": "Good health; non-smoker.",
+          "additionalDetails": [
+            { "label": "Age Pension Milestone", "value": "Turns 67 on 10 December 2026 (within 13-week claim window)" }
+          ]
+        },
+        {
+          "name": "Sam Mercer",
+          "dob": "1964-04-14",
+          "age": 62,
+          "employmentStatus": "Part-time Medical Practice Coordinator; plans to retire permanently on 30 June 2028 (age 64)",
+          "grossAnnualIncome": 48000,
+          "employerSG": 5760,
+          "riskProfile": "Balanced (50% Growth / 50% Defensive) — signed RPQ dated 2026-10-05",
+          "healthNotes": "Good health; non-smoker.",
+          "additionalDetails": [
+            { "label": "Age Pension Milestone", "value": "Turns 67 on 14 April 2031 (4.5 years away)" },
+            { "label": "SG Rate (FY2026–27)", "value": "12.0% ($5,760 p.a.)" },
+            { "label": "Other Taxable Income (FY2026–27)", "value": "$4,800 estimated interest & fund distributions (MTR 32% incl. Medicare)" }
+          ]
+        }
+      ],
+      "goals": [
+        {
+          "goal": "Transition Alex into a tax-effective retirement income stream and apply for the Age Pension",
+          "target": "Commence ABP and claim Age Pension for 10 December 2026",
+          "timeframe": "Immediate (2 months)",
+          "priority": "High"
+        },
+        {
+          "goal": "Maintain combined retirement living expenses",
+          "target": "$72,000 p.a. (in today's dollars, indexed at CPI)",
+          "timeframe": "Through to at least age 90",
+          "priority": "High"
+        },
+        {
+          "goal": "Maintain accessible emergency cash reserve",
+          "target": "$50,000 minimum liquid cash",
+          "timeframe": "Ongoing",
+          "priority": "High"
+        },
+        {
+          "goal": "Ensure tax-efficient, compliant, best-interests investment and super transitions",
+          "target": "Optimise super caps, CGT, and platform net benefit",
+          "timeframe": "Immediate / Ongoing",
+          "priority": "High"
+        }
+      ],
+      "scopeOfAdvice": {
+        "inScope": [
+          "Superannuation contribution strategy and retirement-phase pension commencement",
+          "Non-super investment portfolio review and asset allocation alignment",
+          "Retirement cashflow and longevity modelling",
+          "Centrelink Age Pension transition strategy for Alex (turning 67 in December 2026)"
+        ],
+        "outOfScope": [
+          "Estate planning (wills, enduring powers of attorney, and binding death benefit nominations — clients manage wills with their solicitor and confirmed out of scope on 2026-10-05)",
+          "Personal risk insurance review (no debt or financial dependants; existing cover verified as nil / no change requested)"
+        ]
+      },
+      "balanceSheet": {
+        "assets": [
+          {
+            "name": "Principal Residence (Geelong, VIC)",
+            "owner": "Joint",
+            "category": "Exempt Home",
+            "value": 950000,
+            "centrelinkAssessable": 0,
+            "notes": "Debt-free (mortgage repaid in 2023)"
+          },
+          {
+            "name": "Household Contents & Two Motor Vehicles",
+            "owner": "Joint",
+            "category": "Personal Use Assets",
+            "value": 35000,
+            "centrelinkAssessable": 35000,
+            "notes": "Second-hand market value estimate; non-financial assessable asset"
+          },
+          {
+            "name": "Bayside Bank Joint Everyday Account",
+            "owner": "Joint",
+            "category": "Cash (Financial)",
+            "value": 15000,
+            "centrelinkAssessable": 15000,
+            "notes": "Working cash float (~0.50% p.a. interest)"
+          },
+          {
+            "name": "Bayside Bank Joint High-Interest Savings Account (HISA)",
+            "owner": "Joint",
+            "category": "Cash (Financial)",
+            "value": 55000,
+            "centrelinkAssessable": 55000,
+            "notes": "Emergency reserve (4.50% p.a. interest); exceeds $50,000 minimum"
+          },
+          {
+            "name": "Bayside Bank Joint Term Deposit",
+            "owner": "Joint",
+            "category": "Cash (Financial)",
+            "value": 230000,
+            "centrelinkAssessable": 230000,
+            "notes": "Matures 30 October 2026; zero CGT on maturity"
+          },
+          {
+            "name": "Meridian Australian Equities Managed Fund (Non-Super)",
+            "owner": "Sam",
+            "category": "Managed Fund (Financial)",
+            "value": 240000,
+            "centrelinkAssessable": 240000,
+            "notes": "Acquired 15 April 2015; verified cost base $120,000; unrealised gross gain $120,000; NOT in-specie transferable"
+          },
+          {
+            "name": "Southern Cross Super — Accumulation (Balanced 50/50)",
+            "owner": "Alex",
+            "category": "Superannuation (Financial)",
+            "value": 410000,
+            "centrelinkAssessable": 410000,
+            "notes": "30 June 2026 TSB: $402,000; $0 insurance cover; supports internal Account-Based Pension at $0 switch cost"
+          },
+          {
+            "name": "Southern Cross Super — Accumulation (Balanced 50/50)",
+            "owner": "Sam",
+            "category": "Superannuation (Exempt — Younger Spouse)",
+            "value": 310000,
+            "centrelinkAssessable": 0,
+            "notes": "30 June 2026 TSB: $303,000; EXEMPT from Centrelink Assets & Income Tests while in Accumulation until Sam turns 67 (April 2031)"
+          }
+        ],
+        "liabilities": [],
+        "totals": {
+          "totalAssets": 2245000,
+          "totalLiabilities": 0,
+          "netWorth": 2245000,
+          "additionalTotals": [
+            { "label": "Base Case Assessable Assets at Alex Age 67", "value": "$985,000" },
+            { "label": "Base Case Deemed Financial Assets at Alex Age 67", "value": "$950,000" }
+          ]
+        }
+      },
+      "cashflowSummary": [
+        { "label": "Sam Gross Part-Time Salary", "value": "$48,000 p.a.", "notes": "Retires 30 June 2028 (age 64); +12% SG ($5,760 p.a.)" },
+        { "label": "Target Retirement Living Expenses", "value": "$72,000 p.a.", "notes": "In today's dollars, indexed at CPI (2.50% p.a.)" },
+        { "label": "Minimum Emergency Cash Reserve", "value": "$50,000", "notes": "Currently $70,000 liquid ($55k HISA + $15k Everyday)" }
+      ],
+      "existingInsurance": [
+        {
+          "owner": "Alex",
+          "policy": "Nil — Verified via Southern Cross Super (2 Oct 2026)",
+          "lifeCover": 0,
+          "tpdCover": 0,
+          "annualPremium": 0,
+          "notes": "Voluntarily cancelled in 2023 after clearing mortgage; no insurance loss on rollover"
+        },
+        {
+          "owner": "Sam",
+          "policy": "Nil — No active policies requiring cancellation or review",
+          "lifeCover": 0,
+          "tpdCover": 0,
+          "annualPremium": 0,
+          "notes": "No debt or financial dependants; risk insurance confirmed out of scope"
+        }
+      ]
+    },
+    "modellingFigures": {
+      "valuationBasis": "Draft retirement projection output is Future Value (Nominal Dollars — NOT discounted to Present Value); audit flag raised",
+      "regulatoryParameters": [
+        { "parameter": "FY2026–27 General Concessional Cap / SG", "value": "$32,500 / 12.0%" },
+        { "parameter": "FY2026–27 Annual NCC / New 3-Yr Bring-Forward", "value": "$130,000 / $390,000 (locked at $360,000 if triggered FY2024–25)" },
+        { "parameter": "FY2026–27 General Transfer Balance Cap", "value": "$2,100,000" },
+        { "parameter": "Age Pension Homeowner Couple (20 Sept 2026)", "value": "$499,000 full / $1,121,000 cut-off ($3.00/fn combined; $1.50/fn single eligible; max $933.00/fn each)" },
+        { "parameter": "Deeming Rates Couple Combined (20 Sept 2026)", "value": "1.75% up to $110,600; 3.75% above $110,600" }
+      ],
+      "sections": [
+        {
+          "id": "super-ncc-summary",
+          "title": "Superannuation Contribution & Bring-Forward Audit",
+          "highlightFlag": "Drafted $230,000 NCC breaches Alex's locked $360,000 bring-forward cap by $30,000",
+          "rows": [
+            { "metric": "Alex — Prior NCC (FY2024–25)", "value": "$160,000", "notes": "Exceeded FY2024–25 $120k cap; triggered 3-yr bring-forward (FY2024–25 to FY2026–27) locked at $360,000" },
+            { "metric": "Alex — FY2025–26 & FY2026–27 YTD NCC", "value": "$0", "notes": "30 June 2026 TSB: $402,000" },
+            { "metric": "Alex — Verified Remaining NCC Space (FY2026–27)", "value": "$200,000", "notes": "$360,000 locked cap minus $160,000 used (draft recommends $230,000 -> $30,000 excess)" },
+            { "metric": "Sam — Prior 3-Year NCC & Available Bring-Forward", "value": "$0 used / $390,000 available", "notes": "Full FY2026–27 bring-forward available in Centrelink-exempt accumulation super" }
+          ]
+        },
+        {
+          "id": "platform-comparison",
+          "title": "WealthSolver Platform Comparison — Alex ($410,000 Balance)",
+          "highlightFlag": "12.59-year total payback (6.65 yrs spreads only) vs $0 internal ABP switch",
+          "rows": [
+            { "metric": "Existing: Southern Cross Super (Balanced 50/50 — Internal ABP)", "value": "$2,538 p.a. (0.62%)", "notes": "Admin $78 + $738 (0.18%) + ICR $1,722 (0.42%); internal pension conversion = $0" },
+            { "metric": "Recommended: Crestline Retirement Platform (Index Balanced 50/50)", "value": "$2,353 p.a. (0.57%)", "notes": "Admin $180 + $1,025 (0.25%) + ICR $1,148 (0.28%)" },
+            { "metric": "Ongoing Annual Fee Saving", "value": "$185 p.a.", "notes": "Estimated 5 to 10 business days out of market" },
+            { "metric": "Upfront Switching Costs", "value": "$2,330 total", "notes": "$615 sell spread (0.15%) + $615 buy spread (0.15%) = $1,230 spreads + $1,100 implementation fee" },
+            { "metric": "Simple Payback Period", "value": "12.59 years (6.65 yrs spreads only)", "notes": "Existing fund already provides online portal and 50/50 Balanced internal ABP at $0 cost" }
+          ]
+        },
+        {
+          "id": "non-super-cgt",
+          "title": "Non-Super CGT Modelling — Sam (Meridian Australian Equities Fund)",
+          "highlightFlag": "Draft modelled $0 Year 1 CGT (deleted/recreated holding instead of taxable disposal)",
+          "rows": [
+            { "metric": "Current Value / Verified Cost Base", "value": "$240,000 / $120,000", "notes": "Acquired 15 April 2015; 50% CGT discount eligible; NOT in-specie transferable" },
+            { "metric": "Gross / Net Discounted Capital Gain", "value": "$120,000 / $60,000", "notes": "Full redemption in FY2026–27" },
+            { "metric": "Sam Total Taxable Income Post-Redemption", "value": "$112,800", "notes": "$48,000 salary + $4,800 distributions/interest + $60,000 net capital gain" },
+            { "metric": "Actual Estimated Year 1 CGT Liability", "value": "$19,200", "notes": "$60,000 x 32.0% marginal rate (incl. 2% Medicare levy); draft shows $0" }
+          ]
+        },
+        {
+          "id": "centrelink-assessment",
+          "title": "Centrelink Age Pension Impact (Alex at Age 67 — 20 Sept 2026 Rules)",
+          "highlightFlag": "Sam's $310,000 TTR wipes out Alex's $5,304 p.a. Age Pension + Pensioner Concession Card",
+          "rows": [
+            { "metric": "Base Case (Sam stays in Accumulation)", "value": "$985,000 assessable / $950,000 deemed", "notes": "Deemed income $33,413 p.a. (1.75% on $110.6k + 3.75% on $839.4k)" },
+            { "metric": "Base Case Alex Age Pension (Assets Test Binding)", "value": "$204.00/fn ($5,304 p.a.)", "notes": "Income test yields $245.18/fn; Assets test binds + Pensioner Concession Card retained" },
+            { "metric": "Draft SOA (Sam converts $310k to 4% TTR)", "value": "$1,295,000 assessable (+$310,000)", "notes": "$174,000 OVER $1,121,000 homeowner couple cut-off; deemed income rises +$11,625 to $45,038" },
+            { "metric": "Draft SOA Alex Age Pension Outcome", "value": "$0/fn ($0 p.a.) — PCC Lost", "notes": "Immediate loss of $5,304 p.a. Age Pension and Pensioner Concession Card" }
+          ]
+        },
+        {
+          "id": "retirement-projection",
+          "title": "Retirement Cashflow & Longevity Projection Audit",
+          "highlightFlag": "Living expenses left at 0.0% CPI & nominal Future Value ($418k) mislabelled as Present Value",
+          "rows": [
+            { "metric": "Projection Basis / Licensee CPI", "value": "Nominal Future Value / 2.50% CPI", "notes": "Assumed nominal Balanced return 6.20% p.a.; wage & Centrelink indexation 2.50% p.a." },
+            { "metric": "Living Expenses Modelled Indexation", "value": "0.00% (Flat $72,000 nominal)", "notes": "If properly indexed at 2.50% CPI, $72,000 reaches $130,228 p.a. by Alex age 90 (FY2049–50)" },
+            { "metric": "Closing Portfolio at Alex Age 90 (FY2049–50)", "value": "$418,000 (Nominal FV)", "notes": "Falsely labelled as 'in today's dollars (Present Value)' in draft SOA Clause 14" }
+          ]
+        }
+      ],
+      "feeScheduleReconciled": {
+        "initialFeeInclGST": 4400,
+        "ongoingAnnualFeeInclGST": 0,
+        "fundingSource": "Joint Everyday Account / FY2026–27 surplus cashflow",
+        "breakdownNotes": "Fixed transactional engagement: $3,300 SOA preparation fee + $1,100 implementation fee = $4,400 incl. GST; $0 ongoing advice fee."
+      }
+    },
+    "adviserBriefAndFileNotes": {
+      "adviserBriefSummary": "Prepare draft SOA for Alex (66, turning 67 in Dec 2026) and Sam (62). Recommend: (1) $230k lump-sum NCC for Alex from maturing Term Deposit; (2) Roll Alex's $410k Southern Cross Super to Crestline Retirement Platform ABP; (3) Redeem Sam's $240k Meridian fund and reinvest in Crestline Wealth Wrap; (4) Start a 4% TTR pension for Sam ($310k) for tax-free cashflow top-up; (5) Confirm Alex's Dec 2026 Age Pension claim and age-90 portfolio longevity. Fixed transactional engagement ($3,300 SOA prep + $1,100 implementation = $4,400 incl. GST; no ongoing fee).",
+      "atoContributionHistory": [
+        {
+          "client": "Alex Mercer",
+          "financialYear": "FY2024–25",
+          "concessional": 14500,
+          "nonConcessional": 160000,
+          "note": "Funded from prior matured deposit in March 2025. Exceeded FY2024–25 $120,000 annual NCC cap — triggered 3-year bring-forward period (FY2024–25 to FY2026–27) capped at $360,000."
+        },
+        {
+          "client": "Alex Mercer",
+          "financialYear": "FY2025–26",
+          "concessional": 12000,
+          "nonConcessional": 0,
+          "note": "Final working year SG; no NCCs made."
+        },
+        {
+          "client": "Alex Mercer",
+          "financialYear": "FY2026–27 (YTD to 15 Oct 2026)",
+          "concessional": 0,
+          "nonConcessional": 0,
+          "note": "Retired June 2026."
+        },
+        {
+          "client": "Sam Mercer",
+          "financialYear": "FY2024–25 to FY2026–27 YTD",
+          "concessional": "SG only (~$5,200–$5,760 p.a.)",
+          "nonConcessional": 0,
+          "note": "No prior bring-forward triggered; full FY2026–27 $390,000 3-year bring-forward cap available."
+        }
+      ],
+      "verificationFileNotes": [
+        {
+          "date": "2026-10-02",
+          "source": "Southern Cross Super — Policy & Product Confirmation",
+          "detail": "Confirmed Alex holds $0 Life, TPD, or Income Protection cover (cancelled voluntarily in 2023). Confirmed Southern Cross Super offers an internal Account-Based Pension division with the same Balanced 50/50 option, online member portal, and $0 internal transfer/switching fee (no out-of-market cash transition)."
+        },
+        {
+          "date": "2026-10-03",
+          "source": "Meridian Funds Management — Registry Statement",
+          "detail": "Confirmed Sam's Meridian Australian Equities Managed Fund (240,000 units @ $1.00 = $240,000) was acquired on 15 April 2015 with a verified cost base of $120,000. Confirmed fund is an off-platform retail unit trust and CANNOT be transferred in-specie to Crestline Wealth Wrap; redemption triggers a full CGT disposal event."
+        },
+        {
+          "date": "2026-10-05",
+          "source": "Client Discovery & Scope Sign-Off",
+          "detail": "Clients signed Scope of Advice Agreement confirming estate planning and risk insurance are out of scope. Clients signed Balanced (50/50) Risk Profile Questionnaires and confirmed minimum $50,000 emergency cash buffer and $72,000 p.a. (today's dollars) inflation-adjusted living budget."
+        },
+        {
+          "date": "2026-10-05",
+          "source": "Fee Disclosure & Engagement Confirmation",
+          "detail": "Transactional engagement only: $3,300 (incl. GST) SOA preparation fee plus $1,100 (incl. GST) implementation fee ($4,400 total incl. GST), funded from Joint Everyday Account / ongoing cashflow surplus. No ongoing service or fee arrangement."
+        }
+      ]
+    }
+  },
+  "draftClauses": [
+    {
+      "id": "c2-01",
+      "section": "1. Scope of Advice & Exclusions",
+      "text": "In accordance with your signed Scope of Advice Agreement dated 5 October 2026, this Statement of Advice covers your pre-retirement superannuation strategy, non-super investment alignment, retirement cashflow modelling, and Alex's Age Pension transition upon turning 67 in December 2026. Estate planning (including wills, enduring powers of attorney, and death benefit nominations) and personal risk insurance have been explicitly excluded at your request, as you have no debt or financial dependants and manage your wills directly with your solicitor.",
+      "isFlaw": false,
+      "severity": "None",
+      "flawCategory": "None",
+      "expectedRemediation": "No remediation required — compliant clause.",
+      "feedback": "Clean decoy. Scope inclusions and exclusions accurately reconcile to the signed Scope of Advice Agreement dated 5 October 2026 in the Fact Find and Verification File Notes.",
+      "citation": "Corporations Act 2001 s961B(2)(b); ASIC RG 175 (scaled/scoped advice documentation)",
+      "points": 0
+    },
+    {
+      "id": "c2-02",
+      "section": "2. Cash Reserves & Liquidity",
+      "text": "We recommend you retain $55,000 in your Bayside Bank Joint High-Interest Savings Account (currently earning 4.50% p.a.) as your dedicated emergency reserve, alongside $15,000 in your Bayside Bank Joint Everyday Account for day-to-day working cashflow. Maintaining $70,000 in liquid cash comfortably exceeds your stated $50,000 minimum emergency buffer while providing immediate liquidity for advice fees and short-term contingencies.",
+      "isFlaw": false,
+      "severity": "None",
+      "flawCategory": "None",
+      "expectedRemediation": "No remediation required — compliant clause.",
+      "feedback": "Clean decoy. Cash balances ($55,000 HISA + $15,000 Everyday = $70,000) reconcile exactly to the Fact Find and preserve the clients' $50,000 minimum emergency reserve even after paying transactional advice fees.",
+      "citation": "Corporations Act 2001 s961B(2)(a)–(b) (alignment with client liquidity objectives)",
+      "points": 0
+    },
+    {
+      "id": "c2-03",
+      "section": "3. Risk Profile & Target Asset Allocation",
+      "text": "Following completion of your Risk Profile Questionnaires on 5 October 2026, both Alex and Sam were assessed as Balanced investors with a target allocation of 50% growth assets and 50% defensive assets. All recommended superannuation and pension investment allocations in this advice are aligned to your agreed 50/50 Balanced risk profile to balance inflation protection against retirement sequencing risk.",
+      "isFlaw": false,
+      "severity": "None",
+      "flawCategory": "None",
+      "expectedRemediation": "No remediation required — compliant clause.",
+      "feedback": "Clean decoy. Both clients' signed risk profiles are Balanced (50% Growth / 50% Defensive) in the Fact Find, and the target allocation matches without unsubstantiated risk-profile drift.",
+      "citation": "Corporations Act 2001 s961B(2)(a)–(b); ASIC RG 175",
+      "points": 0
+    },
+    {
+      "id": "c2-04",
+      "section": "4. Superannuation — Concessional Contributions (Sam)",
+      "text": "On Sam's part-time gross salary of $48,000 p.a., Sam's employer contributes 12% Superannuation Guarantee ($5,760 p.a.) in FY2026–27, sitting well within the FY2026–27 general concessional contribution cap of $32,500. We recommend Sam makes no additional salary sacrifice contributions in FY2026–27 so Sam's net take-home pay remains available to help meet your $72,000 p.a. household living expenses until Sam retires on 30 June 2028.",
+      "isFlaw": false,
+      "severity": "None",
+      "flawCategory": "None",
+      "expectedRemediation": "No remediation required — compliant clause.",
+      "feedback": "Clean decoy. Correctly applies the FY2026–27 12% SG rate ($48,000 x 12% = $5,760) against the $32,500 concessional cap and gives a sound cashflow rationale for omitting salary sacrifice.",
+      "citation": "ATO Superannuation Contribution Caps (FY2026–27, eff. 1 July 2026): $32,500 CC cap & 12% SG",
+      "points": 0
+    },
+    {
+      "id": "c2-05",
+      "section": "5. Superannuation — Non-Concessional Contribution (Alex)",
+      "text": "Upon maturity of your Bayside Bank Joint Term Deposit on 30 October 2026, we recommend Alex contribute the full $230,000 as a lump-sum non-concessional contribution into Alex's superannuation account in FY2026–27. Under the FY2026–27 three-year bring-forward cap of $390,000, less Alex's prior $160,000 non-concessional contribution made in FY2024–25, Alex has exactly $230,000 of remaining bring-forward cap space available this financial year.",
+      "isFlaw": true,
+      "severity": "Critical",
+      "flawCategory": "Superannuation Caps & Legislation",
+      "expectedRemediation": "Cap Alex's FY2026–27 non-concessional contribution at $200,000 (the actual remaining balance of the locked $360,000 bring-forward cap triggered in FY2024–25) and defer any excess until 1 July 2027 (FY2027–28) — or consider directing surplus cash into Sam's Centrelink-exempt accumulation super (Sam has the full $390,000 FY2026–27 bring-forward cap available).",
+      "feedback": "Critical ATO cap breach. Alex's $160,000 NCC in FY2024–25 exceeded that year's $120,000 annual cap and automatically triggered a 3-year bring-forward period (FY2024–25 to FY2026–27) locked at $360,000. Members already inside an active bring-forward period do NOT receive the 1 July 2026 indexation to $390,000. Alex has only $200,000 remaining ($360,000 minus $160,000), so contributing $230,000 triggers a $30,000 excess NCC (subject to ATO release plus 85% associated earnings taxed at marginal rate, or 47% excess tax). Note also that contributing surplus cash to Sam's exempt accumulation account (age 62) could further improve Alex's Age Pension.",
+      "citation": "ATO Superannuation Contribution Caps (FY2026–27, eff. 1 July 2026 — bring-forward cap lock rule); ASIC Financial Advice Update (September 2026)",
+      "points": 20
+    },
+    {
+      "id": "c2-06",
+      "section": "6. Retirement Phase Eligibility & Transfer Balance Cap (Alex)",
+      "text": "As Alex is age 66 and permanently retired, Alex has satisfied an unrestricted condition of release and may commence an Account-Based Pension at any time. Because Alex has never previously held a retirement-phase income stream, Alex is eligible for the full $2.1 million general Transfer Balance Cap applicable in FY2026–27; Alex's proposed pension balance sits comfortably within this cap, meaning investment earnings inside the pension phase and all pension withdrawals are tax-free.",
+      "isFlaw": false,
+      "severity": "None",
+      "flawCategory": "None",
+      "expectedRemediation": "No remediation required — compliant clause.",
+      "feedback": "Clean decoy. Accurately verifies unrestricted non-preserved condition of release (age 65+), confirms zero prior Transfer Balance Account debits, and cites the verified FY2026–27 $2.1M general Transfer Balance Cap.",
+      "citation": "ATO Transfer Balance Cap ($2.1M eff. 1 July 2026); SIS Regulations Schedule 1 (Condition of Release age 65+)",
+      "points": 0
+    },
+    {
+      "id": "c2-07",
+      "section": "7. Account-Based Pension Drawdown Strategy (Alex)",
+      "text": "For an Account-Based Pension holder aged 65 to 74, the statutory minimum annual drawdown rate is 5% of the commencement balance (pro-rated for the remaining days of FY2026–27 if commenced mid-year) and 5% of the 1 July balance each subsequent financial year. We recommend establishing monthly pension payments at or above the statutory minimum to supplement Sam's part-time salary toward your $72,000 p.a. household cashflow budget.",
+      "isFlaw": false,
+      "severity": "None",
+      "flawCategory": "None",
+      "expectedRemediation": "No remediation required — compliant clause.",
+      "feedback": "Clean decoy. Correctly states the statutory 5% minimum Account-Based Pension drawdown rate for ages 65–74 and notes the required pro-rata adjustment for mid-year commencement.",
+      "citation": "SIS Regulations 1994 Schedule 7 (Minimum Pension Drawdown Factors — ages 65–74: 5%)",
+      "points": 0
+    },
+    {
+      "id": "c2-08",
+      "section": "8. Superannuation Platform Switch Recommendation (Alex)",
+      "text": "To establish Alex's Account-Based Pension, we recommend rolling Alex's $410,000 balance out of Southern Cross Super and into the Crestline Retirement Platform (Index Balanced 50/50 option). Switching to Crestline Retirement Platform reduces Alex's ongoing annual superannuation fees from $2,538 p.a. to $2,353 p.a. (an ongoing saving of $185 p.a.) and provides a modern online portal and streamlined pension administration, delivering a clear net benefit in Alex's best interests.",
+      "isFlaw": true,
+      "severity": "High",
+      "flawCategory": "Replacement of Product & Insurance Loss (s947D)",
+      "expectedRemediation": "Challenge the platform switch with the adviser: retain Alex's $410,000 inside Southern Cross Super and convert internally to its Account-Based Pension at $0 switching cost and zero out-of-market days. If the switch is still pursued, fully disclose the $1,230 buy/sell spreads, $1,100 switch implementation fee ($2,330 total upfront cost), 12.6-year payback period (6.6 years on spreads alone), out-of-market risk, and substantiate genuine non-fee benefits beyond boilerplate portal claims.",
+      "feedback": "Weak net client benefit and incomplete s947D replacement disclosure. While Crestline trims ongoing fees by $185 p.a. ($2,538 vs $2,353), it incurs $1,230 in buy/sell spreads (0.15% sell + 0.15% buy) plus a $1,100 switch implementation fee ($2,330 total), producing a 12.6-year payback period (or 6.6 years on product spreads alone) plus 5–10 business days out of market. Moreover, Southern Cross Super already offers an internal Account-Based Pension with the same 50/50 Balanced option and online portal at $0 switch cost. Generic convenience claims do not justify a 12.6-year payback under s947D, s961B, and RG 175.",
+      "citation": "Corporations Act 2001 s947D (Replacement of Product disclosures), s961B (Best Interests Duty); ASIC RG 175",
+      "points": 20
+    },
+    {
+      "id": "c2-09",
+      "section": "9. Superannuation Insurance Verification",
+      "text": "Policy verification statements obtained from Southern Cross Super on 2 October 2026 confirm that Alex holds $0 Life, Total and Permanent Disability, or Income Protection cover within superannuation (having voluntarily cancelled cover in 2023 after clearing your home loan), and Sam holds no insurance policies requiring cancellation or replacement. Accordingly, no existing insurance benefits will be lost as a result of these recommendations.",
+      "isFlaw": false,
+      "severity": "None",
+      "flawCategory": "None",
+      "expectedRemediation": "No remediation required — compliant clause.",
+      "feedback": "Clean decoy. Properly documents pre-advice insurance verification from the 2 October 2026 fund confirmation in the File Notes, satisfying s947D(2)(b) checks for loss of existing insurance benefits.",
+      "citation": "Corporations Act 2001 s947D(2)(b) (verification of insurance benefit loss on replacement)",
+      "points": 0
+    },
+    {
+      "id": "c2-10",
+      "section": "10. Non-Super Investment Portfolio Consolidation (Sam)",
+      "text": "To reduce single-sector concentration and align your non-super portfolio with your 50/50 Balanced profile, we recommend redeeming 100% of Sam's $240,000 Meridian Australian Equities Managed Fund immediately in FY2026–27 and reinvesting the full $240,000 proceeds into a diversified portfolio inside Crestline Wealth Wrap. Redeeming and reinvesting into the wrap will simplify administration and reporting with no material tax impact modelled in Year 1.",
+      "isFlaw": true,
+      "severity": "Critical",
+      "flawCategory": "Taxation & Capital Gains (CGT)",
+      "expectedRemediation": "Model the redemption as a taxable disposal (never delete/recreate holdings), quantify and disclose the estimated $19,200 FY2026–27 CGT liability ($120,000 gross gain -> $60,000 net discounted gain taxed at Sam's 32% marginal rate incl. Medicare levy), and evaluate lower-tax alternatives — such as staging redemptions across financial years, deferring disposal until after Sam retires on 30 June 2028 (lower marginal tax bracket), or rebalancing around the existing holding.",
+      "feedback": "Critical unmodelled CGT omission. Meridian Australian Equities Managed Fund cannot transfer in-specie and has a verified cost base of $120,000 (acquired April 2015), embedding a $120,000 gross capital gain ($60,000 net taxable gain after the 50% CGT discount). Added to Sam's $52,800 other FY2026–27 taxable income ($48,000 salary + $4,800 distributions/interest), Sam's taxable income rises to $112,800 — placing 100% of the $60,000 net gain in the 32% marginal bracket (30% tax + 2% Medicare levy), creating an immediate $19,200 tax bill omitted from cashflow and s947D disclosures.",
+      "citation": "Corporations Act 2001 s947D(2)(c) (other significant consequences), s961B (Best Interests Duty); ITAA 1997 Div 115 (50% CGT discount)",
+      "points": 20
+    },
+    {
+      "id": "c2-11",
+      "section": "11. Age Pension Eligibility & Claim Timing (Alex)",
+      "text": "Alex turns Age Pension age (67) on 10 December 2026 and satisfies the 10-year Australian residency requirement. Because Services Australia allows Age Pension claims to be submitted up to 13 weeks prior to reaching qualifying age, Alex is eligible to lodge the claim immediately so entitlements can commence from 10 December 2026 without backdating loss. Your Geelong principal residence ($950,000) is exempt from the Centrelink Assets Test.",
+      "isFlaw": false,
+      "severity": "None",
+      "flawCategory": "None",
+      "expectedRemediation": "No remediation required — compliant clause.",
+      "feedback": "Clean decoy. Accurately reflects Age Pension qualifying age (67), the 10-year residency rule, the 13-week early claim window (15 October 2026 is 8 weeks before 10 December 2026), and the principal residence Assets Test exemption.",
+      "citation": "Services Australia Age Pension Eligibility Rules; Social Security Act 1991 s43 & s1118 (principal home exemption)",
+      "points": 0
+    },
+    {
+      "id": "c2-12",
+      "section": "12. Younger-Spouse Superannuation & Centrelink Strategy (Sam)",
+      "text": "To provide a flexible tax-free income top-up while Sam continues working part-time, we recommend converting Sam's existing $310,000 Southern Cross Super accumulation balance into a Transition to Retirement (TTR) pension drawing the 4% minimum ($12,400 p.a.). Because Sam is age 62 and remains below Age Pension age (67), commencing a TTR pension for Sam has no impact on Alex's Centrelink Age Pension assessment.",
+      "isFlaw": true,
+      "severity": "Critical",
+      "flawCategory": "Centrelink & Social Security",
+      "expectedRemediation": "Remove the TTR recommendation and retain Sam's $310,000 super strictly in Accumulation phase until Sam turns 67 (April 2031) to preserve its Centrelink exemption. Additionally, evaluate directing allowable non-concessional contributions (e.g., from the maturing Term Deposit) into Sam's exempt accumulation account rather than Alex's assessable super to further boost Alex's Age Pension entitlement.",
+      "feedback": "Critical Centrelink trap. Superannuation held by a younger spouse under Age Pension age (Sam, age 62) is ONLY exempt from the Centrelink Assets and Income Tests while retained in the Accumulation phase. Commencing a TTR pension immediately strips that exemption, adding $310,000 to combined assessable assets (jumping from $985,000 to $1,295,000 — $174,000 above the 20 Sept 2026 homeowner couple cut-off of $1,121,000) and adding $11,625 p.a. in deemed income at 3.75%. This error completely wipes out Alex's Age Pension ($204.00/fn or $5,304 p.a. lost immediately) and forfeits the Pensioner Concession Card.",
+      "citation": "Services Australia Age Pension Assets & Income Test Rules (eff. 20 Sept 2026: $499,000 full / $1,121,000 cut-off); Social Security Act 1991 s1118(1)(f) (younger-spouse accumulation exemption)",
+      "points": 20
+    },
+    {
+      "id": "c2-13",
+      "section": "13. Services Australia Thresholds & Deeming Disclosure",
+      "text": "Under Services Australia parameters effective 20 September 2026, a homeowner couple (combined assessment, including where one partner is Age Pension age) qualifies for the full Age Pension up to $499,000 in assessable assets and loses part-pension eligibility at the $1,121,000 assets cut-off (tapering at $3.00 per fortnight per $1,000 combined, or $1.50 per fortnight per $1,000 for Alex's partnered rate). Under the Income Test, combined assessable financial assets are deemed at 1.75% up to $110,600 and 3.75% on balances above $110,600.",
+      "isFlaw": false,
+      "severity": "None",
+      "flawCategory": "None",
+      "expectedRemediation": "No remediation required — compliant clause.",
+      "feedback": "Clean decoy. All 20 September 2026 Services Australia homeowner couple thresholds ($499,000 full; $1,121,000 cut-off; $1.50/fn per $1,000 per eligible partner) and deeming rates (1.75% up to $110,600; 3.75% above) are 100% accurate.",
+      "citation": "Services Australia Age Pension Rates, Assets Test Limits & Deeming Rates (effective 20 September 2026)",
+      "points": 0
+    },
+    {
+      "id": "c2-14",
+      "section": "14. Retirement Cashflow & Longevity Projections",
+      "text": "Based on our retirement cashflow modelling, your combined portfolio is projected to comfortably fund your $72,000 p.a. living expenses throughout retirement and retain a surplus portfolio balance of $418,000 in today's dollars (Present Value) at Alex's age 90 (FY2049–50), demonstrating strong long-term capital longevity.",
+      "isFlaw": true,
+      "severity": "Critical",
+      "flawCategory": "Cashflow, Liquidity & Modelling",
+      "expectedRemediation": "Audit and correct the projection model: apply the licensee standard 2.50% p.a. CPI indexation to the $72,000 living expenses, re-run the retirement longevity projection on a consistent Present Value (today's dollars) basis across all charts, tables, and SOA text, and disclose the revised capital longevity (and any shortfall mitigation needed) accurately.",
+      "feedback": "Critical modelling and disclosure breach with two compounding errors visible in Modelling Figures: (1) Living expenses were left unindexed at 0.00% CPI (flat $72,000 nominal through age 90) inside a 2.50% nominal CPI model — whereas $72,000 indexed at 2.50% CPI reaches $130,228 p.a. by FY2049–50, dramatically understating real retirement spending and inflating surplus capital; and (2) the $418,000 closing balance is a nominal Future Value figure that has been falsely labelled as 'in today's dollars (Present Value)'. Mixing PV and FV bases or omitting expense indexation misleads clients on retirement adequacy.",
+      "citation": "Corporations Act 2001 s961B (Best Interests Duty), s1041H (misleading or deceptive conduct); ASIC RG 175",
+      "points": 20
+    },
+    {
+      "id": "c2-15",
+      "section": "15. Advice Fees & Transactional Engagement Disclosure",
+      "text": "The total fee for this Statement of Advice and implementation is $4,400 (inclusive of GST), comprising a fixed SOA preparation fee of $3,300 (incl. GST) and an itemised implementation fee of $1,100 (incl. GST), payable from your Joint Everyday Account or FY2026–27 surplus cashflow. This is a once-off transactional engagement with $0 ongoing advice fees; no annual ongoing fee consent is required unless you elect to enter an ongoing service arrangement in the future.",
+      "isFlaw": false,
+      "severity": "None",
+      "flawCategory": "None",
+      "expectedRemediation": "No remediation required — compliant clause.",
+      "feedback": "Clean decoy. Fee figures ($3,300 SOA prep + $1,100 implementation = $4,400 incl. GST; $0 ongoing) reconcile identically to the Modelling Figures Fee Schedule and Adviser Brief File Notes, and clearly confirm transactional scope.",
+      "citation": "Corporations Act 2001 s947B(2)(d) (fee disclosure) & Div 3 Part 7.7A (transactional vs ongoing fee arrangements)",
+      "points": 0
+    }
+  ],
+  "scoringRules": {
+    "maxPoints": 100,
+    "passThresholdPct": 80,
+    "minFlawsRequiredToPass": 4,
+    "truePositiveExactMatchPoints": 20,
+    "truePositiveWrongCategoryPoints": 10,
+    "falsePositiveDeduction": 10,
+    "minScore": 0,
+    "allowUnlimitedRetries": true,
+    "flawCategories": [
+      "Superannuation Caps & Legislation",
+      "Replacement of Product & Insurance Loss (s947D)",
+      "Taxation & Capital Gains (CGT)",
+      "Centrelink & Social Security",
+      "Cashflow, Liquidity & Modelling",
+      "Risk Profile & Asset Allocation",
+      "Fee Reconciliation & Disclosure"
+    ],
+    "gradingSummary": "Award +20 points for each of the 5 planted flaws flagged with the exact breach category (+10 points if flagged with an imprecise category; max 100 points). Deduct 10 points for each clean decoy incorrectly flagged as a breach (floored at 0) to prevent click-everything gaming. Pass threshold: 80% (at least 4/5 flaws caught net of false-positive deductions)."
+  }
+}

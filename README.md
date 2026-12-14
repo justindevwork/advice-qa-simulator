@@ -1,0 +1,78 @@
+# AU Paraplanning Pre-Vet QA Simulator
+
+A 100% deterministic, zero-CDN, zero-API-key Australian financial services paraplanning quality-assurance simulator built for dual deployment on **GitHub Pages** (standalone portfolio demo) and **Moodle 4.5 LMS** (Single-SCO SCORM 1.2 packages).
+
+## Portfolio Overview
+
+Trainees act as a pre-vetting QA reviewer cross-checking a 3-tab client CRM (**Fact Find**, **Modelling Figures**, **Adviser Brief & File Notes**) against a 15-clause **Draft Statement of Advice (SOA)**. Learners flag compliance breaches across 7 canonical categories, submit for deterministic anti-gaming grading (`+20` exact match, `+10` imprecise category, `-10` false positive, floor `0`, pass gate `>= 80%` and `>= 4/5` flaws), inspect post-submission audit rationales and statutory citations, and practice with unlimited retries without downgrading their highest recorded score.
+
+---
+
+## Quick Start & Local Commands
+
+```bash
+npm install
+npm run dev               # Local dev server at http://localhost:3000
+npm run lint              # Strict TypeScript check (tsc --noEmit)
+npm run test:eval         # Run 20-case headless eval suite (EV-01 to EV-20)
+npm run test:regressions  # Run Phase 3 SCORM/isolation regression checks (REG-01 to REG-05)
+npm run build             # Production static build in dist/ (base: './')
+npm run package:scorm     # Build, Zero-CDN scan, and emit 3 Single-SCO ZIPs into release/
+```
+
+---
+
+## Architecture Overview
+
+- `public/scenarios/` — Frozen v1.0 static JSON cartridges (`manifest.json`, `case-01.json`, `case-02.json`).
+- `src/core/` — Pure deterministic domain logic (zero DOM / zero IO): v1.0 schema validation, `schemaVersion` migration, manifest/URL routing resolver, anti-gaming scoring engine, compact SCORM `suspend_data` codec (`< 1,500` chars), QA summary formatter, and toolkit data.
+- `src/adapters/` — SCORM 1.2 API discovery & best-score-wins LMS reporter, mode-isolated `localStorage` adapter (quota guard, corrupt-blob quarantine, JSON backup/restore, wipe), and relative-path static cartridge loader.
+- `src/ui/` — Split-screen workspace (3-tab Mini-CRM with pre-submission `highlightFlag` suppression, clickable Draft SOA with inline QA comment drawer, post-submission formative review with resilient clipboard copy, Scenario Hub with `?preview=roadmap` trainer preview, and Pre-Vet QA Reference Toolkit modal).
+- `scripts/run-eval-20.ts` — 20-case headless domain & routing acceptance suite (`STATUS: PASS | Failed: 0 | Total: 20`).
+- `scripts/test-phase3-regressions.ts` — Phase 3 SCORM isolation, Hub-lock, `'false'` return parsing, and commit/finish regression suite (`STATUS: PASS | Failed: 0 | Total: 5`).
+- `scripts/package-scorm.mjs` — Single-SCO SCORM 1.2 packager generating validated ZIPs in `release/`.
+
+---
+
+## Dual Deployment & Packaging SOP
+
+### 1. GitHub Pages (Standalone Portfolio Demo)
+- Automated via [`.github/workflows/deploy-pages.yml`](.github/workflows/deploy-pages.yml) on push to `main` or manual `workflow_dispatch` (Node 20, `npm ci`, `npm run lint`, `npm run test:eval`, `npm run test:regressions`, `npm run build`, Zero-CDN verification, `dist/.nojekyll`, and `actions/deploy-pages@v4`).
+- `vite.config.ts` uses `base: './'` and `cartridgeLoader.ts` fetches `./scenarios/...` relatively, so deployments work cleanly on both root domains and `/<repo-name>/` subpaths without trailing-slash 404s.
+- Learners run in standalone mode (`localStorage` persistence, zero console errors without `window.API`, JSON backup/restore & reset available in Hub).
+
+### 2. Moodle 4.5 LMS (Single-SCO SCORM 1.2 Packages)
+
+Run `npm run package:scorm` to emit three validated Single-SCO ZIPs into `release/`:
+
+| Package File | Frozen SCO Identifier | Launch Target |
+| :--- | :--- | :--- |
+| `release/scorm-case-01-v1.0.zip` | `ITEM_CASE_01` | Level 1 Foundational (`?scenario=case-01`, Hub locked) |
+| `release/scorm-case-02-v1.0.zip` | `ITEM_CASE_02` | Level 2 Intermediate (`?scenario=case-02`, Hub locked) |
+| `release/scorm-hub-v1.0.zip` | `ITEM_HUB` | Full Scenario Hub (`index.html`) |
+
+#### Moodle 4.5 SCORM 1.2 Activity Configuration Checklist
+Configure each Single-SCO SCORM activity in Moodle 4.5 with:
+- [ ] **Package file:** Upload the Single-SCO ZIP (`scorm-case-01-v1.0.zip` or `scorm-case-02-v1.0.zip`).
+- [ ] **Appearance → Display package:** `Current window` (or `New window` if theme margins constrain split-screen width below `1024px`).
+- [ ] **Grade → Grading method:** `Highest grade` (matches in-app best-score-wins `cmi.core.score.raw`).
+- [ ] **Grade → Maximum grade:** `100`.
+- [ ] **Attempts management → Number of attempts:** `Unlimited attempts`.
+- [ ] **Attempts management → Attempts grading:** `Highest attempt`.
+- [ ] **Attempts management → Force new attempt:** `When previous attempt completed, passed or failed` (ensures learners can retry cleanly while preserving their prior `passed` / highest grade).
+- [ ] **Compatibility settings → Force completed:** `No` (the simulator explicitly sets `cmi.core.lesson_status` to `passed` or `failed` and commits on submit).
+- [ ] **Activity completion:** `Show activity as complete when conditions are met` → **Require status:** `Passed` (and **Require minimum score:** `80` if desired).
+- [ ] **Smoke test on dummy student account:** Fail Attempt 1 → Retry & Pass Attempt 2 (`>= 80%`) → confirm `Highest grade` / `passed` persists in Moodle Gradebook, Activity Completion turns green, and a subsequent lower practice retry cannot downgrade `passed`.
+
+> **CRITICAL WARNING FOR MAINTAINERS (TEAMMATE #2+):**  
+> **NEVER change the frozen SCO identifiers** (`ITEM_CASE_01`, `ITEM_CASE_02`, `ITEM_HUB`) in `scripts/package-scorm.mjs` when re-uploading updated ZIPs to an active Moodle course. Changing an `<item identifier="...">` causes Moodle to treat the activity as a new SCO and **wipes active learner attempt history and gradebook tracking**.
+
+---
+
+## Maintenance, Legislative Reviews & Known Limits
+
+- **FY2027–28 Legislative Review Date (June 2027):** Review and update all scenario cartridges, statutory citations, and toolkit baselines in **June 2027** ahead of **1 July 2027** ATO superannuation cap/TBC changes (`nextScheduledRegulatoryCheck` in `public/scenarios/manifest.json` also tracks the **20 March 2027** / **20 September 2027** Services Australia Age Pension indexation dates).
+- **Updating Cartridges:** Edit or add cartridges strictly matching `schemaVersion: "1.0"`, register them in `public/scenarios/manifest.json`, and re-run `npm run lint && npm run test:eval && npm run test:regressions && npm run package:scorm`.
+- **Client-Side JSON Visibility & Formative Use:** Scenario cartridges (`scenarios/*.json`) are static client-side files fetched by the browser, meaning answer keys (`isFlaw`, `highlightFlag`, `feedback`) are inspectable via browser DevTools Network/Sources. Use this simulator strictly for **formative pre-vet skill building**, not high-stakes proctored assessments.
+- **Backup & Recovery (Standalone Mode):** Standalone progress is stored locally in browser `localStorage` (`schemaVersion: 1`). Use **Export JSON Backup** on the Hub to transfer progress across browsers. Corrupted local blobs are quarantined automatically with a raw export option. SCORM mode never reads or writes `localStorage`.
+- **Scope:** 100% synthetic Australian financial planning training data; zero external CDNs, zero backend servers, zero live AI API calls.

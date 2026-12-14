@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --sim-canvas: #f7f9fc;
+    --sim-crm-surface: #f1f5f9;
+    --sim-paper: #ffffff;
+    --sim-border: #e2e8f0;
+    --sim-royal: #0020a5;
+    --sim-blue: #157ac0;
+    --sim-navy: #00263e;
+    --sim-mint: #00ffd5;
+    --sim-dark-mint: #71c7b9;
+    --sim-grey: #5c5959;
+    --sim-hover-tint: #eef5fb;
+    --sim-card-hover: #f4f8fc;
+  }
+
+  html,
+  body {
+    background-color: var(--sim-canvas);
+    color: var(--sim-navy);
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
