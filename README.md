@@ -4,7 +4,7 @@ A 100% deterministic, zero-CDN, zero-API-key Australian financial services parap
 
 ## Portfolio Overview
 
-Trainees act as a pre-vetting QA reviewer cross-checking a 3-tab client CRM (**Fact Find**, **Modelling Figures**, **Adviser Brief & File Notes**) against a 15-clause **Draft Statement of Advice (SOA)**. Learners flag compliance breaches across 7 canonical categories, submit for deterministic anti-gaming grading (`+20` exact match, `+10` imprecise category, `-10` false positive, floor `0`, pass gate `>= 80%` and `>= 4/5` flaws), inspect post-submission audit rationales and statutory citations, and practice with unlimited retries without downgrading their highest recorded score.
+Trainees act as a pre-vetting QA reviewer cross-checking a 3-tab client CRM (**Fact Find**, **Modelling Figures**, **Adviser Brief & File Notes**) against a 15-clause **Draft Statement of Advice (SOA)**. Learners flag compliance breaches across 7 categories, track verified clauses with `Cleared` markers, submit for deterministic anti-gaming grading (`+20` correct flag, `+10` wrong category, `-10` incorrect flag, minimum score `0%`, pass requirement `>= 80%` and `>= 4/5` issues), receive **Progressive Answer Reveal** feedback (Attempt 1 counts → Attempt 2 section hints → Attempt 3+ Study Mode unlock, or immediate unlock on pass / `?feedback=open`), and practice with unlimited retries without downgrading their highest recorded score.
 
 ---
 
@@ -15,7 +15,7 @@ npm install
 npm run dev               # Local dev server at http://localhost:3000
 npm run lint              # Strict TypeScript check (tsc --noEmit)
 npm run test:eval         # Run 20-case headless eval suite (EV-01 to EV-20)
-npm run test:regressions  # Run Phase 3 SCORM/isolation regression checks (REG-01 to REG-05)
+npm run test:regressions  # Run Phase 3 SCORM/reveal/draft regression checks (REG-01 to REG-07)
 npm run build             # Production static build in dist/ (base: './')
 npm run package:scorm     # Build, Zero-CDN scan, and emit 3 Single-SCO ZIPs into release/
 ```
@@ -25,11 +25,11 @@ npm run package:scorm     # Build, Zero-CDN scan, and emit 3 Single-SCO ZIPs int
 ## Architecture Overview
 
 - `public/scenarios/` — Frozen v1.0 static JSON cartridges (`manifest.json`, `case-01.json`, `case-02.json`).
-- `src/core/` — Pure deterministic domain logic (zero DOM / zero IO): v1.0 schema validation, `schemaVersion` migration, manifest/URL routing resolver, anti-gaming scoring engine, compact SCORM `suspend_data` codec (`< 1,500` chars), QA summary formatter, and toolkit data.
-- `src/adapters/` — SCORM 1.2 API discovery & best-score-wins LMS reporter, mode-isolated `localStorage` adapter (quota guard, corrupt-blob quarantine, JSON backup/restore, wipe), and relative-path static cartridge loader.
-- `src/ui/` — Split-screen workspace (3-tab Mini-CRM with pre-submission `highlightFlag` suppression, clickable Draft SOA with inline QA comment drawer, post-submission formative review with resilient clipboard copy, Scenario Hub with `?preview=roadmap` trainer preview, and Pre-Vet QA Reference Toolkit modal).
+- `src/core/` — Pure deterministic domain logic (zero DOM / zero IO): v1.0 schema validation, `schemaVersion` migration, manifest/URL routing resolver (including `?feedback=open`), progressive answer-reveal policy (`feedbackPolicy.ts`), anti-gaming scoring engine, compact SCORM `suspend_data` codec (`< 1,500` chars with active draft `d: 1` & bounded 60-char notes), spoiler-safe QA summary formatter, and plain-English toolkit data with 7-category mapping.
+- `src/adapters/` — SCORM 1.2 API discovery, eager draft auto-save (`cmi.core.exit = "suspend"`), and best-score-wins LMS reporter; mode-isolated `localStorage` adapter (quota guard, corrupt-blob quarantine, JSON backup/restore, wipe); and relative-path static cartridge loader.
+- `src/ui/` — Split-screen workspace (3-tab Mini-CRM with unvisited tab indicators and gated `highlightFlag` suppression, clickable Draft SOA with `Cleared` tracking, `Reviewed` counter, inline category helper + Job Aid link, collapsible `Case Brief`, progressive QA Review Results with side-by-side Return Note vs. Model QA Remediation and resilient clipboard copy, Scenario Hub with `?preview=roadmap` trainer preview, and Pre-Vet QA Reference Toolkit modal).
 - `scripts/run-eval-20.ts` — 20-case headless domain & routing acceptance suite (`STATUS: PASS | Failed: 0 | Total: 20`).
-- `scripts/test-phase3-regressions.ts` — Phase 3 SCORM isolation, Hub-lock, `'false'` return parsing, and commit/finish regression suite (`STATUS: PASS | Failed: 0 | Total: 5`).
+- `scripts/test-phase3-regressions.ts` — SCORM isolation, Hub-lock, `'false'` return parsing, commit/finish, Progressive Answer Reveal, and SCORM draft auto-save regression suite (`STATUS: PASS | Failed: 0 | Total: 7`).
 - `scripts/package-scorm.mjs` — Single-SCO SCORM 1.2 packager generating validated ZIPs in `release/`.
 
 ---
@@ -59,8 +59,9 @@ Configure each Single-SCO SCORM activity in Moodle 4.5 with:
 - [ ] **Grade → Maximum grade:** `100`.
 - [ ] **Attempts management → Number of attempts:** `Unlimited attempts`.
 - [ ] **Attempts management → Attempts grading:** `Highest attempt`.
-- [ ] **Attempts management → Force new attempt:** `When previous attempt completed, passed or failed` (ensures learners can retry cleanly while preserving their prior `passed` / highest grade).
-- [ ] **Compatibility settings → Force completed:** `No` (the simulator explicitly sets `cmi.core.lesson_status` to `passed` or `failed` and commits on submit).
+- [ ] **Attempts management → Force new attempt:** `No` (critical so in-progress `cmi.suspend_data` drafts and Attempt 1→2→3 progressive reveal history restore cleanly when learners close and reopen the window).
+- [ ] **Compatibility settings → Auto-commit:** `Yes` (recommended alongside the simulator's eager `LMSCommit("")` calls).
+- [ ] **Compatibility settings → Force completed:** `No` (the simulator explicitly sets `cmi.core.lesson_status` to `incomplete` during drafts and `passed` or `failed` on submit without downgrading prior `passed` status).
 - [ ] **Activity completion:** `Show activity as complete when conditions are met` → **Require status:** `Passed` (and **Require minimum score:** `80` if desired).
 - [ ] **Smoke test on dummy student account:** Fail Attempt 1 → Retry & Pass Attempt 2 (`>= 80%`) → confirm `Highest grade` / `passed` persists in Moodle Gradebook, Activity Completion turns green, and a subsequent lower practice retry cannot downgrade `passed`.
 

@@ -57,3 +57,20 @@
    - `SoaPane` attempts `navigator.clipboard.writeText()`, falls back to `document.execCommand('copy')` via a temporary offscreen `<textarea>` for iframe-restricted Moodle sessions, and finally falls back to a selectable read-only `<textarea>` if both are blocked.
 6. **GitHub Pages CI/CD:**
    - `.github/workflows/deploy-pages.yml` builds on Node 20 (`npm ci`, `npm run lint`, `npm run test:eval`, `npm run test:regressions`, `npm run build`), runs a Zero-CDN check over `dist/`, adds `dist/.nojekyll`, and deploys via `actions/deploy-pages@v4`.
+
+---
+
+## Instructional Design & Moodle UX Enhancements (v1.0.x)
+
+1. **Progressive Answer Reveal (`src/core/feedbackPolicy.ts`) & `?feedback=open` Override:**
+   - Prevents the Attempt 1 zero-flag spoiler loophole while preserving unlimited retries and best-score-wins grading:
+     - **Passed** (`>= 80%` and `>= 4/5`), prior pass (`everPassed`), or `?feedback=open` unlocks full audit feedback, CRM Modelling Audit Flags, and full `Copy QA Summary` immediately.
+     - **Failed Attempt 1:** Shows score breakdown, full feedback on correct (`+20`) and incorrect (`-10`) flags, and a category nudge on wrong-category (`+10`) flags; unflagged missed issues and compliant clauses render identically neutral, `Compliance Issues` filter is hidden, CRM Audit Flags stay hidden, and `Copy QA Summary` omits unrevealed answers.
+     - **Failed Attempt 2:** Unlocks deduplicated section-level hints derived from missed clauses' SOA sections.
+     - **Failed Attempt 3+:** Surfaces an explicit **Show Full Answer Key (Study Mode)** safety-valve button.
+2. **SCORM 1.2 Eager Draft Auto-Save (`src/core/scormCodec.ts`, `src/adapters/scormAdapter.ts`):**
+   - Commits active drafts (`d: 1`) eagerly on every Save Flag / Remove Flag / Retry with `cmi.core.exit = "suspend"` and `cmi.core.lesson_status = "incomplete"` (never downgrading prior `passed`/`failed` status).
+   - Encodes `[clauseId, categoryIndex, optionalBoundedNote]` tuples with notes capped at `60` characters and a 4-stage size-guard fallback strictly under `1,499` characters. Requires Moodle **Force new attempt = `No`** so drafts survive window close/reopen.
+3. **Learner-Centric Copy & Workspace Scaffolding:**
+   - Plain-English **Pre-Vet QA Reference Toolkit** (`src/core/toolkitData.ts`) with inline 7-category mapping tags; exam-style scorecard labels (`Correct Flags`, `Wrong Category`, `Missed Issues`, `Incorrect Flags`); `"Compliant clause."` feedback replacing `"Clean decoy."`.
+   - Added visual `✓ Cleared` clause tracking + `Reviewed: X/15` counter and `Draft saved` indicator in the Draft SOA header, unvisited CRM tab indicators + pre-submit nudge, inline drawer category scope descriptions + QA Job Aid shortcut, collapsible `Case Brief` strip for Single-SCO sessions, and side-by-side **Your Return Note** vs. **Model QA Remediation** comparison.
