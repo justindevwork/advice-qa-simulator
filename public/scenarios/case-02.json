@@ -334,7 +334,7 @@
       "severity": "None",
       "flawCategory": "None",
       "expectedRemediation": "No remediation required — compliant clause.",
-      "feedback": "Clean decoy. Scope inclusions and exclusions accurately reconcile to the signed Scope of Advice Agreement dated 5 October 2026 in the Fact Find and Verification File Notes.",
+      "feedback": "Compliant clause. Scope inclusions and exclusions accurately reconcile to the signed Scope of Advice Agreement dated 5 October 2026 in the Fact Find and Verification File Notes.",
       "citation": "Corporations Act 2001 s961B(2)(b); ASIC RG 175 (scaled/scoped advice documentation)",
       "points": 0
     },
@@ -346,7 +346,7 @@
       "severity": "None",
       "flawCategory": "None",
       "expectedRemediation": "No remediation required — compliant clause.",
-      "feedback": "Clean decoy. Cash balances ($55,000 HISA + $15,000 Everyday = $70,000) reconcile exactly to the Fact Find and preserve the clients' $50,000 minimum emergency reserve even after paying transactional advice fees.",
+      "feedback": "Compliant clause. Cash balances ($55,000 HISA + $15,000 Everyday = $70,000) reconcile exactly to the Fact Find and preserve the clients' $50,000 minimum emergency reserve even after paying transactional advice fees.",
       "citation": "Corporations Act 2001 s961B(2)(a)–(b) (alignment with client liquidity objectives)",
       "points": 0
     },
@@ -358,7 +358,7 @@
       "severity": "None",
       "flawCategory": "None",
       "expectedRemediation": "No remediation required — compliant clause.",
-      "feedback": "Clean decoy. Both clients' signed risk profiles are Balanced (50% Growth / 50% Defensive) in the Fact Find, and the target allocation matches without unsubstantiated risk-profile drift.",
+      "feedback": "Compliant clause. Both clients' signed risk profiles are Balanced (50% Growth / 50% Defensive) in the Fact Find, and the target allocation matches without unsubstantiated risk-profile drift.",
       "citation": "Corporations Act 2001 s961B(2)(a)–(b); ASIC RG 175",
       "points": 0
     },
@@ -370,7 +370,7 @@
       "severity": "None",
       "flawCategory": "None",
       "expectedRemediation": "No remediation required — compliant clause.",
-      "feedback": "Clean decoy. Correctly applies the FY2026–27 12% SG rate ($48,000 x 12% = $5,760) against the $32,500 concessional cap and gives a sound cashflow rationale for omitting salary sacrifice.",
+      "feedback": "Compliant clause. Correctly applies the FY2026–27 12% SG rate ($48,000 x 12% = $5,760) against the $32,500 concessional cap and gives a sound cashflow rationale for omitting salary sacrifice.",
       "citation": "ATO Superannuation Contribution Caps (FY2026–27, eff. 1 July 2026): $32,500 CC cap & 12% SG",
       "points": 0
     },
@@ -394,7 +394,7 @@
       "severity": "None",
       "flawCategory": "None",
       "expectedRemediation": "No remediation required — compliant clause.",
-      "feedback": "Clean decoy. Accurately verifies unrestricted non-preserved condition of release (age 65+), confirms zero prior Transfer Balance Account debits, and cites the verified FY2026–27 $2.1M general Transfer Balance Cap.",
+      "feedback": "Compliant clause. Accurately verifies unrestricted non-preserved condition of release (age 65+), confirms zero prior Transfer Balance Account debits, and cites the verified FY2026–27 $2.1M general Transfer Balance Cap.",
       "citation": "ATO Transfer Balance Cap ($2.1M eff. 1 July 2026); SIS Regulations Schedule 1 (Condition of Release age 65+)",
       "points": 0
     },
@@ -406,7 +406,7 @@
       "severity": "None",
       "flawCategory": "None",
       "expectedRemediation": "No remediation required — compliant clause.",
-      "feedback": "Clean decoy. Correctly states the statutory 5% minimum Account-Based Pension drawdown rate for ages 65–74 and notes the required pro-rata adjustment for mid-year commencement.",
+      "feedback": "Compliant clause. Correctly states the statutory 5% minimum Account-Based Pension drawdown rate for ages 65–74 and notes the required pro-rata adjustment for mid-year commencement.",
       "citation": "SIS Regulations 1994 Schedule 7 (Minimum Pension Drawdown Factors — ages 65–74: 5%)",
       "points": 0
     },
@@ -430,7 +430,7 @@
       "severity": "None",
       "flawCategory": "None",
       "expectedRemediation": "No remediation required — compliant clause.",
-      "feedback": "Clean decoy. Properly documents pre-advice insurance verification from the 2 October 2026 fund confirmation in the File Notes, satisfying s947D(2)(b) checks for loss of existing insurance benefits.",
+      "feedback": "Compliant clause. Properly documents pre-advice insurance verification from the 2 October 2026 fund confirmation in the File Notes, satisfying s947D(2)(b) checks for loss of existing insurance benefits.",
       "citation": "Corporations Act 2001 s947D(2)(b) (verification of insurance benefit loss on replacement)",
       "points": 0
     },
@@ -454,7 +454,7 @@
       "severity": "None",
       "flawCategory": "None",
       "expectedRemediation": "No remediation required — compliant clause.",
-      "feedback": "Clean decoy. Accurately reflects Age Pension qualifying age (67), the 10-year residency rule, the 13-week early claim window (15 October 2026 is 8 weeks before 10 December 2026), and the principal residence Assets Test exemption.",
+      "feedback": "Compliant clause. Accurately reflects Age Pension qualifying age (67), the 10-year residency rule, the 13-week early claim window (15 October 2026 is 8 weeks before 10 December 2026), and the principal residence Assets Test exemption.",
       "citation": "Services Australia Age Pension Eligibility Rules; Social Security Act 1991 s43 & s1118 (principal home exemption)",
       "points": 0
     },
@@ -478,7 +478,7 @@
       "severity": "None",
       "flawCategory": "None",
       "expectedRemediation": "No remediation required — compliant clause.",
-      "feedback": "Clean decoy. All 20 September 2026 Services Australia homeowner couple thresholds ($499,000 full; $1,121,000 cut-off; $1.50/fn per $1,000 per eligible partner) and deeming rates (1.75% up to $110,600; 3.75% above) are 100% accurate.",
+      "feedback": "Compliant clause. All 20 September 2026 Services Australia homeowner couple thresholds ($499,000 full; $1,121,000 cut-off; $1.50/fn per $1,000 per eligible partner) and deeming rates (1.75% up to $110,600; 3.75% above) are 100% accurate.",
       "citation": "Services Australia Age Pension Rates, Assets Test Limits & Deeming Rates (effective 20 September 2026)",
       "points": 0
     },
@@ -502,7 +502,7 @@
       "severity": "None",
       "flawCategory": "None",
       "expectedRemediation": "No remediation required — compliant clause.",
-      "feedback": "Clean decoy. Fee figures ($3,300 SOA prep + $1,100 implementation = $4,400 incl. GST; $0 ongoing) reconcile identically to the Modelling Figures Fee Schedule and Adviser Brief File Notes, and clearly confirm transactional scope.",
+      "feedback": "Compliant clause. Fee figures ($3,300 SOA prep + $1,100 implementation = $4,400 incl. GST; $0 ongoing) reconcile identically to the Modelling Figures Fee Schedule and Adviser Brief File Notes, and clearly confirm transactional scope.",
       "citation": "Corporations Act 2001 s947B(2)(d) (fee disclosure) & Div 3 Part 7.7A (transactional vs ongoing fee arrangements)",
       "points": 0
     }

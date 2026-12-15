@@ -67,10 +67,13 @@ export function ToolkitModal({ open, onClose }: ToolkitModalProps) {
                   <p className="text-xs font-medium text-[#5C5959] mt-0.5 tabular-nums">
                     {item.baselineNote}
                   </p>
-                  <ul className="mt-2.5 space-y-1.5 text-sm text-[#00263E] list-disc pl-5">
+                  <ul className="mt-2.5 space-y-2 text-sm text-[#00263E] list-disc pl-5">
                     {item.checks.map((check) => (
-                      <li key={check} className="leading-relaxed">
-                        {check}
+                      <li key={check.text} className="leading-relaxed">
+                        <span>{check.text}</span>{' '}
+                        <span className="inline-block align-baseline text-[11px] font-semibold text-[#0020A5] bg-[#EEF5FB] border border-[#157AC0]/25 rounded px-1.5 py-0.5 ml-1 whitespace-nowrap">
+                          Category: {check.category}
+                        </span>
                       </li>
                     ))}
                   </ul>

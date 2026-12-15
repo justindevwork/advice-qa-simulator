@@ -70,6 +70,12 @@ export function findScorm12Api(win?: WindowLike): Scorm12Api | null {
   return null;
 }
 
+export interface ScormDraftSaveReport {
+  active: boolean;
+  committed: boolean;
+  suspendDataLength: number;
+}
+
 export interface ScormSubmissionReport {
   active: boolean;
   committed: boolean;
@@ -82,6 +88,11 @@ export interface ScormSession {
   readonly isAvailable: boolean;
   initialize: () => boolean;
   readSuspendData: (canonicalCategories: string[]) => PersistedStoreV1 | null;
+  saveDraft: (params: {
+    store: PersistedStoreV1;
+    canonicalCategories: string[];
+    scenarioId: string;
+  }) => ScormDraftSaveReport;
   reportSubmission: (params: {
     store: PersistedStoreV1;
     canonicalCategories: string[];
@@ -124,6 +135,72 @@ export function createScormSession(win?: WindowLike): ScormSession {
       return decodeScormSuspendData(raw, canonicalCategories);
     } catch {
       return null;
+    }
+  };
+
+  const saveDraft = ({
+    store,
+    canonicalCategories,
+    scenarioId,
+  }: {
+    store: PersistedStoreV1;
+    canonicalCategories: string[];
+    scenarioId: string;
+  }): ScormDraftSaveReport => {
+    const suspendData = encodeScormSuspendData(store, canonicalCategories, scenarioId);
+
+    if (suspendData.length > MAX_SCORM_SUSPEND_DATA_CHARS) {
+      throw new Error(
+        `SCORM suspend_data exceeded ${MAX_SCORM_SUSPEND_DATA_CHARS} chars (${suspendData.length}).`
+      );
+    }
+
+    if (!api) {
+      return {
+        active: false,
+        committed: false,
+        suspendDataLength: suspendData.length,
+      };
+    }
+
+    if (!initialized) initialize();
+    if (!initialized || finished) {
+      return {
+        active: true,
+        committed: false,
+        suspendDataLength: suspendData.length,
+      };
+    }
+
+    try {
+      const rec = store.scenarios[scenarioId];
+      const existingStatus = String(api.LMSGetValue('cmi.core.lesson_status') ?? '')
+        .trim()
+        .toLowerCase();
+      const hasPriorCompletion =
+        Boolean(rec?.everPassed) ||
+        (rec?.attemptCount ?? 0) > 0 ||
+        existingStatus === 'passed' ||
+        existingStatus === 'failed' ||
+        existingStatus === 'completed';
+
+      if (!hasPriorCompletion) {
+        api.LMSSetValue('cmi.core.lesson_status', 'incomplete');
+      }
+      api.LMSSetValue('cmi.core.exit', 'suspend');
+      api.LMSSetValue('cmi.suspend_data', suspendData);
+      const committed = api.LMSCommit('');
+      return {
+        active: true,
+        committed: isScormTrue(committed),
+        suspendDataLength: suspendData.length,
+      };
+    } catch {
+      return {
+        active: true,
+        committed: false,
+        suspendDataLength: suspendData.length,
+      };
     }
   };
 
@@ -176,6 +253,7 @@ export function createScormSession(win?: WindowLike): ScormSession {
       api.LMSSetValue('cmi.core.score.max', '100');
       api.LMSSetValue('cmi.core.score.raw', String(reportedScore));
       api.LMSSetValue('cmi.core.lesson_status', reportedStatus);
+      api.LMSSetValue('cmi.core.exit', 'suspend');
       api.LMSSetValue('cmi.suspend_data', suspendData);
       const committed = api.LMSCommit('');
       return {
@@ -213,6 +291,7 @@ export function createScormSession(win?: WindowLike): ScormSession {
     },
     initialize,
     readSuspendData,
+    saveDraft,
     reportSubmission,
     finish,
   };

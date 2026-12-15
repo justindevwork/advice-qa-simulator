@@ -12,8 +12,10 @@ import {
   STORAGE_KEY,
   wipePersistedStore,
 } from './adapters/storageAdapter.ts';
+import { resolveFeedbackVisibility } from './core/feedbackPolicy.ts';
 import {
   isScormSingleActivityLocked,
+  parseFeedbackModeFromSearch,
   parseScenarioIdFromSearch,
   resolveScenarioRoute,
 } from './core/routing.ts';
@@ -63,6 +65,7 @@ export default function App() {
   const [initialScenarioParam] = useState<string | null>(() =>
     parseScenarioIdFromSearch(window.location.search)
   );
+  const [feedbackMode] = useState(() => parseFeedbackModeFromSearch(window.location.search));
   const [scenarioParam, setScenarioParam] = useState<string | null>(() => initialScenarioParam);
   const singleActivityLocked = isScormSingleActivityLocked(scormActive, initialScenarioParam);
 
@@ -81,9 +84,24 @@ export default function App() {
   );
 
   const [crmTab, setCrmTab] = useState<CrmTabId>('factFind');
+  const [visitedCrmTabs, setVisitedCrmTabs] = useState<Set<CrmTabId>>(() => new Set(['factFind']));
+  const [clearedClauses, setClearedClauses] = useState<Set<string>>(() => new Set());
+  const [confirmingUnvisitedTabs, setConfirmingUnvisitedTabs] = useState(false);
   const [mobilePane, setMobilePane] = useState<'crm' | 'soa'>('soa');
   const [toolkitOpen, setToolkitOpen] = useState(false);
+  const [caseBriefOpen, setCaseBriefOpen] = useState(false);
   const [confirmingZeroSubmit, setConfirmingZeroSubmit] = useState(false);
+  const [studyModeRevealed, setStudyModeRevealed] = useState(false);
+  const [draftSaveStatus, setDraftSaveStatus] = useState<'idle' | 'saved' | 'error'>('idle');
+  const draftTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (draftTimerRef.current !== null) {
+        window.clearTimeout(draftTimerRef.current);
+      }
+    };
+  }, []);
 
   // Initialize SCORM 1.2 session once on mount & finish idempotently on pagehide/beforeunload
   useEffect(() => {
@@ -175,7 +193,13 @@ export default function App() {
     setCartridgeLoading(true);
     setCartridgeError(null);
     setConfirmingZeroSubmit(false);
+    setConfirmingUnvisitedTabs(false);
+    setStudyModeRevealed(false);
+    setCaseBriefOpen(false);
+    setDraftSaveStatus('idle');
     setCrmTab('factFind');
+    setVisitedCrmTabs(new Set(['factFind']));
+    setClearedClauses(new Set());
 
     try {
       const data = await fetchScenarioCartridge(route.entry);
@@ -210,6 +234,16 @@ export default function App() {
     return evaluateAttempt(cartridge, activeFlags);
   }, [cartridge, isSubmitted, activeFlags]);
 
+  const feedbackVisibility = useMemo(() => {
+    if (!scoringResult) return null;
+    return resolveFeedbackVisibility({
+      feedbackMode,
+      scoringResult,
+      scenarioRecord: activeRecord,
+      studyModeRevealed,
+    });
+  }, [feedbackMode, scoringResult, activeRecord, studyModeRevealed]);
+
   // Conditional beforeunload guard only when learner has active unsubmitted flags in standalone mode
   useEffect(() => {
     const hasUnsavedWork =
@@ -224,18 +258,46 @@ export default function App() {
     return () => window.removeEventListener('beforeunload', handleBeforeUnload);
   }, [activeScenarioId, isSubmitted, activeFlags, scormActive]);
 
+  const flashDraftStatus = useCallback((status: 'saved' | 'error') => {
+    setDraftSaveStatus(status);
+    if (draftTimerRef.current !== null) {
+      window.clearTimeout(draftTimerRef.current);
+    }
+    draftTimerRef.current = window.setTimeout(() => {
+      setDraftSaveStatus('idle');
+      draftTimerRef.current = null;
+    }, 3000);
+  }, []);
+
   const persistStoreUpdate = useCallback(
-    (updater: (prev: PersistedStoreV1) => PersistedStoreV1) => {
+    (
+      updater: (prev: PersistedStoreV1) => PersistedStoreV1,
+      options?: { commitScormDraftForScenarioId?: string }
+    ) => {
       const next = updater(storeRef.current);
       storeRef.current = next;
       setStore(next);
 
       const res = saveStoreForMode(next, scormActive);
-      if (!scormActive && !res.ok && res.error) {
-        setStorageWarning(res.error);
+      if (!scormActive) {
+        if (!res.ok && res.error) {
+          setStorageWarning(res.error);
+        } else if (options?.commitScormDraftForScenarioId) {
+          flashDraftStatus('saved');
+        }
+        return;
+      }
+
+      if (options?.commitScormDraftForScenarioId && manifest) {
+        const report = scormSession.saveDraft({
+          store: next,
+          canonicalCategories: manifest.canonicalFlawCategories,
+          scenarioId: options.commitScormDraftForScenarioId,
+        });
+        flashDraftStatus(report.committed ? 'saved' : 'error');
       }
     },
-    [scormActive]
+    [scormActive, manifest, scormSession, flashDraftStatus]
   );
 
   const navigateToScenario = useCallback(
@@ -256,49 +318,82 @@ export default function App() {
     [singleActivityLocked, initialScenarioParam]
   );
 
+  const handleSelectCrmTab = useCallback((tab: CrmTabId) => {
+    setCrmTab(tab);
+    setConfirmingUnvisitedTabs(false);
+    setVisitedCrmTabs((prev) => {
+      if (prev.has(tab)) return prev;
+      const next = new Set(prev);
+      next.add(tab);
+      return next;
+    });
+  }, []);
+
   const handleSaveFlag = useCallback(
     (clauseId: string, category: string, note: string) => {
       if (!activeScenarioId) return;
       setConfirmingZeroSubmit(false);
-      persistStoreUpdate((prev) => {
-        const existing = prev.scenarios[activeScenarioId] ?? createDefaultScenarioRecord(activeScenarioId);
-        return {
-          ...prev,
-          scenarios: {
-            ...prev.scenarios,
-            [activeScenarioId]: {
-              ...existing,
-              isSubmittedView: false,
-              inProgressFlags: {
-                ...existing.inProgressFlags,
-                [clauseId]: { clauseId, category, note },
+      setConfirmingUnvisitedTabs(false);
+      setClearedClauses((prev) => {
+        if (!prev.has(clauseId)) return prev;
+        const next = new Set(prev);
+        next.delete(clauseId);
+        return next;
+      });
+      persistStoreUpdate(
+        (prev) => {
+          const existing = prev.scenarios[activeScenarioId] ?? createDefaultScenarioRecord(activeScenarioId);
+          return {
+            ...prev,
+            scenarios: {
+              ...prev.scenarios,
+              [activeScenarioId]: {
+                ...existing,
+                isSubmittedView: false,
+                inProgressFlags: {
+                  ...existing.inProgressFlags,
+                  [clauseId]: { clauseId, category, note },
+                },
               },
             },
-          },
-        };
-      });
+          };
+        },
+        { commitScormDraftForScenarioId: activeScenarioId }
+      );
     },
     [activeScenarioId, persistStoreUpdate]
   );
 
   const handleRemoveFlag = useCallback(
-    (clauseId: string) => {
+    (clauseId: string, markCleared = false) => {
       if (!activeScenarioId) return;
-      persistStoreUpdate((prev) => {
-        const existing = prev.scenarios[activeScenarioId] ?? createDefaultScenarioRecord(activeScenarioId);
-        const nextFlags = { ...existing.inProgressFlags };
-        delete nextFlags[clauseId];
-        return {
-          ...prev,
-          scenarios: {
-            ...prev.scenarios,
-            [activeScenarioId]: {
-              ...existing,
-              inProgressFlags: nextFlags,
-            },
-          },
-        };
+      setClearedClauses((prev) => {
+        const next = new Set(prev);
+        if (markCleared) {
+          next.add(clauseId);
+        } else {
+          next.delete(clauseId);
+        }
+        return next;
       });
+      persistStoreUpdate(
+        (prev) => {
+          const existing = prev.scenarios[activeScenarioId] ?? createDefaultScenarioRecord(activeScenarioId);
+          const nextFlags = { ...existing.inProgressFlags };
+          delete nextFlags[clauseId];
+          return {
+            ...prev,
+            scenarios: {
+              ...prev.scenarios,
+              [activeScenarioId]: {
+                ...existing,
+                inProgressFlags: nextFlags,
+              },
+            },
+          };
+        },
+        { commitScormDraftForScenarioId: activeScenarioId }
+      );
     },
     [activeScenarioId, persistStoreUpdate]
   );
@@ -306,6 +401,9 @@ export default function App() {
   const executeSubmission = useCallback(() => {
     if (!cartridge || !manifest || !activeScenarioId) return;
     setConfirmingZeroSubmit(false);
+    setConfirmingUnvisitedTabs(false);
+    setStudyModeRevealed(false);
+    setDraftSaveStatus('idle');
 
     const prevStore = storeRef.current;
     const submittedFlags = prevStore.scenarios[activeScenarioId]?.inProgressFlags ?? {};
@@ -343,28 +441,49 @@ export default function App() {
     }
   }, [cartridge, manifest, activeScenarioId, scormActive, scormSession]);
 
+  const unvisitedCrmTabs = useMemo(() => {
+    const labels: Array<{ id: CrmTabId; label: string }> = [
+      { id: 'factFind', label: 'Fact Find' },
+      { id: 'modellingFigures', label: 'Modelling Figures' },
+      { id: 'adviserBriefAndFileNotes', label: 'Adviser Brief & File Notes' },
+    ];
+    return labels.filter((t) => !visitedCrmTabs.has(t.id)).map((t) => t.label);
+  }, [visitedCrmTabs]);
+
   const handleRequestSubmit = useCallback(() => {
     const count = Object.keys(activeFlags).length;
     if (count === 0) {
+      setConfirmingUnvisitedTabs(false);
       setConfirmingZeroSubmit(true);
       return;
     }
+    if (unvisitedCrmTabs.length > 0) {
+      setConfirmingZeroSubmit(false);
+      setConfirmingUnvisitedTabs(true);
+      return;
+    }
     executeSubmission();
-  }, [activeFlags, executeSubmission]);
+  }, [activeFlags, unvisitedCrmTabs, executeSubmission]);
 
   const handleRetryScenario = useCallback(() => {
     if (!activeScenarioId) return;
     setConfirmingZeroSubmit(false);
-    persistStoreUpdate((prev) => ({
-      ...prev,
-      scenarios: {
-        ...prev.scenarios,
-        [activeScenarioId]: resetScenarioForRetry(
-          prev.scenarios[activeScenarioId],
-          activeScenarioId
-        ),
-      },
-    }));
+    setConfirmingUnvisitedTabs(false);
+    setStudyModeRevealed(false);
+    setClearedClauses(new Set());
+    persistStoreUpdate(
+      (prev) => ({
+        ...prev,
+        scenarios: {
+          ...prev.scenarios,
+          [activeScenarioId]: resetScenarioForRetry(
+            prev.scenarios[activeScenarioId],
+            activeScenarioId
+          ),
+        },
+      }),
+      { commitScormDraftForScenarioId: activeScenarioId }
+    );
   }, [activeScenarioId, persistStoreUpdate]);
 
   const handleExportBackup = useCallback(() => {
@@ -410,6 +529,17 @@ export default function App() {
     setStorageWarning(null);
   }, []);
 
+  const reviewedCount = useMemo(() => {
+    if (!cartridge) return 0;
+    let count = 0;
+    for (const clause of cartridge.draftClauses) {
+      if (activeFlags[clause.id] || clearedClauses.has(clause.id)) {
+        count += 1;
+      }
+    }
+    return count;
+  }, [cartridge, activeFlags, clearedClauses]);
+
   const disclaimerText = cartridge?.meta.disclaimer ?? DEFAULT_HUB_DISCLAIMER;
   const topBarMode: 'hub' | 'workspace' | 'notice' =
     route?.kind === 'hub'
@@ -429,11 +559,49 @@ export default function App() {
         totalClauses={cartridge?.draftClauses.length}
         isSubmitted={isSubmitted}
         hideHubNav={singleActivityLocked}
+        caseBriefOpen={caseBriefOpen}
+        onToggleCaseBrief={() => setCaseBriefOpen((prev) => !prev)}
         onNavigateHub={() => navigateToScenario(null)}
         onOpenToolkit={() => setToolkitOpen(true)}
         onRequestSubmit={handleRequestSubmit}
         onRetry={handleRetryScenario}
       />
+
+      {topBarMode === 'workspace' && cartridge && caseBriefOpen ? (
+        <div className="bg-[#EEF5FB] border-b border-[#157AC0]/30 px-4 lg:px-6 py-3 shrink-0">
+          <div className="max-w-[1600px] mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 text-xs text-[#00263E]">
+            <div className="space-y-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-semibold text-[#0020A5]">{cartridge.meta.difficulty}</span>
+                <span className="text-[#5C5959]">·</span>
+                <span className="text-[#5C5959]">{cartridge.meta.targetExperience}</span>
+                <span className="text-[#5C5959]">·</span>
+                <span className="font-medium text-[#00263E]">
+                  Advice Areas: {cartridge.meta.domains.join(' · ')}
+                </span>
+              </div>
+              <p className="text-[#00263E]">
+                <strong>Mastery Target:</strong> Score {cartridge.scoringRules.passThresholdPct}%+
+                and catch at least {cartridge.scoringRules.minFlawsRequiredToPass} of{' '}
+                {cartridge.draftClauses.filter((c) => c.isFlaw).length} hidden compliance issues.{' '}
+                <span className="text-[#5C5959]">
+                  (+{cartridge.scoringRules.truePositiveExactMatchPoints} exact category, +
+                  {cartridge.scoringRules.truePositiveWrongCategoryPoints} wrong category, -
+                  {cartridge.scoringRules.falsePositiveDeduction} incorrect flag on a compliant
+                  clause)
+                </span>
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setCaseBriefOpen(false)}
+              className="self-start lg:self-center text-xs font-semibold text-[#0020A5] hover:underline cursor-pointer whitespace-nowrap shrink-0"
+            >
+              Hide Case Brief
+            </button>
+          </div>
+        </div>
+      ) : null}
 
       {/* Loading Manifest State */}
       {manifestLoading ? (
@@ -545,8 +713,9 @@ export default function App() {
               <CrmPane
                 cartridge={cartridge}
                 activeTab={crmTab}
-                onSelectTab={setCrmTab}
-                isSubmitted={isSubmitted}
+                visitedTabs={visitedCrmTabs}
+                onSelectTab={handleSelectCrmTab}
+                revealAuditFlags={Boolean(isSubmitted && feedbackVisibility?.fullRevealUnlocked)}
               />
             </div>
 
@@ -559,17 +728,26 @@ export default function App() {
                 key={`${cartridge.meta.id}-${isSubmitted ? 'submitted' : 'active'}-${activeRecord?.attemptCount ?? 0}`}
                 cartridge={cartridge}
                 flags={activeFlags}
+                clearedClauses={clearedClauses}
+                reviewedCount={reviewedCount}
+                draftSaveStatus={draftSaveStatus}
                 isSubmitted={isSubmitted}
                 scoringResult={scoringResult}
+                feedbackVisibility={feedbackVisibility}
                 scenarioRecord={activeRecord}
                 scormActive={scormActive}
                 confirmingZeroSubmit={confirmingZeroSubmit}
+                unvisitedCrmTabs={confirmingUnvisitedTabs ? unvisitedCrmTabs : []}
                 onCancelZeroSubmit={() => setConfirmingZeroSubmit(false)}
                 onConfirmZeroSubmit={executeSubmission}
+                onCancelUnvisitedSubmit={() => setConfirmingUnvisitedTabs(false)}
+                onConfirmUnvisitedSubmit={executeSubmission}
                 onRequestSubmit={handleRequestSubmit}
+                onOpenToolkit={() => setToolkitOpen(true)}
                 onSaveFlag={handleSaveFlag}
                 onRemoveFlag={handleRemoveFlag}
                 onRetry={handleRetryScenario}
+                onUnlockStudyMode={() => setStudyModeRevealed(true)}
               />
             </div>
           </div>

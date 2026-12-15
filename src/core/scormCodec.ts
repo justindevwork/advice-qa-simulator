@@ -1,6 +1,8 @@
 import {
+  MAX_SCORM_NOTE_CHARS,
   MAX_SCORM_SUSPEND_DATA_CHARS,
   PERSISTENCE_SCHEMA_VERSION,
+  type CompactScormFlagTuple,
   type CompactScormScenarioPayload,
   type CompactScormSuspendData,
   type LearnerFlagsMap,
@@ -11,22 +13,32 @@ import { createDefaultScenarioRecord, createEmptyPersistedStore } from './valida
 
 function encodeFlagsCompact(
   flags: LearnerFlagsMap,
-  canonicalCategories: string[]
-): Array<[string, number]> {
-  const pairs: Array<[string, number]> = [];
+  canonicalCategories: string[],
+  includeNotes = true
+): CompactScormFlagTuple[] {
+  const pairs: CompactScormFlagTuple[] = [];
   for (const [clauseId, flag] of Object.entries(flags)) {
     const idx = canonicalCategories.indexOf(flag.category);
-    if (idx >= 0) {
+    if (idx < 0) continue;
+    const trimmedNote = includeNotes ? flag.note.trim().slice(0, MAX_SCORM_NOTE_CHARS) : '';
+    if (trimmedNote.length > 0) {
+      pairs.push([clauseId, idx, trimmedNote]);
+    } else {
       pairs.push([clauseId, idx]);
     }
   }
   return pairs;
 }
 
+function stripNotesFromTuples(tuples: CompactScormFlagTuple[]): CompactScormFlagTuple[] {
+  return tuples.map(([clauseId, idx]) => [clauseId, idx]);
+}
+
 /**
  * Encodes persisted progress into a compact JSON string strictly under 1,500 chars
  * (well under SCORM 1.2's 4,096-character cmi.suspend_data cap).
- * Omits free-text notes and uses integer category indices.
+ * Preserves active drafts (`d: 1`), integer category indices, and bounded short notes
+ * (<= 60 chars per flag) with a deterministic size-guard fallback chain.
  */
 export function encodeScormSuspendData(
   store: PersistedStoreV1,
@@ -41,18 +53,23 @@ export function encodeScormSuspendData(
   for (const [id, rec] of Object.entries(store.scenarios)) {
     const hasInProgress = Object.keys(rec.inProgressFlags).length > 0;
     const hasSubmitted = Object.keys(rec.lastSubmittedFlags).length > 0;
-    if (rec.bestScore === null && !hasSubmitted && !hasInProgress) {
+    if (rec.bestScore === null && rec.attemptCount === 0 && !hasSubmitted && !hasInProgress) {
       continue;
     }
-    const sourceFlags =
-      hasInProgress && !rec.isSubmittedView ? rec.inProgressFlags : rec.lastSubmittedFlags;
 
-    payload.s[id] = {
-      b: rec.bestScore ?? 0,
+    const isDraftActive = hasInProgress && !rec.isSubmittedView;
+    const sourceFlags = isDraftActive ? rec.inProgressFlags : rec.lastSubmittedFlags;
+
+    const entry: CompactScormScenarioPayload = {
+      b: rec.bestScore,
       p: rec.everPassed ? 1 : 0,
       n: rec.attemptCount,
-      f: encodeFlagsCompact(sourceFlags, canonicalCategories),
+      f: encodeFlagsCompact(sourceFlags, canonicalCategories, true),
     };
+    if (isDraftActive) {
+      entry.d = 1;
+    }
+    payload.s[id] = entry;
   }
 
   let serialized = JSON.stringify(payload);
@@ -60,10 +77,10 @@ export function encodeScormSuspendData(
     return serialized;
   }
 
-  // Deterministic size-guard fallback 1: strip flag arrays from non-active scenarios first
+  // Deterministic size-guard fallback 1: strip notes from non-active scenarios first
   for (const id of Object.keys(payload.s)) {
     if (id !== activeScenarioId) {
-      payload.s[id].f = [];
+      payload.s[id].f = stripNotesFromTuples(payload.s[id].f);
     }
   }
   serialized = JSON.stringify(payload);
@@ -71,9 +88,31 @@ export function encodeScormSuspendData(
     return serialized;
   }
 
-  // Deterministic size-guard fallback 2: strip flag array on active scenario too, preserving scores/status
+  // Deterministic size-guard fallback 2: strip notes from active scenario (keep all flags & categories)
+  for (const id of Object.keys(payload.s)) {
+    payload.s[id].f = stripNotesFromTuples(payload.s[id].f);
+  }
+  serialized = JSON.stringify(payload);
+  if (serialized.length <= MAX_SCORM_SUSPEND_DATA_CHARS) {
+    return serialized;
+  }
+
+  // Deterministic size-guard fallback 3: strip flag arrays from non-active scenarios
+  for (const id of Object.keys(payload.s)) {
+    if (id !== activeScenarioId) {
+      payload.s[id].f = [];
+      delete payload.s[id].d;
+    }
+  }
+  serialized = JSON.stringify(payload);
+  if (serialized.length <= MAX_SCORM_SUSPEND_DATA_CHARS) {
+    return serialized;
+  }
+
+  // Deterministic size-guard fallback 4: strip flag array on active scenario too, preserving scores/status
   for (const id of Object.keys(payload.s)) {
     payload.s[id].f = [];
+    delete payload.s[id].d;
   }
   serialized = JSON.stringify(payload);
   return serialized.slice(0, MAX_SCORM_SUSPEND_DATA_CHARS);
@@ -81,6 +120,8 @@ export function encodeScormSuspendData(
 
 /**
  * Decodes compact SCORM 1.2 suspend_data back into a PersistedStoreV1 structure.
+ * Restores active drafts (`d: 1`) directly into `inProgressFlags` and backwards-compatibly
+ * decodes legacy v1 payloads without `d` or notes into `lastSubmittedFlags`.
  * Returns null if empty or malformed.
  */
 export function decodeScormSuspendData(
@@ -103,22 +144,33 @@ export function decodeScormSuspendData(
       if (!compact || typeof compact !== 'object') continue;
       const flags: LearnerFlagsMap = {};
       if (Array.isArray(compact.f)) {
-        for (const pair of compact.f) {
-          if (Array.isArray(pair) && typeof pair[0] === 'string' && typeof pair[1] === 'number') {
-            const cat = canonicalCategories[pair[1]];
+        for (const tuple of compact.f) {
+          if (Array.isArray(tuple) && typeof tuple[0] === 'string' && typeof tuple[1] === 'number') {
+            const cat = canonicalCategories[tuple[1]];
             if (cat) {
-              flags[pair[0]] = { clauseId: pair[0], category: cat, note: '' };
+              const note =
+                typeof tuple[2] === 'string' ? tuple[2].slice(0, MAX_SCORM_NOTE_CHARS) : '';
+              flags[tuple[0]] = { clauseId: tuple[0], category: cat, note };
             }
           }
         }
       }
 
+      const attemptCount = typeof compact.n === 'number' ? Math.max(0, Math.floor(compact.n)) : 0;
+      const bestScore =
+        typeof compact.b === 'number' && (attemptCount > 0 || compact.d !== 1)
+          ? Math.max(0, Math.min(100, Math.round(compact.b)))
+          : null;
+      const isDraft = compact.d === 1;
+
       const rec: PersistedScenarioRecord = {
         ...createDefaultScenarioRecord(id),
-        bestScore: typeof compact.b === 'number' ? Math.max(0, Math.min(100, Math.round(compact.b))) : null,
+        bestScore,
         everPassed: compact.p === 1,
-        attemptCount: typeof compact.n === 'number' ? Math.max(0, Math.floor(compact.n)) : 0,
-        lastSubmittedFlags: flags,
+        attemptCount,
+        inProgressFlags: isDraft ? flags : {},
+        lastSubmittedFlags: isDraft ? {} : flags,
+        isSubmittedView: false,
       };
       store.scenarios[id] = rec;
     }

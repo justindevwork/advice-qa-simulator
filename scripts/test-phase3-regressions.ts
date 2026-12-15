@@ -13,9 +13,20 @@ import {
   STORAGE_KEY,
   type StorageLike,
 } from '../src/adapters/storageAdapter.ts';
-import { isScormSingleActivityLocked } from '../src/core/routing.ts';
+import { getClauseRevealLevel, resolveFeedbackVisibility } from '../src/core/feedbackPolicy.ts';
+import {
+  isScormSingleActivityLocked,
+  parseFeedbackModeFromSearch,
+} from '../src/core/routing.ts';
 import { evaluateAttempt, recordSubmittedAttempt } from '../src/core/scoring.ts';
-import type { LearnerFlagsMap, ScenarioCartridge, ScenarioManifest } from '../src/core/types.ts';
+import { formatQaReviewSummary } from '../src/core/summaryFormatter.ts';
+import {
+  MAX_SCORM_NOTE_CHARS,
+  MAX_SCORM_SUSPEND_DATA_CHARS,
+  type LearnerFlagsMap,
+  type ScenarioCartridge,
+  type ScenarioManifest,
+} from '../src/core/types.ts';
 import {
   createDefaultScenarioRecord,
   createEmptyPersistedStore,
@@ -272,6 +283,176 @@ function runPhase3Regressions(): void {
           removeItem: (k) => mem.delete(k),
         });
         assert(res.ok === true, 'Direct savePersistedStore should succeed');
+      },
+    },
+    {
+      id: 'REG-06',
+      label: 'Progressive Answer Reveal gates unfound answers, CRM flags & Copy QA Summary; ?feedback=open overrides',
+      fn: () => {
+        assert(parseFeedbackModeFromSearch('?scenario=case-01') === 'scaffolded', 'Default feedback mode must be scaffolded');
+        assert(parseFeedbackModeFromSearch('?scenario=case-01&feedback=open') === 'open', '?feedback=open must parse as open');
+        assert(parseFeedbackModeFromSearch('?feedback=OPEN') === 'open', '?feedback=OPEN must be case-insensitive');
+
+        // 1 wrong-category hit + 1 exact hit + 3 missed flaws (failed attempt: 30%)
+        const partialFlags: LearnerFlagsMap = {
+          'c1-04': { clauseId: 'c1-04', category: 'Superannuation Caps & Legislation', note: 'Cap breach' },
+          'c1-06': { clauseId: 'c1-06', category: 'Fee Reconciliation & Disclosure', note: 'Wrong cat' },
+        };
+        const result = evaluateAttempt(case01, partialFlags);
+        assert(result.passed === false, 'Partial attempt must fail');
+
+        // Attempt 1 (Failed): fullRevealUnlocked=false, no section hints, no Study Mode button
+        const recAttempt1 = recordSubmittedAttempt(undefined, result, partialFlags);
+        const vis1 = resolveFeedbackVisibility({
+          feedbackMode: 'scaffolded',
+          scoringResult: result,
+          scenarioRecord: recAttempt1,
+          studyModeRevealed: false,
+        });
+        assert(vis1.fullRevealUnlocked === false, 'Attempt 1 fail must not unlock full reveal');
+        assert(vis1.showSectionHints === false, 'Attempt 1 fail must not show section hints');
+        assert(vis1.canUnlockStudyMode === false, 'Attempt 1 fail must not offer Study Mode');
+
+        // Clause-level reveal checks on failed Attempt 1
+        const evExact = result.evaluations.find((e) => e.clause.id === 'c1-04')!;
+        const evWrongCat = result.evaluations.find((e) => e.clause.id === 'c1-06')!;
+        const evMissed = result.evaluations.find((e) => e.clause.id === 'c1-09')!;
+        const evClean = result.evaluations.find((e) => e.clause.id === 'c1-01')!;
+        assert(getClauseRevealLevel(evExact, false) === 'full', 'Exact match reveals full feedback');
+        assert(getClauseRevealLevel(evWrongCat, false) === 'category_hint_only', 'Wrong category hides exact answer');
+        assert(getClauseRevealLevel(evMissed, false) === 'neutral_hidden', 'Missed flaw must be indistinguishable from clean');
+        assert(getClauseRevealLevel(evClean, false) === 'neutral_hidden', 'Clean clause must be neutral_hidden');
+
+        // Spoiler-safe Copy QA Summary must NOT leak missed clause IDs or wrong-category correct answer
+        const gatedSummary = formatQaReviewSummary(case01, result, { fullRevealUnlocked: false });
+        assert(!gatedSummary.includes('[c1-09]'), 'Gated summary must not leak missed clause c1-09');
+        assert(!gatedSummary.includes('Replacement of Product & Insurance Loss (s947D)'), 'Gated summary must not leak correct category for wrong-category flag');
+        assert(gatedSummary.includes('Unflagged Compliance Issues Remaining: 3'), 'Gated summary should note remaining count');
+
+        // Attempt 2 (Failed): unlocks section hints, still hides Study Mode
+        const recAttempt2 = recordSubmittedAttempt(recAttempt1, result, partialFlags);
+        const vis2 = resolveFeedbackVisibility({
+          feedbackMode: 'scaffolded',
+          scoringResult: result,
+          scenarioRecord: recAttempt2,
+          studyModeRevealed: false,
+        });
+        assert(vis2.fullRevealUnlocked === false, 'Attempt 2 fail must not unlock full reveal');
+        assert(vis2.showSectionHints === true && vis2.missedSections.length === 3, 'Attempt 2 fail must unlock 3 section hints');
+        assert(vis2.canUnlockStudyMode === false, 'Attempt 2 fail must not offer Study Mode');
+
+        // Attempt 3 (Failed): offers Study Mode; toggling reveals full answers
+        const recAttempt3 = recordSubmittedAttempt(recAttempt2, result, partialFlags);
+        const vis3Locked = resolveFeedbackVisibility({
+          feedbackMode: 'scaffolded',
+          scoringResult: result,
+          scenarioRecord: recAttempt3,
+          studyModeRevealed: false,
+        });
+        assert(vis3Locked.canUnlockStudyMode === true && vis3Locked.fullRevealUnlocked === false, 'Attempt 3 must offer Study Mode unlock');
+        const vis3Unlocked = resolveFeedbackVisibility({
+          feedbackMode: 'scaffolded',
+          scoringResult: result,
+          scenarioRecord: recAttempt3,
+          studyModeRevealed: true,
+        });
+        assert(vis3Unlocked.fullRevealUnlocked === true, 'Study Mode click on Attempt 3+ must unlock full reveal');
+
+        // ?feedback=open unlocks immediately on Attempt 1 fail
+        const visOpen = resolveFeedbackVisibility({
+          feedbackMode: 'open',
+          scoringResult: result,
+          scenarioRecord: recAttempt1,
+          studyModeRevealed: false,
+        });
+        assert(visOpen.fullRevealUnlocked === true, '?feedback=open must unlock full reveal immediately');
+      },
+    },
+    {
+      id: 'REG-07',
+      label: 'SCORM 1.2 Draft Auto-Save persists flags + bounded 60-char notes with exit=suspend and <1,500 chars',
+      fn: () => {
+        const cmi: Record<string, string> = { 'cmi.core.lesson_status': 'not attempted' };
+        let commitCalls = 0;
+        const api: Scorm12Api = {
+          LMSInitialize: () => 'true',
+          LMSFinish: () => 'true',
+          LMSGetValue: (k) => cmi[k] ?? '',
+          LMSSetValue: (k, v) => {
+            cmi[k] = v;
+            return 'true';
+          },
+          LMSCommit: () => {
+            commitCalls += 1;
+            return 'true';
+          },
+        };
+
+        const session1 = createScormSession({ API: api } as WindowLike);
+        session1.initialize();
+
+        const longNote = 'A'.repeat(120);
+        const draftStore = createEmptyPersistedStore();
+        draftStore.scenarios['case-01'] = {
+          ...createDefaultScenarioRecord('case-01'),
+          inProgressFlags: {
+            'c1-04': {
+              clauseId: 'c1-04',
+              category: 'Superannuation Caps & Legislation',
+              note: longNote,
+            },
+            'c1-09': {
+              clauseId: 'c1-09',
+              category: 'Risk Profile & Asset Allocation',
+              note: '',
+            },
+          },
+        };
+
+        const draftReport = session1.saveDraft({
+          store: draftStore,
+          canonicalCategories: manifest.canonicalFlawCategories,
+          scenarioId: 'case-01',
+        });
+
+        assert(draftReport.committed === true && commitCalls === 1, 'saveDraft must commit synchronously');
+        assert(draftReport.suspendDataLength <= MAX_SCORM_SUSPEND_DATA_CHARS, 'Draft suspend_data must stay under 1,500 chars');
+        assert(cmi['cmi.core.exit'] === 'suspend', 'saveDraft must set cmi.core.exit=suspend');
+        assert(cmi['cmi.core.lesson_status'] === 'incomplete', 'First draft must set lesson_status=incomplete');
+
+        // Reopen window in a fresh SCORM session and verify inProgressFlags + bounded note hydrate cleanly
+        const session2 = createScormSession({ API: api } as WindowLike);
+        const hydrated = session2.readSuspendData(manifest.canonicalFlawCategories);
+        assert(hydrated !== null, 'Reopened SCORM session must hydrate draft suspend_data');
+        const rec = hydrated!.scenarios['case-01'];
+        assert(rec && rec.bestScore === null && rec.attemptCount === 0, 'Draft-only record must keep bestScore=null and attemptCount=0');
+        assert(
+          rec.inProgressFlags['c1-04']?.category === 'Superannuation Caps & Legislation',
+          'Draft flag c1-04 must restore into inProgressFlags'
+        );
+        assert(
+          rec.inProgressFlags['c1-04']?.note.length === MAX_SCORM_NOTE_CHARS,
+          `Draft note must be bounded to ${MAX_SCORM_NOTE_CHARS} chars`
+        );
+        assert(
+          rec.inProgressFlags['c1-09']?.note === '',
+          'Empty draft note must restore as empty string'
+        );
+
+        // Verify saving a new draft AFTER already passing never downgrades lesson_status from 'passed'
+        cmi['cmi.core.lesson_status'] = 'passed';
+        draftStore.scenarios['case-01'].everPassed = true;
+        draftStore.scenarios['case-01'].bestScore = 100;
+        draftStore.scenarios['case-01'].attemptCount = 1;
+        session2.saveDraft({
+          store: draftStore,
+          canonicalCategories: manifest.canonicalFlawCategories,
+          scenarioId: 'case-01',
+        });
+        assert(
+          cmi['cmi.core.lesson_status'] === 'passed',
+          'saveDraft must never downgrade a prior passed lesson_status to incomplete'
+        );
       },
     },
   ];

@@ -1,4 +1,4 @@
-import type { ManifestScenarioEntry, ResolvedRoute, ScenarioManifest } from './types.ts';
+import type { FeedbackMode, ManifestScenarioEntry, ResolvedRoute, ScenarioManifest } from './types.ts';
 
 /**
  * Returns Hub-visible scenarios:
@@ -27,6 +27,17 @@ export function parseScenarioIdFromSearch(search: string): string | null {
   if (value === null) return null;
   const trimmed = value.trim();
   return trimmed.length > 0 ? trimmed : null;
+}
+
+/**
+ * Extracts `?feedback=open` (case-insensitive) from a URL search string.
+ * Defaults to `'scaffolded'` (progressive answer reveal) unless explicitly overridden.
+ */
+export function parseFeedbackModeFromSearch(search: string): FeedbackMode {
+  const normalized = search.startsWith('?') ? search.slice(1) : search;
+  const params = new URLSearchParams(normalized);
+  const value = params.get('feedback')?.trim().toLowerCase();
+  return value === 'open' ? 'open' : 'scaffolded';
 }
 
 /**

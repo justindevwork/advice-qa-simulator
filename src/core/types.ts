@@ -1,6 +1,9 @@
 export const CARTRIDGE_SCHEMA_VERSION = '1.0' as const;
 export const PERSISTENCE_SCHEMA_VERSION = 1 as const;
 export const MAX_SCORM_SUSPEND_DATA_CHARS = 1499 as const;
+export const MAX_SCORM_NOTE_CHARS = 60 as const;
+
+export type FeedbackMode = 'scaffolded' | 'open';
 
 export type ScenarioStatus = 'active' | 'coming_soon' | 'archived';
 
@@ -286,11 +289,14 @@ export interface PersistedStoreV1 {
   scenarios: Record<string, PersistedScenarioRecord>;
 }
 
+export type CompactScormFlagTuple = [string, number] | [string, number, string];
+
 export interface CompactScormScenarioPayload {
-  b: number; // bestScore (0..100)
-  p: 0 | 1;  // everPassed
-  n: number; // attemptCount
-  f: Array<[string, number]>; // [clauseId, categoryIndex]
+  b: number | null; // bestScore (0..100) or null if never submitted
+  p: 0 | 1;         // everPassed
+  n: number;        // attemptCount
+  d?: 1;            // 1 when f holds inProgressFlags (active draft)
+  f: CompactScormFlagTuple[]; // [clauseId, categoryIndex, optionalBoundedNote]
 }
 
 export interface CompactScormSuspendData {

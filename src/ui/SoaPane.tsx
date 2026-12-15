@@ -5,20 +5,28 @@ import {
   CheckCircle2,
   ChevronRight,
   ClipboardCopy,
+  Eye,
   Flag,
+  Lightbulb,
   RotateCcw,
   ShieldAlert,
   X,
   XCircle,
 } from 'lucide-react';
+import {
+  getClauseRevealLevel,
+  type FeedbackVisibility,
+} from '../core/feedbackPolicy.ts';
 import { formatQaReviewSummary } from '../core/summaryFormatter.ts';
-import type {
-  ClauseEvaluation,
-  DraftClause,
-  LearnerFlagsMap,
-  PersistedScenarioRecord,
-  ScenarioCartridge,
-  ScoringResult,
+import { CATEGORY_SCOPE_DESCRIPTIONS } from '../core/toolkitData.ts';
+import {
+  MAX_SCORM_NOTE_CHARS,
+  type ClauseEvaluation,
+  type DraftClause,
+  type LearnerFlagsMap,
+  type PersistedScenarioRecord,
+  type ScenarioCartridge,
+  type ScoringResult,
 } from '../core/types.ts';
 
 type ReviewFilter = 'all' | 'flaws' | 'flagged' | 'errors';
@@ -26,17 +34,26 @@ type ReviewFilter = 'all' | 'flaws' | 'flagged' | 'errors';
 interface SoaPaneProps {
   cartridge: ScenarioCartridge;
   flags: LearnerFlagsMap;
+  clearedClauses: Set<string>;
+  reviewedCount: number;
+  draftSaveStatus: 'idle' | 'saved' | 'error';
   isSubmitted: boolean;
   scoringResult: ScoringResult | null;
+  feedbackVisibility: FeedbackVisibility | null;
   scenarioRecord: PersistedScenarioRecord | undefined;
   scormActive: boolean;
   confirmingZeroSubmit: boolean;
+  unvisitedCrmTabs: string[];
   onCancelZeroSubmit: () => void;
   onConfirmZeroSubmit: () => void;
+  onCancelUnvisitedSubmit: () => void;
+  onConfirmUnvisitedSubmit: () => void;
   onRequestSubmit: () => void;
+  onOpenToolkit: () => void;
   onSaveFlag: (clauseId: string, category: string, note: string) => void;
-  onRemoveFlag: (clauseId: string) => void;
+  onRemoveFlag: (clauseId: string, markCleared?: boolean) => void;
   onRetry: () => void;
+  onUnlockStudyMode: () => void;
 }
 
 interface ClauseGroup {
@@ -47,17 +64,26 @@ interface ClauseGroup {
 export function SoaPane({
   cartridge,
   flags,
+  clearedClauses,
+  reviewedCount,
+  draftSaveStatus,
   isSubmitted,
   scoringResult,
+  feedbackVisibility,
   scenarioRecord,
   scormActive,
   confirmingZeroSubmit,
+  unvisitedCrmTabs,
   onCancelZeroSubmit,
   onConfirmZeroSubmit,
+  onCancelUnvisitedSubmit,
+  onConfirmUnvisitedSubmit,
   onRequestSubmit,
+  onOpenToolkit,
   onSaveFlag,
   onRemoveFlag,
   onRetry,
+  onUnlockStudyMode,
 }: SoaPaneProps) {
   const [openClauseId, setOpenClauseId] = useState<string | null>(null);
   const [draftFlagged, setDraftFlagged] = useState(false);
@@ -118,13 +144,13 @@ export function SoaPane({
 
   const handleSaveDrawer = (clauseId: string) => {
     if (!draftFlagged) {
-      onRemoveFlag(clauseId);
+      onRemoveFlag(clauseId, true);
       setOpenClauseId(null);
       setDrawerValidationError(null);
       return;
     }
     if (!draftCategory) {
-      setDrawerValidationError('Select one of the 7 canonical breach categories before saving.');
+      setDrawerValidationError('Select a compliance category before saving your flag.');
       return;
     }
     onSaveFlag(clauseId, draftCategory, draftNote.trim());
@@ -154,9 +180,19 @@ export function SoaPane({
     }
   };
 
+  const fullRevealUnlocked = feedbackVisibility?.fullRevealUnlocked ?? true;
+  const hasModellingAuditFlags = useMemo(
+    () => cartridge.crmTabs.modellingFigures.sections.some((s) => Boolean(s.highlightFlag)),
+    [cartridge.crmTabs.modellingFigures.sections]
+  );
+  const activeReviewFilter: ReviewFilter =
+    !fullRevealUnlocked && reviewFilter === 'flaws' ? 'all' : reviewFilter;
+
   const handleCopySummary = async () => {
     if (!scoringResult) return;
-    const text = formatQaReviewSummary(cartridge, scoringResult);
+    const text = formatQaReviewSummary(cartridge, scoringResult, {
+      fullRevealUnlocked,
+    });
     let copied = false;
 
     try {
@@ -193,19 +229,19 @@ export function SoaPane({
 
   const matchesReviewFilter = (ev: ClauseEvaluation | undefined): boolean => {
     if (!isSubmitted || !ev) return true;
-    switch (reviewFilter) {
+    switch (activeReviewFilter) {
       case 'all':
         return true;
       case 'flaws':
-        return ev.clause.isFlaw;
+        return fullRevealUnlocked ? ev.clause.isFlaw : true;
       case 'flagged':
         return ev.flagged;
       case 'errors':
-        return (
-          ev.outcome === 'missed_flaw' ||
-          ev.outcome === 'false_positive' ||
-          ev.outcome === 'imprecise_category'
-        );
+        return fullRevealUnlocked
+          ? ev.outcome === 'missed_flaw' ||
+              ev.outcome === 'false_positive' ||
+              ev.outcome === 'imprecise_category'
+          : ev.outcome === 'false_positive' || ev.outcome === 'imprecise_category';
     }
   };
 
@@ -215,15 +251,41 @@ export function SoaPane({
       className="flex flex-col h-full bg-white min-h-0"
     >
       {/* SOA Document Pane Header */}
-      <div className="bg-white border-b border-[#E2E8F0] px-5 py-3 shrink-0">
-        <h2 className="text-sm font-semibold text-[#0020A5]">
-          {isSubmitted ? 'Post-Submission Formative QA Review' : 'Draft Statement of Advice'}
-        </h2>
-        <p className="text-xs text-[#5C5959] mt-0.5">
-          {isSubmitted
-            ? 'Review each clause outcome, audit rationale, and required remediation below.'
-            : 'Click any clause below to review or flag a compliance issue.'}
-        </p>
+      <div className="bg-white border-b border-[#E2E8F0] px-5 py-3 shrink-0 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 className="text-sm font-semibold text-[#0020A5]">
+            {isSubmitted ? 'QA Review Results' : 'Draft Statement of Advice'}
+          </h2>
+          <p className="text-xs text-[#5C5959] mt-0.5">
+            {isSubmitted
+              ? 'Review each clause outcome, audit rationale, and required remediation below.'
+              : 'Click any clause below to review or flag a compliance issue.'}
+          </p>
+        </div>
+        {!isSubmitted ? (
+          <div className="flex items-center gap-2.5 shrink-0">
+            {draftSaveStatus === 'saved' ? (
+              <span
+                role="status"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[#15803D] whitespace-nowrap"
+              >
+                <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                Draft saved
+              </span>
+            ) : draftSaveStatus === 'error' ? (
+              <span
+                role="status"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[#B45309] whitespace-nowrap"
+              >
+                <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                Draft not synced
+              </span>
+            ) : null}
+            <span className="inline-flex items-center px-2 py-0.5 text-xs font-medium text-[#5C5959] bg-[#F7F9FC] border border-[#E2E8F0] rounded tabular-nums whitespace-nowrap">
+              Reviewed: {reviewedCount}/{cartridge.draftClauses.length}
+            </span>
+          </div>
+        ) : null}
       </div>
 
       {/* Inline Confirmation Banner for Zero-Flag Submission (No window.confirm) */}
@@ -238,8 +300,7 @@ export function SoaPane({
               aria-hidden="true"
             />
             <span>
-              You have flagged <strong>0 clauses</strong>. Submitting now will score 0% and reveal
-              all planted breaches. Continue?
+              You have flagged <strong>0 clauses</strong>. Submitting now will score 0%. Continue?
             </span>
           </div>
           <div className="flex items-center gap-2 shrink-0">
@@ -253,6 +314,41 @@ export function SoaPane({
             <button
               type="button"
               onClick={onCancelZeroSubmit}
+              className="px-3 py-1.5 text-xs font-medium text-[#00263E] bg-white border border-[#00263E]/40 hover:bg-[#EEF5FB] hover:border-[#157AC0] hover:text-[#0020A5] rounded transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#157AC0] focus-visible:outline-offset-2"
+            >
+              Keep Reviewing
+            </button>
+          </div>
+        </div>
+      ) : null}
+
+      {/* Inline Confirmation Banner for Unvisited CRM Tabs */}
+      {!isSubmitted && unvisitedCrmTabs.length > 0 ? (
+        <div
+          role="alert"
+          className="bg-amber-50 border-b border-amber-200 px-5 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0"
+        >
+          <div className="flex items-start gap-2 text-xs text-amber-900">
+            <AlertTriangle
+              className="w-4 h-4 text-[#B45309] shrink-0 mt-0.5"
+              aria-hidden="true"
+            />
+            <span>
+              You haven&apos;t checked <strong>{unvisitedCrmTabs.join(' or ')}</strong> yet—key
+              numbers and file notes live there. Submit anyway?
+            </span>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={onConfirmUnvisitedSubmit}
+              className="px-3 py-1.5 text-xs font-semibold text-white bg-[#0020A5] hover:bg-[#157AC0] rounded transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#157AC0] focus-visible:outline-offset-2"
+            >
+              Submit Anyway
+            </button>
+            <button
+              type="button"
+              onClick={onCancelUnvisitedSubmit}
               className="px-3 py-1.5 text-xs font-medium text-[#00263E] bg-white border border-[#00263E]/40 hover:bg-[#EEF5FB] hover:border-[#157AC0] hover:text-[#0020A5] rounded transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#157AC0] focus-visible:outline-offset-2"
             >
               Keep Reviewing
@@ -283,15 +379,15 @@ export function SoaPane({
                     )}
                   </div>
                   <p className="text-xs text-[#5C5959] tabular-nums">
-                    Pass gate requires &ge; {scoringResult.passThresholdPct}% AND &ge;{' '}
-                    {scoringResult.minFlawsRequiredToPass} of {scoringResult.totalFlaws} planted
-                    flaws detected.
+                    To pass, score at least {scoringResult.passThresholdPct}% and identify at least{' '}
+                    {scoringResult.minFlawsRequiredToPass} of {scoringResult.totalFlaws} compliance
+                    issues.
                     {scenarioRecord?.bestScore !== null && scenarioRecord?.bestScore !== undefined
-                      ? ` Best recorded score: ${scenarioRecord.bestScore}%${
+                      ? ` Your best score: ${scenarioRecord.bestScore}%${
                           scenarioRecord.everPassed ? ' (Passed)' : ''
                         }.`
                       : ''}
-                    {scormActive ? ' Highest score synced to LMS SCORM 1.2.' : ''}
+                    {scormActive ? ' Your highest score is saved to the LMS.' : ''}
                   </p>
                 </div>
 
@@ -301,7 +397,7 @@ export function SoaPane({
                   </div>
                   <div className="text-xs text-[#5C5959] tabular-nums">
                     {scoringResult.score} / {scoringResult.maxPoints} pts
-                    {scoringResult.rawPoints < 0 ? ` (floored from ${scoringResult.rawPoints})` : ''}
+                    {scoringResult.rawPoints < 0 ? ' (minimum score is 0%)' : ''}
                   </div>
                 </div>
               </div>
@@ -309,36 +405,86 @@ export function SoaPane({
               {/* 4-Metric Tabular Breakdown */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-[#E2E8F0] text-xs">
                 <div>
-                  <span className="text-[#5C5959] block">Exact Matches (+20)</span>
+                  <span className="text-[#5C5959] block">Correct Flags (+20)</span>
                   <span className="text-base font-semibold tabular-nums text-[#15803D]">
                     {scoringResult.exactMatches}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[#5C5959] block">Imprecise Cat. (+10)</span>
+                  <span className="text-[#5C5959] block">Wrong Category (+10)</span>
                   <span className="text-base font-semibold tabular-nums text-[#B45309]">
                     {scoringResult.impreciseCategoryMatches}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[#5C5959] block">Missed Flaws (0)</span>
+                  <span className="text-[#5C5959] block">Missed Issues (0)</span>
                   <span className="text-base font-semibold tabular-nums text-[#B91C1C]">
                     {scoringResult.missedFlaws}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[#5C5959] block">False Positives (-10)</span>
+                  <span className="text-[#5C5959] block">Incorrect Flags (-10)</span>
                   <span className="text-base font-semibold tabular-nums text-[#B91C1C]">
                     {scoringResult.falsePositives}
                   </span>
                 </div>
               </div>
 
-              {/* Post-Submission Note on CRM Modelling Audit Flags */}
-              <p className="text-xs text-[#00263E] bg-[#71C7B9]/15 border border-[#71C7B9]/40 rounded px-3 py-2">
-                Tip: Switch to the <strong>Modelling Figures</strong> tab in the left CRM pane to
-                inspect the newly unlocked post-review audit flags beside the verified figures.
-              </p>
+              {/* Post-Submission Guidance: Progressive Reveal vs. Full Audit Unlock */}
+              {fullRevealUnlocked ? (
+                hasModellingAuditFlags ? (
+                  <p className="text-xs text-[#00263E] bg-[#71C7B9]/15 border border-[#71C7B9]/40 rounded px-3 py-2">
+                    Tip: Switch to the <strong>Modelling Figures</strong> tab in the left CRM pane
+                    to inspect the newly unlocked post-review audit flags beside the verified
+                    figures.
+                  </p>
+                ) : null
+              ) : (
+                <div className="bg-amber-50/80 border border-amber-200 rounded-md px-3.5 py-3 space-y-2 text-xs text-[#00263E]">
+                  <div className="flex items-start gap-2">
+                    <Lightbulb
+                      className="w-4 h-4 text-[#B45309] shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    />
+                    <div className="space-y-1.5">
+                      <p className="font-semibold text-[#00263E]">
+                        Attempt {feedbackVisibility?.attemptNumber ?? 1} Feedback — Keep Refining
+                      </p>
+                      <p className="text-[#5C5959] leading-relaxed">
+                        {scoringResult.missedFlaws > 0
+                          ? `You found ${scoringResult.detectedFlaws} of ${scoringResult.totalFlaws} compliance issues (${scoringResult.missedFlaws} still unflagged). Unflagged clauses stay hidden until you pass so you can practise spotting them yourself.`
+                          : 'You spotted all compliance issues, but check your categories or incorrect flags below and retry to reach 80%+.'}
+                      </p>
+
+                      {feedbackVisibility?.showSectionHints ? (
+                        <div className="pt-1">
+                          <p className="font-semibold text-[#B45309]">
+                            Section Hint — Take another look at:
+                          </p>
+                          <ul className="mt-1 list-disc pl-4 space-y-0.5 text-[#00263E]">
+                            {feedbackVisibility.missedSections.map((sec) => (
+                              <li key={sec}>{sec}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      ) : null}
+
+                      {feedbackVisibility?.canUnlockStudyMode ? (
+                        <div className="pt-1.5">
+                          <button
+                            type="button"
+                            onClick={onUnlockStudyMode}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#0020A5] bg-white border border-[#0020A5] hover:bg-[#EEF5FB] hover:border-[#157AC0] rounded-md transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#157AC0] focus-visible:outline-offset-2"
+                          >
+                            <Eye className="w-3.5 h-3.5" aria-hidden="true" />
+                            Show Full Answer Key (Study Mode)
+                          </button>
+                        </div>
+                      ) : null}
+                    </div>
+                  </div>
+                </div>
+              )}
 
               {/* Review Controls: Copy Summary + Retry + Filter Bar */}
               <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#E2E8F0]">
@@ -379,24 +525,29 @@ export function SoaPane({
                   {(
                     [
                       { id: 'all', label: `All (${scoringResult.evaluations.length})` },
-                      { id: 'flaws', label: `Planted Flaws (${scoringResult.totalFlaws})` },
+                      ...(fullRevealUnlocked
+                        ? [{ id: 'flaws', label: `Compliance Issues (${scoringResult.totalFlaws})` }]
+                        : []),
                       { id: 'flagged', label: `Your Flags (${scoringResult.flaggedCount})` },
                       {
                         id: 'errors',
-                        label: `Gaps (${
-                          scoringResult.missedFlaws +
-                          scoringResult.falsePositives +
-                          scoringResult.impreciseCategoryMatches
+                        label: `Needs Review (${
+                          fullRevealUnlocked
+                            ? scoringResult.missedFlaws +
+                              scoringResult.falsePositives +
+                              scoringResult.impreciseCategoryMatches
+                            : scoringResult.falsePositives +
+                              scoringResult.impreciseCategoryMatches
                         })`,
                       },
-                    ] as const
+                    ] as Array<{ id: ReviewFilter; label: string }>
                   ).map((btn) => (
                     <button
                       key={btn.id}
                       type="button"
                       onClick={() => setReviewFilter(btn.id)}
                       className={`px-2.5 py-1 text-xs font-semibold rounded transition-all duration-150 cursor-pointer whitespace-nowrap tabular-nums focus-visible:outline-2 focus-visible:outline-[#157AC0] ${
-                        reviewFilter === btn.id
+                        activeReviewFilter === btn.id
                           ? 'bg-[#157AC0] text-white shadow-xs'
                           : 'text-[#00263E] hover:bg-[#EEF5FB] hover:text-[#157AC0]'
                       }`}
@@ -455,8 +606,12 @@ export function SoaPane({
                     const clauseNumber =
                       cartridge.draftClauses.findIndex((c) => c.id === clause.id) + 1;
                     const existingFlag = flags[clause.id];
+                    const isCleared = !existingFlag && clearedClauses.has(clause.id);
                     const isOpen = !isSubmitted && openClauseId === clause.id;
                     const evaluation = evalById.get(clause.id);
+                    const revealLevel = evaluation
+                      ? getClauseRevealLevel(evaluation, fullRevealUnlocked)
+                      : 'neutral_hidden';
 
                     let containerStyle =
                       'border-[#E2E8F0] bg-white hover:border-[#157AC0] hover:bg-[#F4F8FC]';
@@ -466,8 +621,11 @@ export function SoaPane({
                       } else if (existingFlag) {
                         containerStyle =
                           'border-red-300 bg-red-50/40 hover:border-[#B91C1C] hover:bg-red-50/60';
+                      } else if (isCleared) {
+                        containerStyle =
+                          'border-emerald-200 bg-emerald-50/20 hover:border-[#157AC0] hover:bg-[#F4F8FC]';
                       }
-                    } else if (evaluation) {
+                    } else if (evaluation && revealLevel !== 'neutral_hidden') {
                       if (evaluation.outcome === 'exact_match') {
                         containerStyle = 'border-emerald-300 bg-emerald-50/35';
                       } else if (evaluation.outcome === 'imprecise_category') {
@@ -480,6 +638,8 @@ export function SoaPane({
                       } else {
                         containerStyle = 'border-[#E2E8F0] bg-white';
                       }
+                    } else if (isSubmitted) {
+                      containerStyle = 'border-[#E2E8F0] bg-white';
                     }
 
                     return (
@@ -496,13 +656,17 @@ export function SoaPane({
                           >
                             <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5 text-xs">
                               <span className="tabular-nums font-medium text-[#5C5959]">
-                                Clause {clauseNumber}{' '}
-                                <span className="text-[#5C5959]/75">· Ref: {clause.id}</span>
+                                Clause {clauseNumber}
                               </span>
                               {existingFlag ? (
                                 <span className="inline-flex items-center gap-1 font-semibold text-[#B91C1C]">
                                   <Flag className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                                   Flagged · {existingFlag.category}
+                                </span>
+                              ) : isCleared ? (
+                                <span className="inline-flex items-center gap-1 font-semibold text-[#15803D]">
+                                  <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                                  Cleared
                                 </span>
                               ) : (
                                 <span
@@ -537,13 +701,17 @@ export function SoaPane({
                             {/* Post-Submission Clause Header */}
                             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                               <span className="tabular-nums font-medium text-[#5C5959]">
-                                Clause {clauseNumber} · Ref: {clause.id}
-                                {clause.isFlaw
-                                  ? ` · Severity: ${clause.severity}`
-                                  : ' · Compliant Clause'}
+                                Clause {clauseNumber}
+                                {revealLevel === 'full'
+                                  ? clause.isFlaw
+                                    ? ` · Severity: ${clause.severity}`
+                                    : ' · Compliant Clause'
+                                  : ''}
                               </span>
 
-                              {evaluation ? <OutcomeLabel evaluation={evaluation} /> : null}
+                              {evaluation && revealLevel !== 'neutral_hidden' ? (
+                                <OutcomeLabel evaluation={evaluation} />
+                              ) : null}
                             </div>
 
                             {/* Clause Prose */}
@@ -551,13 +719,36 @@ export function SoaPane({
                               {clause.text}
                             </p>
 
-                            {/* Detailed Feedback & Citations */}
-                            {evaluation ? (
+                            {/* Detailed Feedback & Citations (Gated by Progressive Reveal) */}
+                            {evaluation && revealLevel === 'category_hint_only' ? (
+                              <div className="pt-3 border-t border-[#E2E8F0] space-y-2 text-xs leading-relaxed">
+                                {evaluation.selectedCategory ? (
+                                  <p className="text-[#B45309]">
+                                    <span className="font-semibold">Your Flagged Category:</span>{' '}
+                                    {evaluation.selectedCategory}
+                                  </p>
+                                ) : null}
+                                {evaluation.learnerNote ? (
+                                  <p className="text-[#00263E]">
+                                    <span className="font-semibold text-[#00263E]">
+                                      Your Return Note:
+                                    </span>{' '}
+                                    {evaluation.learnerNote}
+                                  </p>
+                                ) : null}
+                                <p className="text-[#00263E]">
+                                  <span className="font-semibold text-[#B45309]">Guidance:</span>{' '}
+                                  You spotted a real compliance issue here, but the category
+                                  isn&apos;t the best fit. Check the <strong>QA Job Aid</strong> and
+                                  try a more accurate category on your next attempt.
+                                </p>
+                              </div>
+                            ) : evaluation && revealLevel === 'full' ? (
                               <div className="pt-3 border-t border-[#E2E8F0] space-y-2 text-xs leading-relaxed">
                                 {clause.isFlaw ? (
                                   <p className="text-[#00263E]">
                                     <span className="font-semibold text-[#0020A5]">
-                                      Canonical Category:
+                                      Correct Category:
                                     </span>{' '}
                                     {clause.flawCategory}
                                   </p>
@@ -572,15 +763,6 @@ export function SoaPane({
                                   </p>
                                 ) : null}
 
-                                {evaluation.learnerNote ? (
-                                  <p className="text-[#00263E]">
-                                    <span className="font-semibold text-[#00263E]">
-                                      Your Remediation Note:
-                                    </span>{' '}
-                                    {evaluation.learnerNote}
-                                  </p>
-                                ) : null}
-
                                 <p className="text-[#00263E]">
                                   <span className="font-semibold text-[#00263E]">
                                     Audit Rationale:
@@ -588,14 +770,48 @@ export function SoaPane({
                                   {clause.feedback}
                                 </p>
 
-                                {clause.isFlaw ? (
-                                  <p className="text-[#00263E]">
-                                    <span className="font-semibold text-[#00263E]">
-                                      Expected Remediation:
-                                    </span>{' '}
-                                    {clause.expectedRemediation}
-                                  </p>
-                                ) : null}
+                                {clause.isFlaw && evaluation.learnerNote ? (
+                                  <div className="space-y-1.5 pt-1">
+                                    <p className="text-[11px] font-semibold text-[#5C5959]">
+                                      Compare your return note against the model QA remediation:
+                                    </p>
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                                      <div className="bg-[#F7F9FC] border border-[#E2E8F0] rounded p-2.5">
+                                        <p className="font-semibold text-[#00263E] mb-1">
+                                          Your Return Note
+                                        </p>
+                                        <p className="text-[#00263E]">{evaluation.learnerNote}</p>
+                                      </div>
+                                      <div className="bg-[#EEF5FB]/60 border border-[#157AC0]/25 rounded p-2.5">
+                                        <p className="font-semibold text-[#0020A5] mb-1">
+                                          Model QA Remediation
+                                        </p>
+                                        <p className="text-[#00263E]">
+                                          {clause.expectedRemediation}
+                                        </p>
+                                      </div>
+                                    </div>
+                                  </div>
+                                ) : (
+                                  <>
+                                    {evaluation.learnerNote ? (
+                                      <p className="text-[#00263E]">
+                                        <span className="font-semibold text-[#00263E]">
+                                          Your Return Note:
+                                        </span>{' '}
+                                        {evaluation.learnerNote}
+                                      </p>
+                                    ) : null}
+                                    {clause.isFlaw ? (
+                                      <p className="text-[#00263E]">
+                                        <span className="font-semibold text-[#00263E]">
+                                          Model QA Remediation:
+                                        </span>{' '}
+                                        {clause.expectedRemediation}
+                                      </p>
+                                    ) : null}
+                                  </>
+                                )}
 
                                 <p className="text-[#5C5959] tabular-nums">
                                   Citation: {clause.citation}
@@ -661,6 +877,20 @@ export function SoaPane({
                                       </option>
                                     ))}
                                   </select>
+                                  <div className="mt-1.5 flex flex-wrap items-baseline justify-between gap-2 text-[11px] text-[#5C5959]">
+                                    <span>
+                                      {draftCategory && CATEGORY_SCOPE_DESCRIPTIONS[draftCategory]
+                                        ? CATEGORY_SCOPE_DESCRIPTIONS[draftCategory]
+                                        : 'Pick the category that best describes the root compliance issue.'}
+                                    </span>
+                                    <button
+                                      type="button"
+                                      onClick={onOpenToolkit}
+                                      className="font-semibold text-[#0020A5] hover:underline cursor-pointer whitespace-nowrap shrink-0"
+                                    >
+                                      Not sure? Open QA Job Aid
+                                    </button>
+                                  </div>
                                 </div>
 
                                 <div>
@@ -678,6 +908,12 @@ export function SoaPane({
                                     placeholder="Briefly note what needs to be fixed before adviser sign-off..."
                                     className="w-full bg-white border border-[#E2E8F0] hover:border-[#157AC0] rounded-md px-3 py-2 text-sm text-[#00263E] placeholder:text-[#5C5959]/70 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[#157AC0]"
                                   />
+                                  {scormActive ? (
+                                    <p className="text-[11px] text-[#5C5959] mt-1 tabular-nums">
+                                      Flags save automatically; notes up to {MAX_SCORM_NOTE_CHARS}{' '}
+                                      characters are saved if you close this window.
+                                    </p>
+                                  ) : null}
                                 </div>
                               </div>
                             ) : (
@@ -699,7 +935,7 @@ export function SoaPane({
                                   <button
                                     type="button"
                                     onClick={() => {
-                                      onRemoveFlag(clause.id);
+                                      onRemoveFlag(clause.id, false);
                                       setOpenClauseId(null);
                                       setDrawerValidationError(null);
                                     }}
@@ -787,35 +1023,35 @@ function OutcomeLabel({ evaluation }: { evaluation: ClauseEvaluation }) {
       return (
         <span className="inline-flex items-center gap-1 font-semibold text-[#15803D] tabular-nums">
           <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
-          Exact Match (+{evaluation.pointsDelta})
+          Correct Flag (+{evaluation.pointsDelta})
         </span>
       );
     case 'imprecise_category':
       return (
         <span className="inline-flex items-center gap-1 font-semibold text-[#B45309] tabular-nums">
           <AlertTriangle className="w-4 h-4 shrink-0" aria-hidden="true" />
-          Imprecise Category (+{evaluation.pointsDelta})
+          Issue Found — Wrong Category (+{evaluation.pointsDelta})
         </span>
       );
     case 'missed_flaw':
       return (
         <span className="inline-flex items-center gap-1 font-semibold text-[#B91C1C] tabular-nums">
           <ShieldAlert className="w-4 h-4 shrink-0" aria-hidden="true" />
-          Missed Flaw (0)
+          Missed Issue (0)
         </span>
       );
     case 'false_positive':
       return (
         <span className="inline-flex items-center gap-1 font-semibold text-[#B91C1C] tabular-nums">
           <XCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
-          False Positive ({evaluation.pointsDelta})
+          Incorrect Flag ({evaluation.pointsDelta})
         </span>
       );
     case 'clean_cleared':
       return (
         <span className="inline-flex items-center gap-1 font-medium text-[#5C5959] tabular-nums">
           <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-          Clean Cleared (0)
+          Compliant — Cleared
         </span>
       );
   }

@@ -7,8 +7,9 @@ export type CrmTabId = 'factFind' | 'modellingFigures' | 'adviserBriefAndFileNot
 interface CrmPaneProps {
   cartridge: ScenarioCartridge;
   activeTab: CrmTabId;
+  visitedTabs: Set<CrmTabId>;
   onSelectTab: (tab: CrmTabId) => void;
-  isSubmitted: boolean;
+  revealAuditFlags: boolean;
 }
 
 const CRM_TABS: Array<{ id: CrmTabId; label: string; icon: typeof Users }> = [
@@ -17,7 +18,13 @@ const CRM_TABS: Array<{ id: CrmTabId; label: string; icon: typeof Users }> = [
   { id: 'adviserBriefAndFileNotes', label: 'Adviser Brief & File Notes', icon: FileText },
 ];
 
-export function CrmPane({ cartridge, activeTab, onSelectTab, isSubmitted }: CrmPaneProps) {
+export function CrmPane({
+  cartridge,
+  activeTab,
+  visitedTabs,
+  onSelectTab,
+  revealAuditFlags,
+}: CrmPaneProps) {
   const { factFind, modellingFigures, adviserBriefAndFileNotes } = cartridge.crmTabs;
   const hasCentrelinkColumn = factFind.balanceSheet.assets.some(
     (asset) => typeof asset.centrelinkAssessable === 'number'
@@ -45,6 +52,11 @@ export function CrmPane({ cartridge, activeTab, onSelectTab, isSubmitted }: CrmP
           {CRM_TABS.map((tab) => {
             const Icon = tab.icon;
             const selected = activeTab === tab.id;
+            const unvisited = !visitedTabs.has(tab.id);
+            const noteCount =
+              tab.id === 'adviserBriefAndFileNotes'
+                ? adviserBriefAndFileNotes.verificationFileNotes.length
+                : null;
             return (
               <button
                 key={tab.id}
@@ -64,7 +76,17 @@ export function CrmPane({ cartridge, activeTab, onSelectTab, isSubmitted }: CrmP
                   }`}
                   aria-hidden="true"
                 />
-                {tab.label}
+                <span>{tab.label}</span>
+                {noteCount ? (
+                  <span className="text-[11px] text-[#5C5959] tabular-nums">({noteCount})</span>
+                ) : null}
+                {unvisited ? (
+                  <span
+                    title="Not yet viewed"
+                    aria-label="Not yet viewed"
+                    className="w-1.5 h-1.5 rounded-full bg-[#157AC0] shrink-0"
+                  />
+                ) : null}
               </button>
             );
           })}
@@ -422,8 +444,8 @@ export function CrmPane({ cartridge, activeTab, onSelectTab, isSubmitted }: CrmP
                   <h3 className="text-xs font-semibold text-[#0020A5]">{section.title}</h3>
                 </div>
 
-                {/* Anti-Spoiler Guard: ONLY render highlightFlag after submission */}
-                {isSubmitted && section.highlightFlag ? (
+                {/* Anti-Spoiler Guard: ONLY render highlightFlag after full review is unlocked */}
+                {revealAuditFlags && section.highlightFlag ? (
                   <div
                     role="note"
                     data-testid={`highlight-flag-${section.id}`}

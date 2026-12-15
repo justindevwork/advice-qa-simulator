@@ -281,7 +281,7 @@
       "severity": "None",
       "flawCategory": "None",
       "expectedRemediation": "No remediation required — compliant clause.",
-      "feedback": "Clean decoy. The scope of advice and explicit exclusions match the signed Engagement Letter and satisfy s961B(2)(a) and ASIC RG 175.",
+      "feedback": "Compliant clause. The scope of advice and explicit exclusions match the signed Engagement Letter and satisfy s961B(2)(a) and ASIC RG 175.",
       "citation": "Corporations Act 2001 s961B(2)(a); ASIC RG 175",
       "points": 0
     },
@@ -293,7 +293,7 @@
       "severity": "None",
       "flawCategory": "None",
       "expectedRemediation": "No remediation required — compliant clause.",
-      "feedback": "Clean decoy. All four confirmed client goals, dollar amounts, and timeframes reconcile accurately to the Fact Find and discovery file note.",
+      "feedback": "Compliant clause. All four confirmed client goals, dollar amounts, and timeframes reconcile accurately to the Fact Find and discovery file note.",
       "citation": "Corporations Act 2001 s961B(2)(a)",
       "points": 0
     },
@@ -305,7 +305,7 @@
       "severity": "None",
       "flawCategory": "None",
       "expectedRemediation": "No remediation required — compliant clause.",
-      "feedback": "Clean decoy. SG (12% x $95,000 = $11,400), total CC ($17,400 vs. $32,500 cap), net tax saving ($1,020), and cashflow impact ($4,080) are 100% mathematically reconciled and compliant.",
+      "feedback": "Compliant clause. SG (12% x $95,000 = $11,400), total CC ($17,400 vs. $32,500 cap), net tax saving ($1,020), and cashflow impact ($4,080) are 100% mathematically reconciled and compliant.",
       "citation": "ATO FY2026–27 Concessional Contributions Cap ($32,500) & 12% SG Rate",
       "points": 0
     },
@@ -329,7 +329,7 @@
       "severity": "None",
       "flawCategory": "None",
       "expectedRemediation": "No remediation required — compliant clause.",
-      "feedback": "Clean decoy. Retaining a competitive, risk-aligned super fund where switching offers no net benefit is textbook Best Interests Duty compliance.",
+      "feedback": "Compliant clause. Retaining a competitive, risk-aligned super fund where switching offers no net benefit is textbook Best Interests Duty compliance.",
       "citation": "Corporations Act 2001 s961B; ASIC RG 175",
       "points": 0
     },
@@ -353,7 +353,7 @@
       "severity": "None",
       "flawCategory": "None",
       "expectedRemediation": "No remediation required — compliant clause.",
-      "feedback": "Clean decoy. The 60/40 Balanced allocation aligns with Daniel's confirmed risk profile and tolerance band in the Fact Find.",
+      "feedback": "Compliant clause. The 60/40 Balanced allocation aligns with Daniel's confirmed risk profile and tolerance band in the Fact Find.",
       "citation": "Corporations Act 2001 s961B",
       "points": 0
     },
@@ -365,7 +365,7 @@
       "severity": "None",
       "flawCategory": "None",
       "expectedRemediation": "No remediation required — compliant clause.",
-      "feedback": "Clean decoy. Joint ownership accurately reflects both clients' FY2026–27 marginal tax rates and clearly states the tax and administrative rationale.",
+      "feedback": "Compliant clause. Joint ownership accurately reflects both clients' FY2026–27 marginal tax rates and clearly states the tax and administrative rationale.",
       "citation": "Corporations Act 2001 s961B; ATO FY2026–27 Resident Tax Rates",
       "points": 0
     },
@@ -401,7 +401,7 @@
       "severity": "None",
       "flawCategory": "None",
       "expectedRemediation": "No remediation required — compliant clause.",
-      "feedback": "Clean decoy. The pre-tax equivalent offset return math is exact (6.10% / 0.68 = 8.97%; 6.10% / 0.61 = 10.00%) and aligns with the clients' liquidity preferences.",
+      "feedback": "Compliant clause. The pre-tax equivalent offset return math is exact (6.10% / 0.68 = 8.97%; 6.10% / 0.61 = 10.00%) and aligns with the clients' liquidity preferences.",
       "citation": "ATO FY2026–27 Resident Tax Rates",
       "points": 0
     },
@@ -413,7 +413,7 @@
       "severity": "None",
       "flawCategory": "None",
       "expectedRemediation": "No remediation required — compliant clause.",
-      "feedback": "Clean decoy. Every figure in the Fee Schedule reconciles 100% to the verified PDS/Modelling Figures and the signed Engagement Letter.",
+      "feedback": "Compliant clause. Every figure in the Fee Schedule reconciles 100% to the verified PDS/Modelling Figures and the signed Engagement Letter.",
       "citation": "Corporations Act 2001 s947D(2)(a) & s962G (Ongoing Fee Arrangements)",
       "points": 0
     },
@@ -437,7 +437,7 @@
       "severity": "None",
       "flawCategory": "None",
       "expectedRemediation": "No remediation required — compliant clause.",
-      "feedback": "Clean decoy. Accurately states the FY2026–27 legislative baseline and superannuation preservation rules.",
+      "feedback": "Compliant clause. Accurately states the FY2026–27 legislative baseline and superannuation preservation rules.",
       "citation": "SIS Regulations 1994 Schedule 1; ATO FY2026–27 Rates",
       "points": 0
     },
@@ -449,7 +449,7 @@
       "severity": "None",
       "flawCategory": "None",
       "expectedRemediation": "No remediation required — compliant clause.",
-      "feedback": "Clean decoy. Standard implementation, cooling-off, consent, and 30-day advice validity disclosures are compliant.",
+      "feedback": "Compliant clause. Standard implementation, cooling-off, consent, and 30-day advice validity disclosures are compliant.",
       "citation": "Corporations Act 2001 s1019B & s962S",
       "points": 0
     }

@@ -249,7 +249,7 @@ export function ScenarioHub({
                         {entry.domains.join(' · ')}
                       </p>
                       <p className="text-[#5C5959] tabular-nums">
-                        {entry.clauseCount} SOA sections · {entry.flawCount} hidden issues
+                        {entry.clauseCount} SOA clauses · {entry.flawCount} hidden issues
                       </p>
                     </div>
                   </div>

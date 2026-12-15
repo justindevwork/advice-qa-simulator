@@ -1,4 +1,4 @@
-import { ArrowLeft, BookOpen, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, BookOpen, CheckCircle2, Info } from 'lucide-react';
 
 interface TopBarProps {
   mode: 'hub' | 'workspace' | 'notice';
@@ -7,6 +7,8 @@ interface TopBarProps {
   totalClauses?: number;
   isSubmitted?: boolean;
   hideHubNav?: boolean;
+  caseBriefOpen?: boolean;
+  onToggleCaseBrief?: () => void;
   onNavigateHub: () => void;
   onOpenToolkit: () => void;
   onRequestSubmit?: () => void;
@@ -20,6 +22,8 @@ export function TopBar({
   totalClauses = 15,
   isSubmitted = false,
   hideHubNav = false,
+  caseBriefOpen = false,
+  onToggleCaseBrief,
   onNavigateHub,
   onOpenToolkit,
   onRequestSubmit,
@@ -37,26 +41,26 @@ export function TopBar({
         {/* Zone 1: Brand + Clean Truncating Scenario Breadcrumb */}
         <div className="flex-1 min-w-0 flex items-center gap-2.5 overflow-hidden">
           {hideHubNav ? (
-            <span className="text-sm lg:text-base font-semibold tracking-tight text-[#0020A5] whitespace-nowrap shrink-0">
+            <span className="text-sm lg:text-base font-semibold tracking-tight text-[#0020A5] truncate min-w-0">
               AU Paraplanning Pre-Vet QA Simulator
             </span>
           ) : (
             <button
               type="button"
               onClick={onNavigateHub}
-              className="text-sm lg:text-base font-semibold tracking-tight text-[#0020A5] hover:text-[#157AC0] transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#157AC0] focus-visible:outline-offset-2 rounded"
+              className="text-sm lg:text-base font-semibold tracking-tight text-[#0020A5] hover:text-[#157AC0] transition-colors duration-150 cursor-pointer truncate min-w-0 focus-visible:outline-2 focus-visible:outline-[#157AC0] focus-visible:outline-offset-2 rounded"
             >
               AU Paraplanning Pre-Vet QA Simulator
             </button>
           )}
           {mode === 'workspace' && scenarioTitle ? (
             <>
-              <span className="text-[#E2E8F0] hidden md:inline shrink-0" aria-hidden="true">
+              <span className="text-[#E2E8F0] hidden xl:inline shrink-0" aria-hidden="true">
                 /
               </span>
               <span
                 title={scenarioTitle}
-                className="text-xs lg:text-sm text-[#5C5959] truncate min-w-0 flex-1 hidden md:inline"
+                className="text-xs lg:text-sm text-[#5C5959] truncate min-w-0 flex-1 hidden xl:inline"
               >
                 {scenarioTitle}
               </span>
@@ -65,7 +69,7 @@ export function TopBar({
         </div>
 
         {/* Zone 2 & 3: Non-Wrapping Contextual Navigation + Single Flagged Badge + Actions */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 xl:gap-3 shrink-0">
           {mode !== 'hub' && !hideHubNav ? (
             <button
               type="button"
@@ -74,6 +78,22 @@ export function TopBar({
             >
               <ArrowLeft className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               Scenario Hub
+            </button>
+          ) : null}
+
+          {mode === 'workspace' && onToggleCaseBrief ? (
+            <button
+              type="button"
+              aria-expanded={caseBriefOpen}
+              onClick={onToggleCaseBrief}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-md border transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#157AC0] focus-visible:outline-offset-2 ${
+                caseBriefOpen
+                  ? 'bg-[#EEF5FB] border-[#157AC0] text-[#0020A5]'
+                  : 'bg-white border-[#E2E8F0] text-[#00263E] hover:bg-[#EEF5FB] hover:border-[#157AC0] hover:text-[#157AC0]'
+              }`}
+            >
+              <Info className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              Case Brief
             </button>
           ) : null}
 
