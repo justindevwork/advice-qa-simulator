@@ -1,6 +1,30 @@
 # AU Paraplanning Pre-Vet QA Simulator
 
-A 100% deterministic, zero-CDN, zero-API-key Australian financial services paraplanning quality-assurance simulator built for dual deployment on **GitHub Pages** (standalone portfolio demo) and **Moodle 4.5 LMS** (Single-SCO SCORM 1.2 packages).
+[![Live Demo](https://img.shields.io/badge/Launch-Live%20Demo-0A66C2?style=for-the-badge)](https://justindevwork.github.io/advice-qa-simulator/)
+[![SCORM 1.2](https://img.shields.io/badge/LMS-SCORM%201.2%20Ready-2E7D32?style=for-the-badge)](#)
+[![FY2026-27](https://img.shields.io/badge/Ruleset-AU%20FY2026--27-455A64?style=for-the-badge)](#)
+
+A deterministic, browser-based compliance vetting simulator built to give trainee and junior Australian paraplanners hands-on practice spotting Statement of Advice (SOA) defects before working on live client files.
+
+> **For Recruiters & Hiring Managers:** Click **Launch Live Demo** above to test the simulator directly in your browser. No login or setup is required. All scenarios use fictional client data and contain zero proprietary or employer-confidential materials.
+
+<!-- Optional: Save a screenshot of the simulator hub at docs/preview.png and uncomment the line below -->
+<!-- ![AU Paraplanning Pre-Vet QA Simulator Preview](docs/preview.png) -->
+
+---
+
+### The Training Problem It Solves
+New paraplanners often learn Australian financial advice compliance passively through slide decks and checklists, then struggle to catch subtle advice, strategy, or documentation flaws under real review pressure. This simulator bridges that gap by turning compliance pre-vetting into an interactive, repeatable practice sandbox.
+
+### Key Features
+- **Realistic FY2026-27 AU Advice Scenarios:** Manifest-driven scenario library covering everyday paraplanning compliance traps across superannuation, investments, retirement, and client documentation.
+- **Built-In Pre-Vet QA Toolkit:** Integrated job aid allowing learners to cross-check advice elements during review without leaving the workspace.
+- **Anti-Spoiler Progressive Feedback:** Guides learners toward spotting missed defects on early attempts rather than handing away the full answer key immediately.
+- **Moodle LMS & SCORM 1.2 Compatible:** Packaged as a zero-CDN, standalone static web app designed for reliable LMS tracking alongside portable JSON progress backup/restore.
+
+### Built By
+**Justin Carlo Yebes** — Training Specialist, Moodle LMS Admin & Australian Paraplanner  
+[Portfolio Hub](https://github.com/justindevwork) | [LinkedIn](https://www.linkedin.com/in/justincarloyebes/)
 
 ## Portfolio Overview
 
