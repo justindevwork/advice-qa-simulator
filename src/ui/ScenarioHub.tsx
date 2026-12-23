@@ -114,12 +114,12 @@ export function ScenarioHub({
   };
 
   return (
-    <main className="flex-1 flex flex-col bg-[#F7F9FC] px-4 lg:px-8 pt-5 pb-4">
+    <main className="flex-1 flex flex-col bg-[#F8F9FA] px-4 lg:px-8 pt-5 pb-4">
       <div className="max-w-6xl w-full mx-auto flex-1 flex flex-col gap-5">
         {/* Compact Hero Banner (Moodle-iFrame Safe: <= 140px) */}
-        <section className="rounded-lg overflow-hidden border border-[#0020A5]">
-          <div className="bg-[#0020A5] text-white px-6 py-4 lg:px-7 lg:py-4">
-            <p className="text-xs font-semibold text-[#00FFD5] tracking-wide">
+        <section className="rounded-lg overflow-hidden border border-[#27272A]">
+          <div className="bg-[#27272A] text-white px-6 py-4 lg:px-7 lg:py-4">
+            <p className="text-xs font-semibold text-[#D4D4D8] tracking-wide">
               AU Paraplanning Training
             </p>
             <h1 className="text-xl lg:text-2xl font-semibold tracking-tight text-white mt-0.5 text-balance">
@@ -132,17 +132,17 @@ export function ScenarioHub({
           </div>
 
           {/* Learner-Centric Mastery Strip with Collapsible Scoring Guidance */}
-          <div className="bg-[#00263E] text-slate-100 px-6 py-2.5 lg:px-7 border-t border-[#71C7B9]/30">
+          <div className="bg-[#18181B] text-slate-100 px-6 py-2.5 lg:px-7 border-t border-[#A1A1AA]/30">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <p className="tabular-nums text-slate-100">
-                <strong className="text-[#00FFD5] font-semibold">Mastery Target:</strong> Score
+                <strong className="text-[#D4D4D8] font-semibold">Mastery Target:</strong> Score
                 80%+ by identifying at least 4 of 5 hidden issues.
               </p>
               <button
                 type="button"
                 aria-expanded={scoringExpanded}
                 onClick={() => setScoringExpanded((prev) => !prev)}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#00FFD5] hover:text-white transition-colors duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#00FFD5] focus-visible:outline-offset-2 rounded"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#D4D4D8] hover:text-white transition-colors duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#D4D4D8] focus-visible:outline-offset-2 rounded"
               >
                 <Info className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 How Scoring Works
@@ -182,14 +182,14 @@ export function ScenarioHub({
                 <button
                   type="button"
                   onClick={onDownloadQuarantine}
-                  className="px-3 py-1.5 text-xs font-medium text-[#00263E] bg-white border border-amber-300 rounded hover:bg-[#EEF5FB] hover:border-[#157AC0] transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#157AC0] focus-visible:outline-offset-2"
+                  className="px-3 py-1.5 text-xs font-medium text-[#18181B] bg-white border border-amber-300 rounded hover:bg-[#F4F4F5] hover:border-[#3F3F46] transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#3F3F46] focus-visible:outline-offset-2"
                 >
                   Export Raw Blob
                 </button>
                 <button
                   type="button"
                   onClick={onDismissQuarantine}
-                  className="px-3 py-1.5 text-xs font-medium text-[#B45309] hover:underline transition-colors duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#157AC0] focus-visible:outline-offset-2 rounded"
+                  className="px-3 py-1.5 text-xs font-medium text-[#B45309] hover:underline transition-colors duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#3F3F46] focus-visible:outline-offset-2 rounded"
                 >
                   Dismiss
                 </button>
@@ -200,8 +200,8 @@ export function ScenarioHub({
 
         {/* Choose a Practice Case */}
         <section aria-labelledby="active-scenarios-heading" className="space-y-3.5">
-          <div className="border-b border-[#E2E8F0] pb-2">
-            <h2 id="active-scenarios-heading" className="text-lg font-semibold text-[#0020A5]">
+          <div className="border-b border-[#E4E4E7] pb-2">
+            <h2 id="active-scenarios-heading" className="text-lg font-semibold text-[#27272A]">
               Choose a Practice Case
             </h2>
           </div>
@@ -217,44 +217,44 @@ export function ScenarioHub({
                 <article
                   key={entry.id}
                   onClick={() => onLaunchScenario(entry.id)}
-                  className="group bg-white border border-[#E2E8F0] hover:border-[#157AC0] hover:bg-[#F4F8FC] hover:shadow-[0_4px_14px_rgba(0,32,165,0.08)] rounded-lg p-5 flex flex-col justify-between gap-4 transition-all duration-150 cursor-pointer"
+                  className="group bg-white border border-[#E4E4E7] hover:border-[#3F3F46] hover:bg-[#FAFAFA] hover:shadow-[0_4px_14px_rgba(24,24,27,0.08)] rounded-lg p-5 flex flex-col justify-between gap-4 transition-all duration-150 cursor-pointer"
                 >
                   <div className="space-y-3">
                     {/* Crisp Top Metadata Row (No Duplicate Level Labels) */}
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="bg-[#71C7B9]/20 text-[#00263E] font-semibold px-2 py-0.5 rounded whitespace-nowrap">
+                        <span className="bg-[#A1A1AA]/20 text-[#18181B] font-semibold px-2 py-0.5 rounded whitespace-nowrap">
                           {formatDifficultyBadge(entry.difficulty)}
                         </span>
-                        <span className="text-[#5C5959] font-medium">
+                        <span className="text-[#52525B] font-medium">
                           {formatExperienceTag(entry.targetExperience)}
                         </span>
                       </div>
                       {rulesChip ? (
-                        <span className="bg-[#EEF5FB] text-[#0020A5] font-semibold px-2 py-0.5 rounded tabular-nums whitespace-nowrap">
+                        <span className="bg-[#F4F4F5] text-[#27272A] font-semibold px-2 py-0.5 rounded tabular-nums whitespace-nowrap">
                           {rulesChip}
                         </span>
                       ) : null}
                     </div>
 
                     {/* Focused Client Case Title */}
-                    <h3 className="text-lg font-semibold text-[#0020A5] group-hover:text-[#157AC0] transition-colors duration-150 leading-snug">
+                    <h3 className="text-lg font-semibold text-[#27272A] group-hover:text-[#3F3F46] transition-colors duration-150 leading-snug">
                       {formatCaseTitle(entry.title)}
                     </h3>
 
                     {/* Domains + Clean Learner Scope Copy */}
                     <div className="space-y-1 text-xs">
-                      <p className="text-[#5C5959] leading-relaxed">
-                        <span className="font-semibold text-[#00263E]">Advice Areas:</span>{' '}
+                      <p className="text-[#52525B] leading-relaxed">
+                        <span className="font-semibold text-[#18181B]">Advice Areas:</span>{' '}
                         {entry.domains.join(' · ')}
                       </p>
-                      <p className="text-[#5C5959] tabular-nums">
+                      <p className="text-[#52525B] tabular-nums">
                         {entry.clauseCount} SOA clauses · {entry.flawCount} hidden issues
                       </p>
                     </div>
                   </div>
 
-                  <div className="pt-3.5 border-t border-[#E2E8F0] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                  <div className="pt-3.5 border-t border-[#E4E4E7] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                     <div className="text-xs space-y-0.5">
                       {hasAttempt ? (
                         <div className="flex flex-wrap items-center gap-1.5 font-medium">
@@ -269,21 +269,21 @@ export function ScenarioHub({
                               Not Yet Passed
                             </span>
                           )}
-                          <span className="text-[#E2E8F0]" aria-hidden="true">
+                          <span className="text-[#E4E4E7]" aria-hidden="true">
                             ·
                           </span>
-                          <span className="text-[#00263E] font-semibold tabular-nums">
+                          <span className="text-[#18181B] font-semibold tabular-nums">
                             Best Score: {rec.bestScore}%
                           </span>
-                          <span className="text-[#E2E8F0]" aria-hidden="true">
+                          <span className="text-[#E4E4E7]" aria-hidden="true">
                             ·
                           </span>
-                          <span className="text-[#5C5959] tabular-nums">
+                          <span className="text-[#52525B] tabular-nums">
                             {rec.attemptCount} {rec.attemptCount === 1 ? 'attempt' : 'attempts'}
                           </span>
                         </div>
                       ) : (
-                        <span className="text-[#5C5959]">Not yet attempted</span>
+                        <span className="text-[#52525B]">Not yet attempted</span>
                       )}
                       {draftCount > 0 && !rec?.isSubmittedView ? (
                         <p className="text-[#B45309] font-semibold tabular-nums">
@@ -299,7 +299,7 @@ export function ScenarioHub({
                         e.stopPropagation();
                         onLaunchScenario(entry.id);
                       }}
-                      className="inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-[#0020A5] group-hover:bg-[#157AC0] hover:bg-[#157AC0] hover:-translate-y-px hover:shadow-[0_4px_12px_rgba(0,32,165,0.22)] active:translate-y-0 rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#157AC0] focus-visible:outline-offset-2"
+                      className="inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-[#27272A] group-hover:bg-[#3F3F46] hover:bg-[#3F3F46] hover:-translate-y-px hover:shadow-[0_4px_12px_rgba(24,24,27,0.20)] active:translate-y-0 rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#3F3F46] focus-visible:outline-offset-2"
                     >
                       {draftCount > 0 && !rec?.isSubmittedView
                         ? 'Resume Practice Case'
@@ -321,7 +321,7 @@ export function ScenarioHub({
         {/* Trainer/Owner-Only Roadmap Preview (?preview=roadmap) */}
         {showRoadmapPreview && comingSoon.length > 0 ? (
           <section aria-labelledby="upcoming-scenarios-heading" className="space-y-3">
-            <h2 id="upcoming-scenarios-heading" className="text-base font-semibold text-[#0020A5]">
+            <h2 id="upcoming-scenarios-heading" className="text-base font-semibold text-[#27272A]">
               Upcoming Expansion Roadmap (Trainer Preview)
             </h2>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -329,33 +329,33 @@ export function ScenarioHub({
                 <article
                   key={entry.id}
                   aria-disabled="true"
-                  className="bg-white/75 border border-[#E2E8F0] rounded-lg p-5 flex flex-col justify-between gap-4 opacity-85"
+                  className="bg-white/75 border border-[#E4E4E7] rounded-lg p-5 flex flex-col justify-between gap-4 opacity-85"
                 >
                   <div className="space-y-2">
-                    <div className="text-xs text-[#5C5959] flex flex-wrap items-center gap-2">
-                      <span className="inline-flex items-center gap-1 font-semibold text-[#00263E] bg-[#71C7B9]/20 px-2 py-0.5 rounded">
-                        <Lock className="w-3.5 h-3.5 text-[#00263E]" aria-hidden="true" />
+                    <div className="text-xs text-[#52525B] flex flex-wrap items-center gap-2">
+                      <span className="inline-flex items-center gap-1 font-semibold text-[#18181B] bg-[#A1A1AA]/20 px-2 py-0.5 rounded">
+                        <Lock className="w-3.5 h-3.5 text-[#18181B]" aria-hidden="true" />
                         Coming Soon
                       </span>
-                      <span className="font-medium text-[#00263E]">
+                      <span className="font-medium text-[#18181B]">
                         {formatDifficultyBadge(entry.difficulty)}
                       </span>
                       <span aria-hidden="true">·</span>
                       <span>{formatExperienceTag(entry.targetExperience)}</span>
                     </div>
-                    <h3 className="text-base font-semibold text-[#00263E]">
+                    <h3 className="text-base font-semibold text-[#18181B]">
                       {formatCaseTitle(entry.title)}
                     </h3>
-                    <p className="text-xs text-[#5C5959]">{entry.domains.join(' · ')}</p>
+                    <p className="text-xs text-[#52525B]">{entry.domains.join(' · ')}</p>
                   </div>
-                  <div className="pt-3 border-t border-[#E2E8F0] flex items-center justify-between text-xs text-[#5C5959]">
+                  <div className="pt-3 border-t border-[#E4E4E7] flex items-center justify-between text-xs text-[#52525B]">
                     <span className="tabular-nums">
                       {entry.clauseCount} SOA sections · {entry.flawCount} hidden issues
                     </span>
                     <button
                       type="button"
                       disabled
-                      className="px-3 py-1.5 text-xs font-medium text-[#5C5959] bg-slate-100 border border-[#E2E8F0] rounded cursor-not-allowed whitespace-nowrap"
+                      className="px-3 py-1.5 text-xs font-medium text-[#52525B] bg-slate-100 border border-[#E4E4E7] rounded cursor-not-allowed whitespace-nowrap"
                     >
                       Locked (v1.1)
                     </button>
@@ -367,7 +367,7 @@ export function ScenarioHub({
         ) : null}
 
         {/* Quiet Bottom Footer Bar: Collapsible Local Progress Utilities + Trainer Audit Stamp */}
-        <footer className="mt-auto pt-4 border-t border-[#E2E8F0] space-y-3">
+        <footer className="mt-auto pt-4 border-t border-[#E4E4E7] space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-3">
             {/* Left Side: Standalone Local Mode Collapsible Utility Toggle (Auto-hidden in SCORM mode) */}
             <div>
@@ -379,7 +379,7 @@ export function ScenarioHub({
                     setStoragePanelOpen((prev) => !prev);
                     setConfirmingReset(false);
                   }}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5C5959] hover:text-[#157AC0] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#157AC0] focus-visible:outline-offset-2 rounded"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[#52525B] hover:text-[#3F3F46] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#3F3F46] focus-visible:outline-offset-2 rounded"
                 >
                   <span>Manage Saved Progress (Backup / Reset)</span>
                   <ChevronDown
@@ -393,16 +393,16 @@ export function ScenarioHub({
             </div>
 
             {/* Right Side: Quiet Trainer Audit Stamp */}
-            <span className="text-[11px] text-[#5C5959]/75 tabular-nums select-none">
+            <span className="text-[11px] text-[#52525B]/75 tabular-nums select-none">
               FY2026–27 · v1.0
             </span>
           </div>
 
           {/* Expanded Standalone Backup / Restore / Reset Panel */}
           {!scormActive && storagePanelOpen ? (
-            <div className="bg-white border border-[#E2E8F0] rounded-md p-4 space-y-3">
+            <div className="bg-white border border-[#E4E4E7] rounded-md p-4 space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                <p className="text-xs text-[#5C5959]">
+                <p className="text-xs text-[#52525B]">
                   Progress is stored locally in this browser. Export a backup file to transfer
                   records or clear local data below.
                 </p>
@@ -417,7 +417,7 @@ export function ScenarioHub({
                         message: 'Versioned JSON progress backup downloaded.',
                       });
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#0020A5] bg-white border border-[#0020A5] hover:bg-[#EEF5FB] hover:border-[#157AC0] rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#157AC0] focus-visible:outline-offset-2"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#27272A] bg-white border border-[#27272A] hover:bg-[#F4F4F5] hover:border-[#3F3F46] rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#3F3F46] focus-visible:outline-offset-2"
                   >
                     <Download className="w-3.5 h-3.5" aria-hidden="true" />
                     Export JSON Backup
@@ -434,7 +434,7 @@ export function ScenarioHub({
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#00263E] bg-white border border-[#00263E]/40 hover:bg-[#EEF5FB] hover:border-[#157AC0] hover:text-[#0020A5] rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#157AC0] focus-visible:outline-offset-2"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#18181B] bg-white border border-[#18181B]/40 hover:bg-[#F4F4F5] hover:border-[#3F3F46] hover:text-[#27272A] rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#3F3F46] focus-visible:outline-offset-2"
                   >
                     <Upload className="w-3.5 h-3.5" aria-hidden="true" />
                     Restore JSON Backup
@@ -447,7 +447,7 @@ export function ScenarioHub({
                         setConfirmingReset(true);
                         setUtilityFeedback(null);
                       }}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#B91C1C] bg-white border border-[#B91C1C]/40 hover:bg-red-50 hover:border-[#B91C1C] rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#157AC0] focus-visible:outline-offset-2"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#B91C1C] bg-white border border-[#B91C1C]/40 hover:bg-red-50 hover:border-[#B91C1C] rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#3F3F46] focus-visible:outline-offset-2"
                     >
                       <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
                       Reset Local Progress
@@ -467,14 +467,14 @@ export function ScenarioHub({
                             message: 'All local progress and drafts have been cleared.',
                           });
                         }}
-                        className="px-2.5 py-1 text-xs font-semibold text-white bg-[#B91C1C] hover:bg-red-800 rounded transition-colors duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#157AC0] focus-visible:outline-offset-2"
+                        className="px-2.5 py-1 text-xs font-semibold text-white bg-[#B91C1C] hover:bg-red-800 rounded transition-colors duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#3F3F46] focus-visible:outline-offset-2"
                       >
                         Confirm Reset
                       </button>
                       <button
                         type="button"
                         onClick={() => setConfirmingReset(false)}
-                        className="px-2 py-1 text-xs font-medium text-[#00263E] hover:text-[#157AC0] transition-colors duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#157AC0] rounded"
+                        className="px-2 py-1 text-xs font-medium text-[#18181B] hover:text-[#3F3F46] transition-colors duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#3F3F46] rounded"
                       >
                         Cancel
                       </button>
