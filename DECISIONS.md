@@ -30,7 +30,7 @@
 ## Confirmed Build & UX Decisions
 
 1. **Moodle SCORM 1.2 Retry Grading (`best-score-wins`):** Learners get unlimited practice retries while LMS reporting (`cmi.core.score.raw` and `cmi.core.lesson_status`) retains the highest achieved score and never downgrades a prior `passed` status.
-2. **Visual Posture:** Cool slate CRM pane paired with crisp paper Draft SOA, institutional navy/royal accents, semantic Emerald/Amber/Crimson paired with explicit text labels + icons, zero static pill clutter, and mandatory `tabular-nums` for all financial figures.
+2. **Visual Posture:** Soft cool-neutral CRM pane paired with crisp paper Draft SOA, editorial plum-indigo (`#43307A` / `#6D4CC2`) and warm champagne-gold (`#FDE68A`) accents over deep midnight ink (`#1E1B2E`), semantic Emerald/Amber/Crimson paired with explicit text labels + icons, zero static pill clutter, and mandatory `tabular-nums` for all financial figures.
 3. **Standalone Data Utilities:** Includes `schemaVersion`-stamped JSON backup export/import, corrupt-blob quarantine with raw export + safe reset, inline-confirmed local progress reset, and a one-click copyable QA Review Summary report after submission.
 4. **Submission Ergonomics:** Flagging a clause requires picking 1 of the 7 canonical breach categories before saving; remediation notes are optional; submitting with 0 flagged clauses requires a lightweight inline confirmation (no blocking `window.confirm`).
 

@@ -2,18 +2,18 @@
 
 @layer base {
   :root {
-    --sim-canvas: #f8f9fa;
-    --sim-crm-surface: #f4f4f5;
+    --sim-canvas: #f9f8fc;
+    --sim-crm-surface: #f3f2f7;
     --sim-paper: #ffffff;
-    --sim-border: #e4e4e7;
-    --sim-primary: #27272a;
-    --sim-accent: #3f3f46;
-    --sim-ink: #18181b;
-    --sim-highlight: #d4d4d8;
-    --sim-highlight-muted: #a1a1aa;
-    --sim-muted: #52525b;
-    --sim-hover-tint: #f4f4f5;
-    --sim-card-hover: #fafafa;
+    --sim-border: #e4e2ec;
+    --sim-primary: #43307a;
+    --sim-accent: #6d4cc2;
+    --sim-ink: #1e1b2e;
+    --sim-highlight: #fde68a;
+    --sim-highlight-muted: #a78bfa;
+    --sim-muted: #5b586e;
+    --sim-hover-tint: #f5f3ff;
+    --sim-card-hover: #faf9ff;
   }
 
   html,
