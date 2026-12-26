@@ -103,3 +103,12 @@ Configure each Single-SCO SCORM activity in Moodle 4.5 with:
 - **Client-Side JSON Visibility & Formative Use:** Scenario cartridges (`scenarios/*.json`) are static client-side files fetched by the browser, meaning answer keys (`isFlaw`, `highlightFlag`, `feedback`) are inspectable via browser DevTools Network/Sources. Use this simulator strictly for **formative pre-vet skill building**, not high-stakes proctored assessments.
 - **Backup & Recovery (Standalone Mode):** Standalone progress is stored locally in browser `localStorage` (`schemaVersion: 1`). Use **Export JSON Backup** on the Hub to transfer progress across browsers. Corrupted local blobs are quarantined automatically with a raw export option. SCORM mode never reads or writes `localStorage`.
 - **Scope:** 100% synthetic Australian financial planning training data; zero external CDNs, zero backend servers, zero live AI API calls.
+
+## Part of the Advice Ops Training Suite
+
+- **PaperTrail** *(this repo)* — *Australian Financial Planning Admin Simulator*
+  - Interactive operations simulator for pre-advice file checks, super rollovers, and implementation compliance QA. ([Live Demo](https://justindevwork.github.io/fpadmin-workflow-sim/))
+- **PlanCheck** — *Australian Paraplanning QA Simulator*
+  - Interactive pre-vetting simulator for spotting strategy, modelling, and compliance flaws before advice sign-off. ([Portfolio Hub](https://github.com/justindevwork))
+- **RuleShift** *(upcoming)* — *Annual Regulatory Rollover & Safety-Check Tool*
+  - Zero-install browser utility for rolling over financial year dates, statutory caps, and validated Moodle SCORM packs.
