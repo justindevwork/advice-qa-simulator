@@ -40,7 +40,7 @@ import { ToolkitModal } from './ui/ToolkitModal.tsx';
 import { TopBar } from './ui/TopBar.tsx';
 
 const DEFAULT_HUB_DISCLAIMER =
-  'SYNTHETIC TRAINING SIMULATOR ONLY: All client profiles, practices, and financial figures are 100% fictional and designed strictly for Australian paraplanning pre-vet QA training. Nothing in this application constitutes personal or general financial product advice.';
+  'SYNTHETIC TRAINING SIMULATOR ONLY: All client profiles, practices, and financial figures are 100% fictional and designed strictly for PlanCheck (Australian Paraplanning QA Simulator) training. Nothing in this application constitutes personal or general financial product advice.';
 
 function downloadTextFile(filename: string, content: string, mime = 'application/json') {
   const blob = new Blob([content], { type: mime });
@@ -136,7 +136,7 @@ export default function App() {
       }
     } catch (err) {
       setManifestError(
-        err instanceof Error ? err.message : 'Unable to load scenarios/manifest.json.'
+        err instanceof Error ? err.message : 'Unable to load the practice scenario list.'
       );
     } finally {
       setManifestLoading(false);
@@ -489,7 +489,7 @@ export default function App() {
   const handleExportBackup = useCallback(() => {
     const json = exportStoreBackupJson(store);
     const stamp = new Date().toISOString().slice(0, 10);
-    downloadTextFile(`prevet-qa-progress-backup-${stamp}.json`, json);
+    downloadTextFile(`plancheck-progress-backup-${stamp}.json`, json);
   }, [store]);
 
   const handleImportBackup = useCallback(
@@ -520,7 +520,7 @@ export default function App() {
 
   const handleDownloadQuarantine = useCallback(() => {
     if (!quarantinedRaw) return;
-    downloadTextFile('prevet-qa-quarantined-storage.txt', quarantinedRaw, 'text/plain');
+    downloadTextFile('plancheck-quarantined-storage.txt', quarantinedRaw, 'text/plain');
   }, [quarantinedRaw]);
 
   const handleDismissQuarantine = useCallback(() => {
@@ -610,13 +610,13 @@ export default function App() {
             <div className="h-5 w-48 bg-slate-200 rounded animate-pulse" />
             <div className="h-3.5 w-full bg-slate-100 rounded animate-pulse" />
             <div className="h-3.5 w-3/4 bg-slate-100 rounded animate-pulse" />
-            <p className="text-xs text-[#5B586E] pt-1">Loading scenario manifest...</p>
+            <p className="text-xs text-[#5B586E] pt-1">Loading practice scenarios...</p>
           </div>
         </main>
       ) : manifestError || !manifest ? (
         <RouteNotice
           kind="error"
-          errorMessage={manifestError ?? 'Unable to initialize scenario manifest.'}
+          errorMessage={manifestError ?? 'Unable to initialize the practice scenario list.'}
           hideReturnHub={singleActivityLocked}
           onReturnHub={() => navigateToScenario(null)}
           onRetryLoad={() => void loadManifestData()}
@@ -670,7 +670,7 @@ export default function App() {
       ) : cartridgeError || !cartridge ? (
         <RouteNotice
           kind="error"
-          errorMessage={cartridgeError ?? 'Scenario cartridge failed validation.'}
+          errorMessage={cartridgeError ?? 'This practice scenario could not be loaded.'}
           hideReturnHub={singleActivityLocked}
           onReturnHub={() => navigateToScenario(null)}
           onRetryLoad={() => void loadActiveCartridge()}

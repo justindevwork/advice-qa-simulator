@@ -40,14 +40,14 @@ export function RouteNotice({
                   ? 'Scenario Scheduled for Upcoming Release'
                   : kind === 'invalid'
                     ? 'Scenario Not Found'
-                    : 'Unable to Load Scenario Cartridge'}
+                    : 'Unable to Load Practice Scenario'}
             </h1>
 
             {kind === 'archived' && entry ? (
               <div className="mt-3 space-y-2 text-sm text-[#1E1B2E] leading-relaxed">
                 <p className="font-semibold text-[#1E1B2E]">{entry.title}</p>
                 <p>
-                  This training cartridge (
+                  This training scenario (
                   <span className="font-semibold tabular-nums">{entry.id}</span>) has been retired
                   because its legislative parameters have been superseded.
                 </p>
@@ -77,7 +77,7 @@ export function RouteNotice({
                 <span className="text-[#43307A] font-semibold tabular-nums">
                   {requestedId ?? '(empty)'}
                 </span>{' '}
-                does not match any scenario in the manifest. Verify the link parameters or choose an
+                does not match any available scenario. Verify the link parameters or choose an
                 active scenario from the Hub.
               </p>
             ) : null}

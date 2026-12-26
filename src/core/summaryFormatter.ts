@@ -36,7 +36,7 @@ export function formatQaReviewSummary(
   const fullRevealUnlocked = options.fullRevealUnlocked ?? true;
 
   const lines: string[] = [
-    `# AU Paraplanning Pre-Vet QA Review Summary`,
+    `# PlanCheck — Paraplanning QA Review Summary`,
     `Scenario: ${cartridge.meta.title} (${cartridge.meta.id})`,
     `Difficulty: ${cartridge.meta.difficulty}`,
     `Regulatory Baseline: ${cartridge.meta.regulatoryBaseline}`,

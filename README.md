@@ -1,15 +1,15 @@
-# AU Paraplanning Pre-Vet QA Simulator
+# PlanCheck — Australian Paraplanning QA Simulator
 
-[![Live Demo](https://img.shields.io/badge/Launch-Live%20Demo-0A66C2?style=for-the-badge)](https://justindevwork.github.io/advice-qa-simulator/)
+[![Live Demo](https://img.shields.io/badge/Launch-Live%20Demo-43307A?style=for-the-badge)](https://justindevwork.github.io/advice-qa-simulator/)
 [![SCORM 1.2](https://img.shields.io/badge/LMS-SCORM%201.2%20Ready-2E7D32?style=for-the-badge)](#)
 [![FY2026-27](https://img.shields.io/badge/Ruleset-AU%20FY2026--27-455A64?style=for-the-badge)](#)
 
-A deterministic, browser-based compliance vetting simulator built to give trainee and junior Australian paraplanners hands-on practice spotting Statement of Advice (SOA) defects before working on live client files.
+**PlanCheck** (*Australian Paraplanning QA Simulator*) is a deterministic, browser-based compliance vetting simulator built to give trainee and junior Australian paraplanners hands-on practice spotting Statement of Advice (SOA) defects before working on live client files.
 
-> **For Recruiters & Hiring Managers:** Click **Launch Live Demo** above to test the simulator directly in your browser. No login or setup is required. All scenarios use fictional client data and contain zero proprietary or employer-confidential materials.
+> **For Recruiters & Hiring Managers:** Click **Launch Live Demo** above to test PlanCheck directly in your browser. No login or setup is required. All scenarios use fictional client data and contain zero proprietary or employer-confidential materials.
 
 <!-- Optional: Save a screenshot of the simulator hub at docs/preview.png and uncomment the line below -->
-<!-- ![AU Paraplanning Pre-Vet QA Simulator Preview](docs/preview.png) -->
+<!-- ![PlanCheck — Australian Paraplanning QA Simulator Preview](docs/preview.png) -->
 
 ---
 
@@ -90,7 +90,9 @@ Configure each Single-SCO SCORM activity in Moodle 4.5 with:
 - [ ] **Smoke test on dummy student account:** Fail Attempt 1 → Retry & Pass Attempt 2 (`>= 80%`) → confirm `Highest grade` / `passed` persists in Moodle Gradebook, Activity Completion turns green, and a subsequent lower practice retry cannot downgrade `passed`.
 
 > **CRITICAL WARNING FOR MAINTAINERS (TEAMMATE #2+):**  
-> **NEVER change the frozen SCO identifiers** (`ITEM_CASE_01`, `ITEM_CASE_02`, `ITEM_HUB`) in `scripts/package-scorm.mjs` when re-uploading updated ZIPs to an active Moodle course. Changing an `<item identifier="...">` causes Moodle to treat the activity as a new SCO and **wipes active learner attempt history and gradebook tracking**.
+> **NEVER change the frozen technical identifiers** when re-uploading updated ZIPs or deploying updates:
+> - **Moodle SCO / Manifest IDs** (`scripts/package-scorm.mjs`): `ITEM_CASE_01`, `ITEM_CASE_02`, `ITEM_HUB`, `ORG_PREVET_QA_*`, `AU_PARAPLANNING_PREVET_QA_*` — changing an `<item identifier="...">` causes Moodle to treat the activity as a new SCO and **wipes active learner attempt history and gradebook tracking**.
+> - **Standalone `localStorage` Keys** (`src/adapters/storageAdapter.ts`): `au_paraplanning_prevet_qa_store_v1` and `au_paraplanning_prevet_qa_quarantine_v1` — remain intentionally immutable despite the **PlanCheck** display rename so existing learner progress is preserved.
 
 ---
 

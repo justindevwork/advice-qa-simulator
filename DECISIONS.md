@@ -1,4 +1,4 @@
-# Architectural & Product Decisions — AU Paraplanning Pre-Vet QA Simulator
+# Architectural & Product Decisions — PlanCheck (Australian Paraplanning QA Simulator)
 
 **Tier:** Production Tool (Local-First + SCORM 1.2 Dual-Target)  
 **Cartridge Schema Version:** `"1.0"` (`public/scenarios/manifest.json`, `case-01.json`, `case-02.json`)  
@@ -33,6 +33,7 @@
 2. **Visual Posture:** Soft cool-neutral CRM pane paired with crisp paper Draft SOA, editorial plum-indigo (`#43307A` / `#6D4CC2`) and warm champagne-gold (`#FDE68A`) accents over deep midnight ink (`#1E1B2E`), semantic Emerald/Amber/Crimson paired with explicit text labels + icons, zero static pill clutter, and mandatory `tabular-nums` for all financial figures.
 3. **Standalone Data Utilities:** Includes `schemaVersion`-stamped JSON backup export/import, corrupt-blob quarantine with raw export + safe reset, inline-confirmed local progress reset, and a one-click copyable QA Review Summary report after submission.
 4. **Submission Ergonomics:** Flagging a clause requires picking 1 of the 7 canonical breach categories before saving; remediation notes are optional; submitting with 0 flagged clauses requires a lightweight inline confirmation (no blocking `window.confirm`).
+5. **Suite Naming & Technical ID Separation (`PlanCheck`):** User-facing copy uses the display name **PlanCheck** and plain-English subtitle **Australian Paraplanning QA Simulator**, keeping developer jargon (*Workbench*, *Browser Studio*, *Cartridge*, *SCO*, *JSON Schema*, *Harness*) out of visible learner UI. Existing live technical identifiers remain strictly immutable: Moodle SCORM IDs (`ITEM_CASE_01`, `ITEM_CASE_02`, `ITEM_HUB`, `ORG_PREVET_QA_*`, `AU_PARAPLANNING_PREVET_QA_*`), `localStorage` keys (`au_paraplanning_prevet_qa_store_v1`, `au_paraplanning_prevet_qa_quarantine_v1`), `package.json` package name (`au-paraplanning-pre-vet-qa-simulator`), and scenario IDs (`case-01`, `case-02`).
 
 ---
 

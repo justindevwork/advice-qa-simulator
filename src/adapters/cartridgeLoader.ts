@@ -14,7 +14,7 @@ export async function fetchManifest(): Promise<ScenarioManifest> {
     cache: 'no-cache',
   });
   if (!response.ok) {
-    throw new Error(`Failed to load scenario manifest (HTTP ${response.status}).`);
+    throw new Error(`Failed to load the scenario list (HTTP ${response.status}).`);
   }
   const json: unknown = await response.json();
   return validateManifest(json);
@@ -24,7 +24,7 @@ export async function fetchScenarioCartridge(
   entry: ManifestScenarioEntry
 ): Promise<ScenarioCartridge> {
   if (!entry.file) {
-    throw new Error(`Scenario "${entry.id}" has no cartridge file configured.`);
+    throw new Error(`Scenario "${entry.id}" has no scenario file configured.`);
   }
   const response = await fetch(`./scenarios/${entry.file}`, {
     cache: 'no-cache',

@@ -29,7 +29,7 @@ const SINGLE_SCO_PACKAGES = [
     manifestId: 'AU_PARAPLANNING_PREVET_QA_HUB_V1',
     orgId: 'ORG_PREVET_QA_HUB',
     itemId: 'ITEM_HUB',
-    title: 'AU Paraplanning Pre-Vet QA Simulator — Scenario Hub',
+    title: 'PlanCheck — Australian Paraplanning QA Simulator (Scenario Hub)',
     parameters: null,
   },
 ];

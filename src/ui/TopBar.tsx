@@ -41,16 +41,34 @@ export function TopBar({
         {/* Zone 1: Brand + Clean Truncating Scenario Breadcrumb */}
         <div className="flex-1 min-w-0 flex items-center gap-2.5 overflow-hidden">
           {hideHubNav ? (
-            <span className="text-sm lg:text-base font-semibold tracking-tight text-[#43307A] truncate min-w-0">
-              AU Paraplanning Pre-Vet QA Simulator
+            <span
+              title="PlanCheck — Australian Paraplanning QA Simulator"
+              className="inline-flex items-baseline gap-1.5 text-sm lg:text-base font-semibold tracking-tight text-[#43307A] truncate min-w-0"
+            >
+              <span className="font-bold shrink-0">PlanCheck</span>
+              <span
+                className={`hidden sm:inline text-xs lg:text-sm font-medium text-[#5B586E] truncate ${
+                  mode === 'workspace' && scenarioTitle ? 'xl:hidden' : ''
+                }`}
+              >
+                Australian Paraplanning QA Simulator
+              </span>
             </span>
           ) : (
             <button
               type="button"
               onClick={onNavigateHub}
-              className="text-sm lg:text-base font-semibold tracking-tight text-[#43307A] hover:text-[#6D4CC2] transition-colors duration-150 cursor-pointer truncate min-w-0 focus-visible:outline-2 focus-visible:outline-[#6D4CC2] focus-visible:outline-offset-2 rounded"
+              title="PlanCheck — Australian Paraplanning QA Simulator"
+              className="inline-flex items-baseline gap-1.5 text-sm lg:text-base font-semibold tracking-tight text-[#43307A] hover:text-[#6D4CC2] transition-colors duration-150 cursor-pointer truncate min-w-0 focus-visible:outline-2 focus-visible:outline-[#6D4CC2] focus-visible:outline-offset-2 rounded"
             >
-              AU Paraplanning Pre-Vet QA Simulator
+              <span className="font-bold shrink-0">PlanCheck</span>
+              <span
+                className={`hidden sm:inline text-xs lg:text-sm font-medium text-[#5B586E] truncate ${
+                  mode === 'workspace' && scenarioTitle ? 'xl:hidden' : ''
+                }`}
+              >
+                Australian Paraplanning QA Simulator
+              </span>
             </button>
           )}
           {mode === 'workspace' && scenarioTitle ? (

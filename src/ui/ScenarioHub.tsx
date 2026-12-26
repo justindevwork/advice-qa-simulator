@@ -120,10 +120,10 @@ export function ScenarioHub({
         <section className="rounded-lg overflow-hidden border border-[#43307A]">
           <div className="bg-[#43307A] text-white px-6 py-4 lg:px-7 lg:py-4">
             <p className="text-xs font-semibold text-[#FDE68A] tracking-wide">
-              AU Paraplanning Training
+              Australian Paraplanning QA Simulator
             </p>
             <h1 className="text-xl lg:text-2xl font-semibold tracking-tight text-white mt-0.5 text-balance">
-              SOA Pre-Vet Practice Lab
+              PlanCheck
             </h1>
             <p className="text-sm text-slate-100 mt-1 leading-snug max-w-3xl">
               Review each client&apos;s file against their draft Statement of Advice to spot
