@@ -251,12 +251,12 @@ export function SoaPane({
       className="flex flex-col h-full bg-white min-h-0"
     >
       {/* SOA Document Pane Header */}
-      <div className="bg-white border-b border-[#E4E2EC] px-5 py-3 shrink-0 flex flex-wrap items-center justify-between gap-2">
+      <div className="bg-white border-b border-sim-border px-5 py-3 shrink-0 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h2 className="text-sm font-semibold text-[#43307A]">
+          <h2 className="text-sm font-semibold text-sim-primary">
             {isSubmitted ? 'QA Review Results' : 'Draft Statement of Advice'}
           </h2>
-          <p className="text-xs text-[#5B586E] mt-0.5">
+          <p className="text-xs text-sim-muted mt-0.5">
             {isSubmitted
               ? 'Review each clause outcome, audit rationale, and required remediation below.'
               : 'Click any clause below to review or flag a compliance issue.'}
@@ -281,7 +281,7 @@ export function SoaPane({
                 Draft not synced
               </span>
             ) : null}
-            <span className="inline-flex items-center px-2 py-0.5 text-xs font-medium text-[#5B586E] bg-[#F9F8FC] border border-[#E4E2EC] rounded tabular-nums whitespace-nowrap">
+            <span className="inline-flex items-center px-2 py-0.5 text-xs font-medium text-sim-muted bg-sim-canvas border border-sim-border rounded tabular-nums whitespace-nowrap">
               Reviewed: {reviewedCount}/{cartridge.draftClauses.length}
             </span>
           </div>
@@ -307,14 +307,14 @@ export function SoaPane({
             <button
               type="button"
               onClick={onConfirmZeroSubmit}
-              className="px-3 py-1.5 text-xs font-semibold text-white bg-[#43307A] hover:bg-[#6D4CC2] rounded transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#6D4CC2] focus-visible:outline-offset-2"
+              className="px-3 py-1.5 text-xs font-semibold text-white bg-sim-primary hover:bg-sim-accent rounded transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
             >
               Confirm Submit
             </button>
             <button
               type="button"
               onClick={onCancelZeroSubmit}
-              className="px-3 py-1.5 text-xs font-medium text-[#1E1B2E] bg-white border border-[#1E1B2E]/40 hover:bg-[#F5F3FF] hover:border-[#6D4CC2] hover:text-[#43307A] rounded transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#6D4CC2] focus-visible:outline-offset-2"
+              className="px-3 py-1.5 text-xs font-medium text-sim-ink bg-white border border-sim-ink/40 hover:bg-sim-hover-tint hover:border-sim-accent hover:text-sim-primary rounded transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
             >
               Keep Reviewing
             </button>
@@ -342,14 +342,14 @@ export function SoaPane({
             <button
               type="button"
               onClick={onConfirmUnvisitedSubmit}
-              className="px-3 py-1.5 text-xs font-semibold text-white bg-[#43307A] hover:bg-[#6D4CC2] rounded transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#6D4CC2] focus-visible:outline-offset-2"
+              className="px-3 py-1.5 text-xs font-semibold text-white bg-sim-primary hover:bg-sim-accent rounded transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
             >
               Submit Anyway
             </button>
             <button
               type="button"
               onClick={onCancelUnvisitedSubmit}
-              className="px-3 py-1.5 text-xs font-medium text-[#1E1B2E] bg-white border border-[#1E1B2E]/40 hover:bg-[#F5F3FF] hover:border-[#6D4CC2] hover:text-[#43307A] rounded transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#6D4CC2] focus-visible:outline-offset-2"
+              className="px-3 py-1.5 text-xs font-medium text-sim-ink bg-white border border-sim-ink/40 hover:bg-sim-hover-tint hover:border-sim-accent hover:text-sim-primary rounded transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
             >
               Keep Reviewing
             </button>
@@ -362,7 +362,7 @@ export function SoaPane({
         <div className="max-w-[74ch] mx-auto space-y-6">
           {/* Post-Submission Summary Panel */}
           {isSubmitted && scoringResult ? (
-            <div className="bg-[#F9F8FC] border border-[#E4E2EC] rounded-lg p-5 space-y-4">
+            <div className="bg-sim-canvas border border-sim-border rounded-lg p-5 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
@@ -378,7 +378,7 @@ export function SoaPane({
                       </span>
                     )}
                   </div>
-                  <p className="text-xs text-[#5B586E] tabular-nums">
+                  <p className="text-xs text-sim-muted tabular-nums">
                     To pass, score at least {scoringResult.passThresholdPct}% and identify at least{' '}
                     {scoringResult.minFlawsRequiredToPass} of {scoringResult.totalFlaws} compliance
                     issues.
@@ -392,10 +392,10 @@ export function SoaPane({
                 </div>
 
                 <div className="sm:text-right shrink-0">
-                  <div className="text-3xl font-semibold tabular-nums text-[#43307A]">
+                  <div className="text-3xl font-semibold tabular-nums text-sim-primary">
                     {scoringResult.scorePct}%
                   </div>
-                  <div className="text-xs text-[#5B586E] tabular-nums">
+                  <div className="text-xs text-sim-muted tabular-nums">
                     {scoringResult.score} / {scoringResult.maxPoints} pts
                     {scoringResult.rawPoints < 0 ? ' (minimum score is 0%)' : ''}
                   </div>
@@ -403,27 +403,27 @@ export function SoaPane({
               </div>
 
               {/* 4-Metric Tabular Breakdown */}
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-[#E4E2EC] text-xs">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-sim-border text-xs">
                 <div>
-                  <span className="text-[#5B586E] block">Correct Flags (+20)</span>
+                  <span className="text-sim-muted block">Correct Flags (+20)</span>
                   <span className="text-base font-semibold tabular-nums text-[#15803D]">
                     {scoringResult.exactMatches}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[#5B586E] block">Wrong Category (+10)</span>
+                  <span className="text-sim-muted block">Wrong Category (+10)</span>
                   <span className="text-base font-semibold tabular-nums text-[#B45309]">
                     {scoringResult.impreciseCategoryMatches}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[#5B586E] block">Missed Issues (0)</span>
+                  <span className="text-sim-muted block">Missed Issues (0)</span>
                   <span className="text-base font-semibold tabular-nums text-[#B91C1C]">
                     {scoringResult.missedFlaws}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[#5B586E] block">Incorrect Flags (-10)</span>
+                  <span className="text-sim-muted block">Incorrect Flags (-10)</span>
                   <span className="text-base font-semibold tabular-nums text-[#B91C1C]">
                     {scoringResult.falsePositives}
                   </span>
@@ -433,24 +433,24 @@ export function SoaPane({
               {/* Post-Submission Guidance: Progressive Reveal vs. Full Audit Unlock */}
               {fullRevealUnlocked ? (
                 hasModellingAuditFlags ? (
-                  <p className="text-xs text-[#1E1B2E] bg-[#A78BFA]/15 border border-[#A78BFA]/40 rounded px-3 py-2">
+                  <p className="text-xs text-sim-ink bg-sim-highlight-muted/15 border border-sim-highlight-muted/40 rounded px-3 py-2">
                     Tip: Switch to the <strong>Modelling Figures</strong> tab in the left CRM pane
                     to inspect the newly unlocked post-review audit flags beside the verified
                     figures.
                   </p>
                 ) : null
               ) : (
-                <div className="bg-amber-50/80 border border-amber-200 rounded-md px-3.5 py-3 space-y-2 text-xs text-[#1E1B2E]">
+                <div className="bg-amber-50/80 border border-amber-200 rounded-md px-3.5 py-3 space-y-2 text-xs text-sim-ink">
                   <div className="flex items-start gap-2">
                     <Lightbulb
                       className="w-4 h-4 text-[#B45309] shrink-0 mt-0.5"
                       aria-hidden="true"
                     />
                     <div className="space-y-1.5">
-                      <p className="font-semibold text-[#1E1B2E]">
+                      <p className="font-semibold text-sim-ink">
                         Attempt {feedbackVisibility?.attemptNumber ?? 1} Feedback — Keep Refining
                       </p>
-                      <p className="text-[#5B586E] leading-relaxed">
+                      <p className="text-sim-muted leading-relaxed">
                         {scoringResult.missedFlaws > 0
                           ? `You found ${scoringResult.detectedFlaws} of ${scoringResult.totalFlaws} compliance issues (${scoringResult.missedFlaws} still unflagged). Unflagged clauses stay hidden until you pass so you can practise spotting them yourself.`
                           : 'You spotted all compliance issues, but check your categories or incorrect flags below and retry to reach 80%+.'}
@@ -461,7 +461,7 @@ export function SoaPane({
                           <p className="font-semibold text-[#B45309]">
                             Section Hint — Take another look at:
                           </p>
-                          <ul className="mt-1 list-disc pl-4 space-y-0.5 text-[#1E1B2E]">
+                          <ul className="mt-1 list-disc pl-4 space-y-0.5 text-sim-ink">
                             {feedbackVisibility.missedSections.map((sec) => (
                               <li key={sec}>{sec}</li>
                             ))}
@@ -474,7 +474,7 @@ export function SoaPane({
                           <button
                             type="button"
                             onClick={onUnlockStudyMode}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#43307A] bg-white border border-[#43307A] hover:bg-[#F5F3FF] hover:border-[#6D4CC2] rounded-md transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#6D4CC2] focus-visible:outline-offset-2"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-sim-primary bg-white border border-sim-primary hover:bg-sim-hover-tint hover:border-sim-accent rounded-md transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
                           >
                             <Eye className="w-3.5 h-3.5" aria-hidden="true" />
                             Show Full Answer Key (Study Mode)
@@ -487,12 +487,12 @@ export function SoaPane({
               )}
 
               {/* Review Controls: Copy Summary + Retry + Filter Bar */}
-              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#E4E2EC]">
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-sim-border">
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     type="button"
                     onClick={handleCopySummary}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#43307A] bg-white border border-[#43307A] hover:bg-[#F5F3FF] hover:border-[#6D4CC2] rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#6D4CC2] focus-visible:outline-offset-2"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-sim-primary bg-white border border-sim-primary hover:bg-sim-hover-tint hover:border-sim-accent rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
                   >
                     {copyStatus === 'copied' ? (
                       <>
@@ -509,7 +509,7 @@ export function SoaPane({
                   <button
                     type="button"
                     onClick={onRetry}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-[#43307A] hover:bg-[#6D4CC2] hover:-translate-y-px hover:shadow-[0_4px_12px_rgba(67,48,122,0.22)] active:translate-y-0 rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#6D4CC2] focus-visible:outline-offset-2"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-sim-primary hover:bg-sim-accent hover:-translate-y-px hover:shadow-[0_4px_12px_var(--sim-shadow-cta)] active:translate-y-0 rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
                   >
                     <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                     Retry Scenario
@@ -520,7 +520,7 @@ export function SoaPane({
                 <div
                   role="group"
                   aria-label="Filter clause review"
-                  className="flex items-center gap-1 p-1 bg-white border border-[#E4E2EC] rounded-md"
+                  className="flex items-center gap-1 p-1 bg-white border border-sim-border rounded-md"
                 >
                   {(
                     [
@@ -546,10 +546,10 @@ export function SoaPane({
                       key={btn.id}
                       type="button"
                       onClick={() => setReviewFilter(btn.id)}
-                      className={`px-2.5 py-1 text-xs font-semibold rounded transition-all duration-150 cursor-pointer whitespace-nowrap tabular-nums focus-visible:outline-2 focus-visible:outline-[#6D4CC2] ${
+                      className={`px-2.5 py-1 text-xs font-semibold rounded transition-all duration-150 cursor-pointer whitespace-nowrap tabular-nums focus-visible:outline-2 focus-visible:outline-sim-accent ${
                         activeReviewFilter === btn.id
-                          ? 'bg-[#6D4CC2] text-white shadow-xs'
-                          : 'text-[#1E1B2E] hover:bg-[#F5F3FF] hover:text-[#6D4CC2]'
+                          ? 'bg-sim-accent text-white shadow-xs'
+                          : 'text-sim-ink hover:bg-sim-hover-tint hover:text-sim-accent'
                       }`}
                     >
                       {btn.label}
@@ -561,7 +561,7 @@ export function SoaPane({
               {/* Clipboard Fallback Box if iframe restricts clipboard */}
               {copyStatus === 'fallback' && fallbackSummaryText ? (
                 <div className="pt-2 space-y-1.5">
-                  <div className="flex items-center justify-between text-xs text-[#1E1B2E]">
+                  <div className="flex items-center justify-between text-xs text-sim-ink">
                     <span>
                       Clipboard access is restricted here — select and copy the summary below:
                     </span>
@@ -571,7 +571,7 @@ export function SoaPane({
                         setCopyStatus('idle');
                         setFallbackSummaryText(null);
                       }}
-                      className="text-[#6D4CC2] font-medium hover:underline cursor-pointer"
+                      className="text-sim-accent font-medium hover:underline cursor-pointer"
                     >
                       Close
                     </button>
@@ -581,7 +581,7 @@ export function SoaPane({
                     rows={6}
                     value={fallbackSummaryText}
                     onFocus={(e) => e.currentTarget.select()}
-                    className="w-full text-xs tabular-nums bg-white border border-[#E4E2EC] rounded p-2 text-[#1E1B2E] focus-visible:outline-2 focus-visible:outline-[#6D4CC2]"
+                    className="w-full text-xs tabular-nums bg-white border border-sim-border rounded p-2 text-sim-ink focus-visible:outline-2 focus-visible:outline-sim-accent"
                   />
                 </div>
               ) : null}
@@ -597,7 +597,7 @@ export function SoaPane({
 
             return (
               <div key={group.section} className="space-y-3">
-                <h3 className="text-sm font-semibold text-[#43307A] pb-1.5 border-b border-[#E4E2EC]">
+                <h3 className="text-sm font-semibold text-sim-primary pb-1.5 border-b border-sim-border">
                   {group.section}
                 </h3>
 
@@ -614,16 +614,16 @@ export function SoaPane({
                       : 'neutral_hidden';
 
                     let containerStyle =
-                      'border-[#E4E2EC] bg-white hover:border-[#6D4CC2] hover:bg-[#FAF9FF]';
+                      'border-sim-border bg-white hover:border-sim-accent hover:bg-sim-card-hover';
                     if (!isSubmitted) {
                       if (isOpen) {
-                        containerStyle = 'border-[#6D4CC2] bg-[#FAF9FF] shadow-xs';
+                        containerStyle = 'border-sim-accent bg-sim-card-hover shadow-xs';
                       } else if (existingFlag) {
                         containerStyle =
                           'border-red-300 bg-red-50/40 hover:border-[#B91C1C] hover:bg-red-50/60';
                       } else if (isCleared) {
                         containerStyle =
-                          'border-emerald-200 bg-emerald-50/20 hover:border-[#6D4CC2] hover:bg-[#FAF9FF]';
+                          'border-emerald-200 bg-emerald-50/20 hover:border-sim-accent hover:bg-sim-card-hover';
                       }
                     } else if (evaluation && revealLevel !== 'neutral_hidden') {
                       if (evaluation.outcome === 'exact_match') {
@@ -636,10 +636,10 @@ export function SoaPane({
                       ) {
                         containerStyle = 'border-red-300 bg-red-50/35';
                       } else {
-                        containerStyle = 'border-[#E4E2EC] bg-white';
+                        containerStyle = 'border-sim-border bg-white';
                       }
                     } else if (isSubmitted) {
-                      containerStyle = 'border-[#E4E2EC] bg-white';
+                      containerStyle = 'border-sim-border bg-white';
                     }
 
                     return (
@@ -652,10 +652,10 @@ export function SoaPane({
                             type="button"
                             onClick={() => openDrawerForClause(clause.id)}
                             aria-expanded={isOpen}
-                            className="group w-full text-left p-4 block cursor-pointer focus-visible:outline-2 focus-visible:outline-[#6D4CC2] focus-visible:outline-offset-[-2px] rounded-md"
+                            className="group w-full text-left p-4 block cursor-pointer focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-[-2px] rounded-md"
                           >
                             <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5 text-xs">
-                              <span className="tabular-nums font-medium text-[#5B586E]">
+                              <span className="tabular-nums font-medium text-sim-muted">
                                 Clause {clauseNumber}
                               </span>
                               {existingFlag ? (
@@ -672,8 +672,8 @@ export function SoaPane({
                                 <span
                                   className={`inline-flex items-center gap-0.5 font-medium transition-colors duration-150 ${
                                     isOpen
-                                      ? 'text-[#6D4CC2]'
-                                      : 'text-[#5B586E] group-hover:text-[#6D4CC2]'
+                                      ? 'text-sim-accent'
+                                      : 'text-sim-muted group-hover:text-sim-accent'
                                   }`}
                                 >
                                   {isOpen ? 'Reviewing clause' : 'Inspect / Flag'}
@@ -686,12 +686,12 @@ export function SoaPane({
                                 </span>
                               )}
                             </div>
-                            <p className="text-[15px] leading-[1.65] text-[#1E1B2E]">
+                            <p className="text-[15px] leading-[1.65] text-sim-ink">
                               {clause.text}
                             </p>
                             {existingFlag?.note ? (
-                              <p className="mt-2 text-xs text-[#5B586E] pt-2 border-t border-red-200/70">
-                                <span className="font-semibold text-[#1E1B2E]">Your note:</span>{' '}
+                              <p className="mt-2 text-xs text-sim-muted pt-2 border-t border-red-200/70">
+                                <span className="font-semibold text-sim-ink">Your note:</span>{' '}
                                 {existingFlag.note}
                               </p>
                             ) : null}
@@ -700,7 +700,7 @@ export function SoaPane({
                           <div className="p-4 space-y-3">
                             {/* Post-Submission Clause Header */}
                             <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                              <span className="tabular-nums font-medium text-[#5B586E]">
+                              <span className="tabular-nums font-medium text-sim-muted">
                                 Clause {clauseNumber}
                                 {revealLevel === 'full'
                                   ? clause.isFlaw
@@ -715,13 +715,13 @@ export function SoaPane({
                             </div>
 
                             {/* Clause Prose */}
-                            <p className="text-[15px] leading-[1.65] text-[#1E1B2E]">
+                            <p className="text-[15px] leading-[1.65] text-sim-ink">
                               {clause.text}
                             </p>
 
                             {/* Detailed Feedback & Citations (Gated by Progressive Reveal) */}
                             {evaluation && revealLevel === 'category_hint_only' ? (
-                              <div className="pt-3 border-t border-[#E4E2EC] space-y-2 text-xs leading-relaxed">
+                              <div className="pt-3 border-t border-sim-border space-y-2 text-xs leading-relaxed">
                                 {evaluation.selectedCategory ? (
                                   <p className="text-[#B45309]">
                                     <span className="font-semibold">Your Flagged Category:</span>{' '}
@@ -729,14 +729,14 @@ export function SoaPane({
                                   </p>
                                 ) : null}
                                 {evaluation.learnerNote ? (
-                                  <p className="text-[#1E1B2E]">
-                                    <span className="font-semibold text-[#1E1B2E]">
+                                  <p className="text-sim-ink">
+                                    <span className="font-semibold text-sim-ink">
                                       Your Return Note:
                                     </span>{' '}
                                     {evaluation.learnerNote}
                                   </p>
                                 ) : null}
-                                <p className="text-[#1E1B2E]">
+                                <p className="text-sim-ink">
                                   <span className="font-semibold text-[#B45309]">Guidance:</span>{' '}
                                   You spotted a real compliance issue here, but the category
                                   isn&apos;t the best fit. Check the <strong>QA Job Aid</strong> and
@@ -744,10 +744,10 @@ export function SoaPane({
                                 </p>
                               </div>
                             ) : evaluation && revealLevel === 'full' ? (
-                              <div className="pt-3 border-t border-[#E4E2EC] space-y-2 text-xs leading-relaxed">
+                              <div className="pt-3 border-t border-sim-border space-y-2 text-xs leading-relaxed">
                                 {clause.isFlaw ? (
-                                  <p className="text-[#1E1B2E]">
-                                    <span className="font-semibold text-[#43307A]">
+                                  <p className="text-sim-ink">
+                                    <span className="font-semibold text-sim-primary">
                                       Correct Category:
                                     </span>{' '}
                                     {clause.flawCategory}
@@ -763,8 +763,8 @@ export function SoaPane({
                                   </p>
                                 ) : null}
 
-                                <p className="text-[#1E1B2E]">
-                                  <span className="font-semibold text-[#1E1B2E]">
+                                <p className="text-sim-ink">
+                                  <span className="font-semibold text-sim-ink">
                                     Audit Rationale:
                                   </span>{' '}
                                   {clause.feedback}
@@ -772,21 +772,21 @@ export function SoaPane({
 
                                 {clause.isFlaw && evaluation.learnerNote ? (
                                   <div className="space-y-1.5 pt-1">
-                                    <p className="text-[11px] font-semibold text-[#5B586E]">
+                                    <p className="text-[11px] font-semibold text-sim-muted">
                                       Compare your return note against the model QA remediation:
                                     </p>
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                                      <div className="bg-[#F9F8FC] border border-[#E4E2EC] rounded p-2.5">
-                                        <p className="font-semibold text-[#1E1B2E] mb-1">
+                                      <div className="bg-sim-canvas border border-sim-border rounded p-2.5">
+                                        <p className="font-semibold text-sim-ink mb-1">
                                           Your Return Note
                                         </p>
-                                        <p className="text-[#1E1B2E]">{evaluation.learnerNote}</p>
+                                        <p className="text-sim-ink">{evaluation.learnerNote}</p>
                                       </div>
-                                      <div className="bg-[#F5F3FF]/60 border border-[#6D4CC2]/25 rounded p-2.5">
-                                        <p className="font-semibold text-[#43307A] mb-1">
+                                      <div className="bg-sim-hover-tint/60 border border-sim-accent/25 rounded p-2.5">
+                                        <p className="font-semibold text-sim-primary mb-1">
                                           Model QA Remediation
                                         </p>
-                                        <p className="text-[#1E1B2E]">
+                                        <p className="text-sim-ink">
                                           {clause.expectedRemediation}
                                         </p>
                                       </div>
@@ -795,16 +795,16 @@ export function SoaPane({
                                 ) : (
                                   <>
                                     {evaluation.learnerNote ? (
-                                      <p className="text-[#1E1B2E]">
-                                        <span className="font-semibold text-[#1E1B2E]">
+                                      <p className="text-sim-ink">
+                                        <span className="font-semibold text-sim-ink">
                                           Your Return Note:
                                         </span>{' '}
                                         {evaluation.learnerNote}
                                       </p>
                                     ) : null}
                                     {clause.isFlaw ? (
-                                      <p className="text-[#1E1B2E]">
-                                        <span className="font-semibold text-[#1E1B2E]">
+                                      <p className="text-sim-ink">
+                                        <span className="font-semibold text-sim-ink">
                                           Model QA Remediation:
                                         </span>{' '}
                                         {clause.expectedRemediation}
@@ -813,7 +813,7 @@ export function SoaPane({
                                   </>
                                 )}
 
-                                <p className="text-[#5B586E] tabular-nums">
+                                <p className="text-sim-muted tabular-nums">
                                   Citation: {clause.citation}
                                 </p>
                               </div>
@@ -823,9 +823,9 @@ export function SoaPane({
 
                         {/* Inline QA Comment Drawer (Pre-Submission) */}
                         {isOpen ? (
-                          <div className="border-t border-[#E4E2EC] bg-[#F9F8FC] p-4 space-y-4">
+                          <div className="border-t border-sim-border bg-sim-canvas p-4 space-y-4">
                             <div className="flex items-center justify-between gap-3">
-                              <label className="inline-flex items-center gap-2.5 text-sm font-semibold text-[#1E1B2E] cursor-pointer select-none">
+                              <label className="inline-flex items-center gap-2.5 text-sm font-semibold text-sim-ink cursor-pointer select-none">
                                 <input
                                   type="checkbox"
                                   checked={draftFlagged}
@@ -833,7 +833,7 @@ export function SoaPane({
                                     setDraftFlagged(e.target.checked);
                                     setDrawerValidationError(null);
                                   }}
-                                  className="w-4 h-4 accent-[#43307A] rounded cursor-pointer focus-visible:outline-2 focus-visible:outline-[#6D4CC2]"
+                                  className="w-4 h-4 accent-sim-primary rounded cursor-pointer focus-visible:outline-2 focus-visible:outline-sim-accent"
                                 />
                                 Flag a Compliance Issue
                               </label>
@@ -844,7 +844,7 @@ export function SoaPane({
                                   setDrawerValidationError(null);
                                 }}
                                 aria-label="Close QA comment drawer"
-                                className="text-[#5B586E] hover:text-[#6D4CC2] p-1 rounded transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#6D4CC2]"
+                                className="text-sim-muted hover:text-sim-accent p-1 rounded transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-sim-accent"
                               >
                                 <X className="w-4 h-4" aria-hidden="true" />
                               </button>
@@ -855,7 +855,7 @@ export function SoaPane({
                                 <div>
                                   <label
                                     htmlFor={`cat-select-${clause.id}`}
-                                    className="block text-xs font-semibold text-[#1E1B2E] mb-1"
+                                    className="block text-xs font-semibold text-sim-ink mb-1"
                                   >
                                     Compliance Issue Category (required)
                                   </label>
@@ -866,7 +866,7 @@ export function SoaPane({
                                       setDraftCategory(e.target.value);
                                       setDrawerValidationError(null);
                                     }}
-                                    className="w-full bg-white border border-[#E4E2EC] hover:border-[#6D4CC2] rounded-md px-3 py-2 text-sm text-[#1E1B2E] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#6D4CC2]"
+                                    className="w-full bg-white border border-sim-border hover:border-sim-accent rounded-md px-3 py-2 text-sm text-sim-ink transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-sim-accent"
                                   >
                                     <option value="">
                                       — Select a compliance issue category —
@@ -877,7 +877,7 @@ export function SoaPane({
                                       </option>
                                     ))}
                                   </select>
-                                  <div className="mt-1.5 flex flex-wrap items-baseline justify-between gap-2 text-[11px] text-[#5B586E]">
+                                  <div className="mt-1.5 flex flex-wrap items-baseline justify-between gap-2 text-[11px] text-sim-muted">
                                     <span>
                                       {draftCategory && CATEGORY_SCOPE_DESCRIPTIONS[draftCategory]
                                         ? CATEGORY_SCOPE_DESCRIPTIONS[draftCategory]
@@ -886,7 +886,7 @@ export function SoaPane({
                                     <button
                                       type="button"
                                       onClick={onOpenToolkit}
-                                      className="font-semibold text-[#43307A] hover:underline cursor-pointer whitespace-nowrap shrink-0"
+                                      className="font-semibold text-sim-primary hover:underline cursor-pointer whitespace-nowrap shrink-0"
                                     >
                                       Not sure? Open QA Job Aid
                                     </button>
@@ -896,7 +896,7 @@ export function SoaPane({
                                 <div>
                                   <label
                                     htmlFor={`note-input-${clause.id}`}
-                                    className="block text-xs font-semibold text-[#1E1B2E] mb-1"
+                                    className="block text-xs font-semibold text-sim-ink mb-1"
                                   >
                                     Return Note to Paraplanner / Adviser (Optional)
                                   </label>
@@ -906,10 +906,10 @@ export function SoaPane({
                                     value={draftNote}
                                     onChange={(e) => setDraftNote(e.target.value)}
                                     placeholder="Briefly note what needs to be fixed before adviser sign-off..."
-                                    className="w-full bg-white border border-[#E4E2EC] hover:border-[#6D4CC2] rounded-md px-3 py-2 text-sm text-[#1E1B2E] placeholder:text-[#5B586E]/70 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-[#6D4CC2]"
+                                    className="w-full bg-white border border-sim-border hover:border-sim-accent rounded-md px-3 py-2 text-sm text-sim-ink placeholder:text-sim-muted/70 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-sim-accent"
                                   />
                                   {scormActive ? (
-                                    <p className="text-[11px] text-[#5B586E] mt-1 tabular-nums">
+                                    <p className="text-[11px] text-sim-muted mt-1 tabular-nums">
                                       Flags save automatically; notes up to {MAX_SCORM_NOTE_CHARS}{' '}
                                       characters are saved if you close this window.
                                     </p>
@@ -917,7 +917,7 @@ export function SoaPane({
                                 </div>
                               </div>
                             ) : (
-                              <p className="text-xs text-[#5B586E]">
+                              <p className="text-xs text-sim-muted">
                                 Leave unchecked if this clause reconciles cleanly with the Fact
                                 Find, Modelling Figures, and Verification File Notes.
                               </p>
@@ -939,7 +939,7 @@ export function SoaPane({
                                       setOpenClauseId(null);
                                       setDrawerValidationError(null);
                                     }}
-                                    className="text-xs font-semibold text-[#B91C1C] hover:underline cursor-pointer focus-visible:outline-2 focus-visible:outline-[#6D4CC2] rounded"
+                                    className="text-xs font-semibold text-[#B91C1C] hover:underline cursor-pointer focus-visible:outline-2 focus-visible:outline-sim-accent rounded"
                                   >
                                     Remove Flag
                                   </button>
@@ -953,14 +953,14 @@ export function SoaPane({
                                     setOpenClauseId(null);
                                     setDrawerValidationError(null);
                                   }}
-                                  className="px-3 py-1.5 text-xs font-medium text-[#1E1B2E] bg-white border border-[#1E1B2E]/40 hover:bg-[#F5F3FF] hover:border-[#6D4CC2] hover:text-[#43307A] rounded-md transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#6D4CC2] focus-visible:outline-offset-2"
+                                  className="px-3 py-1.5 text-xs font-medium text-sim-ink bg-white border border-sim-ink/40 hover:bg-sim-hover-tint hover:border-sim-accent hover:text-sim-primary rounded-md transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
                                 >
                                   Cancel
                                 </button>
                                 <button
                                   type="button"
                                   onClick={() => handleSaveDrawer(clause.id)}
-                                  className="px-3.5 py-1.5 text-xs font-semibold text-white bg-[#43307A] hover:bg-[#6D4CC2] hover:-translate-y-px hover:shadow-[0_4px_12px_rgba(67,48,122,0.22)] active:translate-y-0 rounded-md transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#6D4CC2] focus-visible:outline-offset-2"
+                                  className="px-3.5 py-1.5 text-xs font-semibold text-white bg-sim-primary hover:bg-sim-accent hover:-translate-y-px hover:shadow-[0_4px_12px_var(--sim-shadow-cta)] active:translate-y-0 rounded-md transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
                                 >
                                   {draftFlagged ? 'Save Flag' : 'Mark Cleared'}
                                 </button>
@@ -980,14 +980,14 @@ export function SoaPane({
           {isSubmitted &&
           scoringResult &&
           scoringResult.evaluations.filter((e) => matchesReviewFilter(e)).length === 0 ? (
-            <div className="bg-[#F9F8FC] border border-[#E4E2EC] rounded-md p-6 text-center space-y-2">
-              <p className="text-sm font-semibold text-[#1E1B2E]">
+            <div className="bg-sim-canvas border border-sim-border rounded-md p-6 text-center space-y-2">
+              <p className="text-sm font-semibold text-sim-ink">
                 No clauses match the current filter.
               </p>
               <button
                 type="button"
                 onClick={() => setReviewFilter('all')}
-                className="text-xs font-semibold text-[#6D4CC2] hover:underline cursor-pointer focus-visible:outline-2 focus-visible:outline-[#6D4CC2] rounded"
+                className="text-xs font-semibold text-sim-accent hover:underline cursor-pointer focus-visible:outline-2 focus-visible:outline-sim-accent rounded"
               >
                 Show all {scoringResult.evaluations.length} clauses
               </button>
@@ -996,15 +996,15 @@ export function SoaPane({
 
           {/* Bottom Submit Bar (Pre-Submission Convenience) */}
           {!isSubmitted ? (
-            <div className="pt-4 border-t border-[#E4E2EC] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-6">
-              <p className="text-xs text-[#5B586E]">
+            <div className="pt-4 border-t border-sim-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-6">
+              <p className="text-xs text-sim-muted">
                 Completed your cross-check against all three CRM tabs? Submit to grade your pre-vet
                 review and unlock statutory remediation feedback.
               </p>
               <button
                 type="button"
                 onClick={onRequestSubmit}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#43307A] hover:bg-[#6D4CC2] hover:-translate-y-px hover:shadow-[0_4px_12px_rgba(67,48,122,0.22)] active:translate-y-0 rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 tabular-nums focus-visible:outline-2 focus-visible:outline-[#6D4CC2] focus-visible:outline-offset-2"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-sim-primary hover:bg-sim-accent hover:-translate-y-px hover:shadow-[0_4px_12px_var(--sim-shadow-cta)] active:translate-y-0 rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 tabular-nums focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
               >
                 <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
                 Submit Pre-Vet Review ({flaggedCount} Flagged)
@@ -1049,7 +1049,7 @@ function OutcomeLabel({ evaluation }: { evaluation: ClauseEvaluation }) {
       );
     case 'clean_cleared':
       return (
-        <span className="inline-flex items-center gap-1 font-medium text-[#5B586E] tabular-nums">
+        <span className="inline-flex items-center gap-1 font-medium text-sim-muted tabular-nums">
           <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
           Compliant — Cleared
         </span>

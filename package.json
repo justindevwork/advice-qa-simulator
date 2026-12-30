@@ -6,12 +6,18 @@
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "build": "vite build",
+    "build:neutral": "VITE_EDITION=neutral vite build",
+    "build:company": "VITE_EDITION=company vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist release",
     "lint": "tsc --noEmit",
     "test:eval": "tsx scripts/run-eval-20.ts",
     "test:regressions": "tsx scripts/test-phase3-regressions.ts",
-    "package:scorm": "node scripts/package-scorm.mjs"
+    "test:ruleshift": "tsx scripts/test-ruleshift-boot.ts",
+    "test": "npm run test:eval && npm run test:regressions && npm run test:ruleshift",
+    "package:scorm": "node scripts/package-scorm.mjs",
+    "package:scorm:neutral": "node scripts/package-scorm.mjs --edition=neutral",
+    "package:scorm:company": "node scripts/package-scorm.mjs --edition=company"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.3",

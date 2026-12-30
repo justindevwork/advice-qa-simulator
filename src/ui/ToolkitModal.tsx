@@ -26,15 +26,15 @@ export function ToolkitModal({ open, onClose }: ToolkitModalProps) {
       role="dialog"
       aria-modal="true"
       aria-labelledby="toolkit-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1E1B2E]/60 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-sim-ink/60 p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="bg-white border border-[#E4E2EC] border-t-4 border-t-[#43307A] rounded-lg max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-xl">
-        <div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-[#1E1B2E] bg-[#1E1B2E] text-white">
+      <div className="bg-white border border-sim-border border-t-4 border-t-sim-primary rounded-lg max-w-4xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-xl">
+        <div className="flex items-center justify-between gap-4 px-6 py-4 border-b border-sim-ink bg-sim-ink text-white">
           <div>
-            <p className="text-xs font-semibold text-[#FDE68A] tracking-wide">
+            <p className="text-xs font-semibold text-sim-highlight tracking-wide">
               FY2026–27 Regulatory Baseline · Pre-Vet Job Aid
             </p>
             <h2 id="toolkit-modal-title" className="text-lg font-semibold text-white mt-0.5">
@@ -45,7 +45,7 @@ export function ToolkitModal({ open, onClose }: ToolkitModalProps) {
             type="button"
             onClick={onClose}
             aria-label="Close Pre-Vet QA Reference Toolkit"
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-sm font-semibold text-white bg-white/10 border border-white/30 rounded-md hover:bg-[#6D4CC2] hover:border-[#6D4CC2] transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#FDE68A] focus-visible:outline-offset-2"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-sm font-semibold text-white bg-white/10 border border-white/30 rounded-md hover:bg-sim-accent hover:border-sim-accent transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-sim-highlight focus-visible:outline-offset-2"
           >
             <X className="w-4 h-4" aria-hidden="true" />
             Close
@@ -56,22 +56,22 @@ export function ToolkitModal({ open, onClose }: ToolkitModalProps) {
           <section aria-labelledby="toolkit-checklist-heading">
             <h3
               id="toolkit-checklist-heading"
-              className="text-sm font-semibold text-[#43307A] pb-2 border-b border-[#E4E2EC]"
+              className="text-sm font-semibold text-sim-primary pb-2 border-b border-sim-border"
             >
               4-Domain Pre-Vet Red-Flag Checklist
             </h3>
-            <div className="divide-y divide-[#E4E2EC]">
+            <div className="divide-y divide-sim-border">
               {PRE_VET_TOOLKIT_DOMAINS.map((item) => (
                 <div key={item.domain} className="py-4">
-                  <h4 className="text-sm font-semibold text-[#6D4CC2]">{item.domain}</h4>
-                  <p className="text-xs font-medium text-[#5B586E] mt-0.5 tabular-nums">
+                  <h4 className="text-sm font-semibold text-sim-accent">{item.domain}</h4>
+                  <p className="text-xs font-medium text-sim-muted mt-0.5 tabular-nums">
                     {item.baselineNote}
                   </p>
-                  <ul className="mt-2.5 space-y-2 text-sm text-[#1E1B2E] list-disc pl-5">
+                  <ul className="mt-2.5 space-y-2 text-sm text-sim-ink list-disc pl-5">
                     {item.checks.map((check) => (
                       <li key={check.text} className="leading-relaxed">
                         <span>{check.text}</span>{' '}
-                        <span className="inline-block align-baseline text-[11px] font-semibold text-[#43307A] bg-[#F5F3FF] border border-[#6D4CC2]/25 rounded px-1.5 py-0.5 ml-1 whitespace-nowrap">
+                        <span className="inline-block align-baseline text-[11px] font-semibold text-sim-primary bg-sim-hover-tint border border-sim-accent/25 rounded px-1.5 py-0.5 ml-1 whitespace-nowrap">
                           Category: {check.category}
                         </span>
                       </li>
@@ -85,20 +85,20 @@ export function ToolkitModal({ open, onClose }: ToolkitModalProps) {
           <section aria-labelledby="toolkit-matrix-heading">
             <h3
               id="toolkit-matrix-heading"
-              className="text-sm font-semibold text-[#43307A] pb-2 border-b border-[#E4E2EC]"
+              className="text-sm font-semibold text-sim-primary pb-2 border-b border-sim-border"
             >
               Red / Amber / Green Severity Triage Matrix
             </h3>
-            <div className="mt-3 overflow-x-auto border border-[#E4E2EC] rounded-md">
+            <div className="mt-3 overflow-x-auto border border-sim-border rounded-md">
               <table className="w-full text-left border-collapse text-sm">
                 <thead>
-                  <tr className="bg-[#F9F8FC] border-b border-[#E4E2EC] text-xs font-semibold text-[#1E1B2E]">
+                  <tr className="bg-sim-canvas border-b border-sim-border text-xs font-semibold text-sim-ink">
                     <th className="py-2.5 px-3 w-44">Severity Level</th>
                     <th className="py-2.5 px-3 w-64">Pre-Vet Action</th>
                     <th className="py-2.5 px-3">Typical Triggers</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E4E2EC]">
+                <tbody className="divide-y divide-sim-border">
                   {SEVERITY_TRIAGE_MATRIX.map((row) => (
                     <tr key={row.level} className="align-top">
                       <td className="py-3 px-3 font-semibold whitespace-nowrap">
@@ -119,8 +119,8 @@ export function ToolkitModal({ open, onClose }: ToolkitModalProps) {
                           </span>
                         )}
                       </td>
-                      <td className="py-3 px-3 text-[#1E1B2E]">{row.action}</td>
-                      <td className="py-3 px-3 text-[#5B586E] leading-relaxed">{row.examples}</td>
+                      <td className="py-3 px-3 text-sim-ink">{row.action}</td>
+                      <td className="py-3 px-3 text-sim-muted leading-relaxed">{row.examples}</td>
                     </tr>
                   ))}
                 </tbody>

@@ -1,21 +1,21 @@
-@import "tailwindcss";
+@import "tailwindcss" source("../src");
+
+@theme inline {
+  --color-sim-canvas: var(--sim-canvas);
+  --color-sim-crm-surface: var(--sim-crm-surface);
+  --color-sim-paper: var(--sim-paper);
+  --color-sim-border: var(--sim-border);
+  --color-sim-primary: var(--sim-primary);
+  --color-sim-accent: var(--sim-accent);
+  --color-sim-ink: var(--sim-ink);
+  --color-sim-highlight: var(--sim-highlight);
+  --color-sim-highlight-muted: var(--sim-highlight-muted);
+  --color-sim-muted: var(--sim-muted);
+  --color-sim-hover-tint: var(--sim-hover-tint);
+  --color-sim-card-hover: var(--sim-card-hover);
+}
 
 @layer base {
-  :root {
-    --sim-canvas: #f9f8fc;
-    --sim-crm-surface: #f3f2f7;
-    --sim-paper: #ffffff;
-    --sim-border: #e4e2ec;
-    --sim-primary: #43307a;
-    --sim-accent: #6d4cc2;
-    --sim-ink: #1e1b2e;
-    --sim-highlight: #fde68a;
-    --sim-highlight-muted: #a78bfa;
-    --sim-muted: #5b586e;
-    --sim-hover-tint: #f5f3ff;
-    --sim-card-hover: #faf9ff;
-  }
-
   html,
   body {
     background-color: var(--sim-canvas);

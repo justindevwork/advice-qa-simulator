@@ -30,24 +30,24 @@ export function TopBar({
   onRetry,
 }: TopBarProps) {
   const primaryBtnClass =
-    'inline-flex items-center gap-1.5 px-3.5 py-1.5 text-sm font-semibold text-white bg-[#43307A] hover:bg-[#6D4CC2] hover:-translate-y-px hover:shadow-[0_4px_12px_rgba(67,48,122,0.22)] active:translate-y-0 rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#6D4CC2] focus-visible:outline-offset-2';
+    'inline-flex items-center gap-1.5 px-3.5 py-1.5 text-sm font-semibold text-white bg-sim-primary hover:bg-sim-accent hover:-translate-y-px hover:shadow-[0_4px_12px_var(--sim-shadow-cta)] active:translate-y-0 rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2';
 
   const jobAidBtnClass =
-    'inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-[#43307A] bg-white border border-[#43307A] hover:bg-[#F5F3FF] hover:border-[#6D4CC2] hover:text-[#6D4CC2] rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#6D4CC2] focus-visible:outline-offset-2';
+    'inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-sim-primary bg-white border border-sim-primary hover:bg-sim-hover-tint hover:border-sim-accent hover:text-sim-accent rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2';
 
   return (
-    <header className="bg-white border-b border-[#E4E2EC] px-4 lg:px-6 h-12 shrink-0">
+    <header className="bg-white border-b border-sim-border px-4 lg:px-6 h-12 shrink-0">
       <div className="max-w-[1600px] mx-auto h-full flex items-center justify-between gap-4">
         {/* Zone 1: Brand + Clean Truncating Scenario Breadcrumb */}
         <div className="flex-1 min-w-0 flex items-center gap-2.5 overflow-hidden">
           {hideHubNav ? (
             <span
               title="PlanCheck — Australian Paraplanning QA Simulator"
-              className="inline-flex items-baseline gap-1.5 text-sm lg:text-base font-semibold tracking-tight text-[#43307A] truncate min-w-0"
+              className="inline-flex items-baseline gap-1.5 text-sm lg:text-base font-semibold tracking-tight text-sim-primary truncate min-w-0"
             >
               <span className="font-bold shrink-0">PlanCheck</span>
               <span
-                className={`hidden sm:inline text-xs lg:text-sm font-medium text-[#5B586E] truncate ${
+                className={`hidden sm:inline text-xs lg:text-sm font-medium text-sim-muted truncate ${
                   mode === 'workspace' && scenarioTitle ? 'xl:hidden' : ''
                 }`}
               >
@@ -59,11 +59,11 @@ export function TopBar({
               type="button"
               onClick={onNavigateHub}
               title="PlanCheck — Australian Paraplanning QA Simulator"
-              className="inline-flex items-baseline gap-1.5 text-sm lg:text-base font-semibold tracking-tight text-[#43307A] hover:text-[#6D4CC2] transition-colors duration-150 cursor-pointer truncate min-w-0 focus-visible:outline-2 focus-visible:outline-[#6D4CC2] focus-visible:outline-offset-2 rounded"
+              className="inline-flex items-baseline gap-1.5 text-sm lg:text-base font-semibold tracking-tight text-sim-primary hover:text-sim-accent transition-colors duration-150 cursor-pointer truncate min-w-0 focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2 rounded"
             >
               <span className="font-bold shrink-0">PlanCheck</span>
               <span
-                className={`hidden sm:inline text-xs lg:text-sm font-medium text-[#5B586E] truncate ${
+                className={`hidden sm:inline text-xs lg:text-sm font-medium text-sim-muted truncate ${
                   mode === 'workspace' && scenarioTitle ? 'xl:hidden' : ''
                 }`}
               >
@@ -73,12 +73,12 @@ export function TopBar({
           )}
           {mode === 'workspace' && scenarioTitle ? (
             <>
-              <span className="text-[#E4E2EC] hidden xl:inline shrink-0" aria-hidden="true">
+              <span className="text-sim-border hidden xl:inline shrink-0" aria-hidden="true">
                 /
               </span>
               <span
                 title={scenarioTitle}
-                className="text-xs lg:text-sm text-[#5B586E] truncate min-w-0 flex-1 hidden xl:inline"
+                className="text-xs lg:text-sm text-sim-muted truncate min-w-0 flex-1 hidden xl:inline"
               >
                 {scenarioTitle}
               </span>
@@ -92,7 +92,7 @@ export function TopBar({
             <button
               type="button"
               onClick={onNavigateHub}
-              className="inline-flex items-center gap-1.5 text-xs lg:text-sm font-medium text-[#1E1B2E] hover:text-[#6D4CC2] hover:underline underline-offset-4 transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#6D4CC2] focus-visible:outline-offset-2 rounded"
+              className="inline-flex items-center gap-1.5 text-xs lg:text-sm font-medium text-sim-ink hover:text-sim-accent hover:underline underline-offset-4 transition-colors duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2 rounded"
             >
               <ArrowLeft className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
               Scenario Hub
@@ -104,10 +104,10 @@ export function TopBar({
               type="button"
               aria-expanded={caseBriefOpen}
               onClick={onToggleCaseBrief}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-md border transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#6D4CC2] focus-visible:outline-offset-2 ${
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-md border transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2 ${
                 caseBriefOpen
-                  ? 'bg-[#F5F3FF] border-[#6D4CC2] text-[#43307A]'
-                  : 'bg-white border-[#E4E2EC] text-[#1E1B2E] hover:bg-[#F5F3FF] hover:border-[#6D4CC2] hover:text-[#6D4CC2]'
+                  ? 'bg-sim-hover-tint border-sim-accent text-sim-primary'
+                  : 'bg-white border-sim-border text-sim-ink hover:bg-sim-hover-tint hover:border-sim-accent hover:text-sim-accent'
               }`}
             >
               <Info className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
@@ -122,7 +122,7 @@ export function TopBar({
 
           {mode === 'workspace' && !isSubmitted && onRequestSubmit ? (
             <>
-              <span className="inline-flex items-center px-2.5 py-1 text-xs font-semibold text-[#1E1B2E] bg-[#F5F3FF] border border-[#6D4CC2]/25 rounded-md tabular-nums whitespace-nowrap shrink-0">
+              <span className="inline-flex items-center px-2.5 py-1 text-xs font-semibold text-sim-ink bg-sim-hover-tint border border-sim-accent/25 rounded-md tabular-nums whitespace-nowrap shrink-0">
                 Flagged: {flaggedCount} of {totalClauses}
               </span>
               <button type="button" onClick={onRequestSubmit} className={primaryBtnClass}>

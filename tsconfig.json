@@ -19,6 +19,9 @@
     "paths": {
       "@/*": [
         "./*"
+      ],
+      "@theme-tokens": [
+        "./src/themes/portfolio.css"
       ]
     },
     "allowImportingTsExtensions": true,

@@ -21,19 +21,19 @@ export function RouteNotice({
   onRetryLoad,
 }: RouteNoticeProps) {
   return (
-    <main className="flex-1 flex items-center justify-center px-6 py-12 bg-[#F9F8FC]">
-      <div className="bg-white border border-[#E4E2EC] rounded-lg max-w-xl w-full p-8">
+    <main className="flex-1 flex items-center justify-center px-6 py-12 bg-sim-canvas">
+      <div className="bg-white border border-sim-border rounded-lg max-w-xl w-full p-8">
         <div className="flex items-start gap-3">
           {kind === 'archived' ? (
             <Archive className="w-5 h-5 text-[#B45309] shrink-0 mt-0.5" aria-hidden="true" />
           ) : kind === 'coming_soon' ? (
-            <Clock className="w-5 h-5 text-[#5B586E] shrink-0 mt-0.5" aria-hidden="true" />
+            <Clock className="w-5 h-5 text-sim-muted shrink-0 mt-0.5" aria-hidden="true" />
           ) : (
             <AlertTriangle className="w-5 h-5 text-[#B91C1C] shrink-0 mt-0.5" aria-hidden="true" />
           )}
 
           <div className="min-w-0 flex-1">
-            <h1 className="text-xl font-semibold text-[#43307A]">
+            <h1 className="text-xl font-semibold text-sim-primary">
               {kind === 'archived'
                 ? 'Scenario Retired (Superseded Regulatory Baseline)'
                 : kind === 'coming_soon'
@@ -44,37 +44,37 @@ export function RouteNotice({
             </h1>
 
             {kind === 'archived' && entry ? (
-              <div className="mt-3 space-y-2 text-sm text-[#1E1B2E] leading-relaxed">
-                <p className="font-semibold text-[#1E1B2E]">{entry.title}</p>
+              <div className="mt-3 space-y-2 text-sm text-sim-ink leading-relaxed">
+                <p className="font-semibold text-sim-ink">{entry.title}</p>
                 <p>
                   This training scenario (
                   <span className="font-semibold tabular-nums">{entry.id}</span>) has been retired
                   because its legislative parameters have been superseded.
                 </p>
-                <p className="text-xs text-[#5B586E] tabular-nums">
+                <p className="text-xs text-sim-muted tabular-nums">
                   Baseline: {entry.regulatoryBaseline} · Review Date: {entry.reviewDueDate}
                 </p>
               </div>
             ) : null}
 
             {kind === 'coming_soon' && entry ? (
-              <div className="mt-3 space-y-2 text-sm text-[#1E1B2E] leading-relaxed">
-                <p className="font-semibold text-[#1E1B2E]">{entry.title}</p>
+              <div className="mt-3 space-y-2 text-sm text-sim-ink leading-relaxed">
+                <p className="font-semibold text-sim-ink">{entry.title}</p>
                 <p>
                   This advanced scenario (
                   <span className="font-semibold tabular-nums">{entry.id}</span>) is planned for a
                   future release and is not yet available for pre-vet grading.
                 </p>
-                <p className="text-xs text-[#5B586E]">
+                <p className="text-xs text-sim-muted">
                   Planned Baseline: {entry.regulatoryBaseline}
                 </p>
               </div>
             ) : null}
 
             {kind === 'invalid' ? (
-              <p className="mt-3 text-sm text-[#1E1B2E] leading-relaxed">
+              <p className="mt-3 text-sm text-sim-ink leading-relaxed">
                 The requested scenario identifier{' '}
-                <span className="text-[#43307A] font-semibold tabular-nums">
+                <span className="text-sim-primary font-semibold tabular-nums">
                   {requestedId ?? '(empty)'}
                 </span>{' '}
                 does not match any available scenario. Verify the link parameters or choose an
@@ -83,7 +83,7 @@ export function RouteNotice({
             ) : null}
 
             {kind === 'error' ? (
-              <p className="mt-3 text-sm text-[#1E1B2E] leading-relaxed">
+              <p className="mt-3 text-sm text-sim-ink leading-relaxed">
                 {errorMessage || 'An unexpected error occurred while loading the scenario data.'}
               </p>
             ) : null}
@@ -93,7 +93,7 @@ export function RouteNotice({
                 <button
                   type="button"
                   onClick={onReturnHub}
-                  className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-[#43307A] hover:bg-[#6D4CC2] hover:-translate-y-px hover:shadow-[0_4px_12px_rgba(67,48,122,0.22)] active:translate-y-0 rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#6D4CC2] focus-visible:outline-offset-2"
+                  className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-sim-primary hover:bg-sim-accent hover:-translate-y-px hover:shadow-[0_4px_12px_var(--sim-shadow-cta)] active:translate-y-0 rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
                 >
                   <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                   Return to Scenario Hub
@@ -103,7 +103,7 @@ export function RouteNotice({
                 <button
                   type="button"
                   onClick={onRetryLoad}
-                  className="px-4 py-2 text-sm font-medium text-[#43307A] bg-white border border-[#43307A] hover:bg-[#F5F3FF] hover:border-[#6D4CC2] rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#6D4CC2] focus-visible:outline-offset-2"
+                  className="px-4 py-2 text-sm font-medium text-sim-primary bg-white border border-sim-primary hover:bg-sim-hover-tint hover:border-sim-accent rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
                 >
                   Retry Load
                 </button>

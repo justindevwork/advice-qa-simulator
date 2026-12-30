@@ -33,13 +33,13 @@ export function CrmPane({
   return (
     <section
       aria-label="Client CRM Verification File"
-      className="flex flex-col h-full bg-[#F9F8FC] border-r border-[#E4E2EC] min-h-0"
+      className="flex flex-col h-full bg-sim-canvas border-r border-sim-border min-h-0"
     >
       {/* CRM Pane Header + Strong 3-Tab Switcher */}
-      <div className="bg-white border-b border-[#E4E2EC] shrink-0">
+      <div className="bg-white border-b border-sim-border shrink-0">
         <div className="px-4 pt-3 pb-2 flex items-baseline justify-between gap-2">
-          <h2 className="text-sm font-semibold text-[#43307A]">Client File (CRM)</h2>
-          <span className="text-xs text-[#5B586E] tabular-nums whitespace-nowrap">
+          <h2 className="text-sm font-semibold text-sim-primary">Client File (CRM)</h2>
+          <span className="text-xs text-sim-muted tabular-nums whitespace-nowrap">
             Advice Date: {factFind.adviceDate}
           </span>
         </div>
@@ -47,7 +47,7 @@ export function CrmPane({
         <div
           role="tablist"
           aria-label="CRM sections"
-          className="px-3 pt-1 bg-[#F9F8FC] border-t border-[#E4E2EC] flex items-end gap-1 overflow-x-auto"
+          className="px-3 pt-1 bg-sim-canvas border-t border-sim-border flex items-end gap-1 overflow-x-auto"
         >
           {CRM_TABS.map((tab) => {
             const Icon = tab.icon;
@@ -64,27 +64,27 @@ export function CrmPane({
                 role="tab"
                 aria-selected={selected}
                 onClick={() => onSelectTab(tab.id)}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs rounded-t-md border-b-2 transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#6D4CC2] focus-visible:outline-offset-[-2px] ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs rounded-t-md border-b-2 transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-[-2px] ${
                   selected
-                    ? 'bg-white border-[#43307A] text-[#1E1B2E] font-semibold'
-                    : 'bg-transparent border-transparent text-[#5B586E] font-medium hover:bg-[#F5F3FF] hover:text-[#6D4CC2]'
+                    ? 'bg-white border-sim-primary text-sim-ink font-semibold'
+                    : 'bg-transparent border-transparent text-sim-muted font-medium hover:bg-sim-hover-tint hover:text-sim-accent'
                 }`}
               >
                 <Icon
                   className={`w-3.5 h-3.5 shrink-0 ${
-                    selected ? 'text-[#43307A]' : 'text-current'
+                    selected ? 'text-sim-primary' : 'text-current'
                   }`}
                   aria-hidden="true"
                 />
                 <span>{tab.label}</span>
                 {noteCount ? (
-                  <span className="text-[11px] text-[#5B586E] tabular-nums">({noteCount})</span>
+                  <span className="text-[11px] text-sim-muted tabular-nums">({noteCount})</span>
                 ) : null}
                 {unvisited ? (
                   <span
                     title="Not yet viewed"
                     aria-label="Not yet viewed"
-                    className="w-1.5 h-1.5 rounded-full bg-[#6D4CC2] shrink-0"
+                    className="w-1.5 h-1.5 rounded-full bg-sim-accent shrink-0"
                   />
                 ) : null}
               </button>
@@ -98,79 +98,79 @@ export function CrmPane({
         {activeTab === 'factFind' ? (
           <>
             {/* Practice & Household Summary */}
-            <div className="bg-white border border-[#E4E2EC] rounded-md p-4 space-y-3">
-              <h3 className="text-xs font-semibold text-[#43307A] pb-2 border-b border-[#E4E2EC]">
+            <div className="bg-white border border-sim-border rounded-md p-4 space-y-3">
+              <h3 className="text-xs font-semibold text-sim-primary pb-2 border-b border-sim-border">
                 Practice &amp; Household Profile
               </h3>
               <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-xs">
                 <div>
-                  <dt className="text-[#5B586E]">Practice</dt>
-                  <dd className="text-[#1E1B2E] font-semibold">{factFind.practiceName}</dd>
+                  <dt className="text-sim-muted">Practice</dt>
+                  <dd className="text-sim-ink font-semibold">{factFind.practiceName}</dd>
                 </div>
                 <div>
-                  <dt className="text-[#5B586E]">Adviser</dt>
-                  <dd className="text-[#1E1B2E] font-semibold">{factFind.adviserName}</dd>
+                  <dt className="text-sim-muted">Adviser</dt>
+                  <dd className="text-sim-ink font-semibold">{factFind.adviserName}</dd>
                 </div>
                 <div>
-                  <dt className="text-[#5B586E]">Relationship &amp; Location</dt>
-                  <dd className="text-[#1E1B2E]">
+                  <dt className="text-sim-muted">Relationship &amp; Location</dt>
+                  <dd className="text-sim-ink">
                     {factFind.householdProfile.relationshipStatus} ·{' '}
                     {factFind.householdProfile.location}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[#5B586E]">Residency</dt>
-                  <dd className="text-[#1E1B2E]">{factFind.householdProfile.residencyStatus}</dd>
+                  <dt className="text-sim-muted">Residency</dt>
+                  <dd className="text-sim-ink">{factFind.householdProfile.residencyStatus}</dd>
                 </div>
                 <div className="sm:col-span-2">
-                  <dt className="text-[#5B586E]">Dependants</dt>
-                  <dd className="text-[#1E1B2E]">{factFind.householdProfile.dependants}</dd>
+                  <dt className="text-sim-muted">Dependants</dt>
+                  <dd className="text-sim-ink">{factFind.householdProfile.dependants}</dd>
                 </div>
               </dl>
             </div>
 
             {/* Clients */}
-            <div className="bg-white border border-[#E4E2EC] rounded-md divide-y divide-[#E4E2EC]">
-              <div className="px-4 py-2.5 bg-[#F9F8FC] border-b border-[#E4E2EC]">
-                <h3 className="text-xs font-semibold text-[#43307A]">
+            <div className="bg-white border border-sim-border rounded-md divide-y divide-sim-border">
+              <div className="px-4 py-2.5 bg-sim-canvas border-b border-sim-border">
+                <h3 className="text-xs font-semibold text-sim-primary">
                   Client Profiles &amp; Risk Assessment
                 </h3>
               </div>
               {factFind.clients.map((client) => (
                 <div key={client.name} className="p-4 space-y-2.5 text-xs">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h4 className="text-sm font-semibold text-[#1E1B2E]">{client.name}</h4>
-                    <span className="text-[#5B586E] tabular-nums">
+                    <h4 className="text-sm font-semibold text-sim-ink">{client.name}</h4>
+                    <span className="text-sim-muted tabular-nums">
                       DOB: {client.dob} · Age {client.age}
                     </span>
                   </div>
-                  <p className="text-[#1E1B2E]">{client.employmentStatus}</p>
+                  <p className="text-sim-ink">{client.employmentStatus}</p>
 
                   <dl className="grid grid-cols-2 gap-x-4 gap-y-2 pt-1">
                     <div>
-                      <dt className="text-[#5B586E]">Gross Annual Income</dt>
-                      <dd className="text-[#1E1B2E] tabular-nums font-semibold">
+                      <dt className="text-sim-muted">Gross Annual Income</dt>
+                      <dd className="text-sim-ink tabular-nums font-semibold">
                         {formatAudCurrency(client.grossAnnualIncome)}
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-[#5B586E]">Employer SG</dt>
-                      <dd className="text-[#1E1B2E] tabular-nums font-semibold">
+                      <dt className="text-sim-muted">Employer SG</dt>
+                      <dd className="text-sim-ink tabular-nums font-semibold">
                         {formatAudCurrency(client.employerSG)}
                       </dd>
                     </div>
                     <div className="col-span-2">
-                      <dt className="text-[#5B586E]">Assessed Risk Profile</dt>
-                      <dd className="text-[#1E1B2E] font-semibold">{client.riskProfile}</dd>
+                      <dt className="text-sim-muted">Assessed Risk Profile</dt>
+                      <dd className="text-sim-ink font-semibold">{client.riskProfile}</dd>
                     </div>
                     <div className="col-span-2">
-                      <dt className="text-[#5B586E]">Health &amp; Underwriting Notes</dt>
-                      <dd className="text-[#1E1B2E]">{client.healthNotes}</dd>
+                      <dt className="text-sim-muted">Health &amp; Underwriting Notes</dt>
+                      <dd className="text-sim-ink">{client.healthNotes}</dd>
                     </div>
                     {client.additionalDetails?.map((item) => (
                       <div key={item.label}>
-                        <dt className="text-[#5B586E]">{item.label}</dt>
-                        <dd className="text-[#1E1B2E] tabular-nums font-medium">{item.value}</dd>
+                        <dt className="text-sim-muted">{item.label}</dt>
+                        <dd className="text-sim-ink tabular-nums font-medium">{item.value}</dd>
                       </div>
                     ))}
                   </dl>
@@ -179,29 +179,29 @@ export function CrmPane({
             </div>
 
             {/* Goals */}
-            <div className="bg-white border border-[#E4E2EC] rounded-md overflow-hidden">
-              <div className="px-4 py-2.5 bg-[#F9F8FC] border-b border-[#E4E2EC]">
-                <h3 className="text-xs font-semibold text-[#43307A]">Confirmed Client Goals</h3>
+            <div className="bg-white border border-sim-border rounded-md overflow-hidden">
+              <div className="px-4 py-2.5 bg-sim-canvas border-b border-sim-border">
+                <h3 className="text-xs font-semibold text-sim-primary">Confirmed Client Goals</h3>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="border-b border-[#E4E2EC] text-[#5B586E]">
+                    <tr className="border-b border-sim-border text-sim-muted">
                       <th className="py-2 px-3 font-semibold">Goal</th>
                       <th className="py-2 px-3 font-semibold">Target</th>
                       <th className="py-2 px-3 font-semibold whitespace-nowrap">Timeframe</th>
                       <th className="py-2 px-3 font-semibold">Priority</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E4E2EC]">
+                  <tbody className="divide-y divide-sim-border">
                     {factFind.goals.map((g) => (
                       <tr key={g.goal} className="align-top">
-                        <td className="py-2.5 px-3 text-[#1E1B2E] font-medium">{g.goal}</td>
-                        <td className="py-2.5 px-3 text-[#1E1B2E] tabular-nums">{g.target}</td>
-                        <td className="py-2.5 px-3 text-[#5B586E] whitespace-nowrap">
+                        <td className="py-2.5 px-3 text-sim-ink font-medium">{g.goal}</td>
+                        <td className="py-2.5 px-3 text-sim-ink tabular-nums">{g.target}</td>
+                        <td className="py-2.5 px-3 text-sim-muted whitespace-nowrap">
                           {g.timeframe}
                         </td>
-                        <td className="py-2.5 px-3 text-[#1E1B2E] font-semibold">{g.priority}</td>
+                        <td className="py-2.5 px-3 text-sim-ink font-semibold">{g.priority}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -210,22 +210,22 @@ export function CrmPane({
             </div>
 
             {/* Scope of Advice */}
-            <div className="bg-white border border-[#E4E2EC] rounded-md p-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div className="bg-white border border-sim-border rounded-md p-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
               <div>
-                <h3 className="font-semibold text-[#43307A] pb-1.5 border-b border-[#E4E2EC]">
+                <h3 className="font-semibold text-sim-primary pb-1.5 border-b border-sim-border">
                   In Scope
                 </h3>
-                <ul className="mt-2 space-y-1.5 text-[#1E1B2E] list-disc pl-4">
+                <ul className="mt-2 space-y-1.5 text-sim-ink list-disc pl-4">
                   {factFind.scopeOfAdvice.inScope.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
                 </ul>
               </div>
               <div>
-                <h3 className="font-semibold text-[#43307A] pb-1.5 border-b border-[#E4E2EC]">
+                <h3 className="font-semibold text-sim-primary pb-1.5 border-b border-sim-border">
                   Explicitly Out of Scope
                 </h3>
-                <ul className="mt-2 space-y-1.5 text-[#5B586E] list-disc pl-4">
+                <ul className="mt-2 space-y-1.5 text-sim-muted list-disc pl-4">
                   {factFind.scopeOfAdvice.outOfScope.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
@@ -234,16 +234,16 @@ export function CrmPane({
             </div>
 
             {/* Balance Sheet */}
-            <div className="bg-white border border-[#E4E2EC] rounded-md overflow-hidden">
-              <div className="px-4 py-2.5 bg-[#F9F8FC] border-b border-[#E4E2EC]">
-                <h3 className="text-xs font-semibold text-[#43307A]">
+            <div className="bg-white border border-sim-border rounded-md overflow-hidden">
+              <div className="px-4 py-2.5 bg-sim-canvas border-b border-sim-border">
+                <h3 className="text-xs font-semibold text-sim-primary">
                   Balance Sheet (Assets &amp; Liabilities)
                 </h3>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="border-b border-[#E4E2EC] text-[#5B586E]">
+                    <tr className="border-b border-sim-border text-sim-muted">
                       <th className="py-2 px-3 font-semibold">Asset / Liability</th>
                       <th className="py-2 px-3 font-semibold">Owner</th>
                       <th className="py-2 px-3 font-semibold text-right">Value</th>
@@ -254,24 +254,24 @@ export function CrmPane({
                       ) : null}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E4E2EC]">
+                  <tbody className="divide-y divide-sim-border">
                     {factFind.balanceSheet.assets.map((asset) => (
                       <tr key={`${asset.name}-${asset.owner}`} className="align-top">
                         <td className="py-2.5 px-3">
-                          <div className="font-medium text-[#1E1B2E]">{asset.name}</div>
-                          <div className="text-[#5B586E] mt-0.5">
+                          <div className="font-medium text-sim-ink">{asset.name}</div>
+                          <div className="text-sim-muted mt-0.5">
                             {asset.category}
                             {asset.notes ? ` · ${asset.notes}` : ''}
                           </div>
                         </td>
-                        <td className="py-2.5 px-3 text-[#1E1B2E] whitespace-nowrap">
+                        <td className="py-2.5 px-3 text-sim-ink whitespace-nowrap">
                           {asset.owner}
                         </td>
-                        <td className="py-2.5 px-3 text-right tabular-nums text-[#1E1B2E] font-semibold whitespace-nowrap">
+                        <td className="py-2.5 px-3 text-right tabular-nums text-sim-ink font-semibold whitespace-nowrap">
                           {formatAudCurrency(asset.value)}
                         </td>
                         {hasCentrelinkColumn ? (
-                          <td className="py-2.5 px-3 text-right tabular-nums text-[#5B586E] whitespace-nowrap">
+                          <td className="py-2.5 px-3 text-right tabular-nums text-sim-muted whitespace-nowrap">
                             {typeof asset.centrelinkAssessable === 'number'
                               ? formatAudCurrency(asset.centrelinkAssessable)
                               : '—'}
@@ -282,22 +282,22 @@ export function CrmPane({
 
                     {factFind.balanceSheet.liabilities.length > 0 ? (
                       factFind.balanceSheet.liabilities.map((liab) => (
-                        <tr key={liab.name} className="align-top bg-[#F9F8FC]/60">
+                        <tr key={liab.name} className="align-top bg-sim-canvas/60">
                           <td className="py-2.5 px-3">
                             <div className="font-medium text-[#B91C1C]">{liab.name}</div>
-                            <div className="text-[#5B586E] mt-0.5">
+                            <div className="text-sim-muted mt-0.5">
                               {liab.category}
                               {liab.notes ? ` · ${liab.notes}` : ''}
                             </div>
                           </td>
-                          <td className="py-2.5 px-3 text-[#1E1B2E] whitespace-nowrap">
+                          <td className="py-2.5 px-3 text-sim-ink whitespace-nowrap">
                             {liab.owner}
                           </td>
                           <td className="py-2.5 px-3 text-right tabular-nums text-[#B91C1C] font-semibold whitespace-nowrap">
                             -{formatAudCurrency(liab.value)}
                           </td>
                           {hasCentrelinkColumn ? (
-                            <td className="py-2.5 px-3 text-right tabular-nums text-[#5B586E]">
+                            <td className="py-2.5 px-3 text-right tabular-nums text-sim-muted">
                               —
                             </td>
                           ) : null}
@@ -307,7 +307,7 @@ export function CrmPane({
                       <tr>
                         <td
                           colSpan={hasCentrelinkColumn ? 4 : 3}
-                          className="py-2 px-3 text-[#5B586E] italic"
+                          className="py-2 px-3 text-sim-muted italic"
                         >
                           Liabilities: Nil ($0)
                         </td>
@@ -317,32 +317,32 @@ export function CrmPane({
                 </table>
               </div>
 
-              <div className="bg-[#F9F8FC] border-t border-[#E4E2EC] px-4 py-3 grid grid-cols-3 gap-3 text-xs">
+              <div className="bg-sim-canvas border-t border-sim-border px-4 py-3 grid grid-cols-3 gap-3 text-xs">
                 <div>
-                  <span className="text-[#5B586E] block">Total Assets</span>
-                  <span className="tabular-nums font-semibold text-[#1E1B2E]">
+                  <span className="text-sim-muted block">Total Assets</span>
+                  <span className="tabular-nums font-semibold text-sim-ink">
                     {formatAudCurrency(factFind.balanceSheet.totals.totalAssets)}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[#5B586E] block">Total Liabilities</span>
-                  <span className="tabular-nums font-semibold text-[#1E1B2E]">
+                  <span className="text-sim-muted block">Total Liabilities</span>
+                  <span className="tabular-nums font-semibold text-sim-ink">
                     {formatAudCurrency(factFind.balanceSheet.totals.totalLiabilities)}
                   </span>
                 </div>
                 <div>
-                  <span className="text-[#5B586E] block">Net Worth</span>
-                  <span className="tabular-nums font-semibold text-[#43307A]">
+                  <span className="text-sim-muted block">Net Worth</span>
+                  <span className="tabular-nums font-semibold text-sim-primary">
                     {formatAudCurrency(factFind.balanceSheet.totals.netWorth)}
                   </span>
                 </div>
                 {factFind.balanceSheet.totals.additionalTotals.map((extra) => (
                   <div
                     key={extra.label}
-                    className="col-span-3 flex justify-between pt-1.5 border-t border-[#E4E2EC]"
+                    className="col-span-3 flex justify-between pt-1.5 border-t border-sim-border"
                   >
-                    <span className="text-[#5B586E]">{extra.label}</span>
-                    <span className="tabular-nums font-semibold text-[#1E1B2E]">
+                    <span className="text-sim-muted">{extra.label}</span>
+                    <span className="tabular-nums font-semibold text-sim-ink">
                       {extra.value}
                     </span>
                   </div>
@@ -351,21 +351,21 @@ export function CrmPane({
             </div>
 
             {/* Cashflow Summary */}
-            <div className="bg-white border border-[#E4E2EC] rounded-md overflow-hidden">
-              <div className="px-4 py-2.5 bg-[#F9F8FC] border-b border-[#E4E2EC]">
-                <h3 className="text-xs font-semibold text-[#43307A]">Cashflow Summary</h3>
+            <div className="bg-white border border-sim-border rounded-md overflow-hidden">
+              <div className="px-4 py-2.5 bg-sim-canvas border-b border-sim-border">
+                <h3 className="text-xs font-semibold text-sim-primary">Cashflow Summary</h3>
               </div>
               <table className="w-full text-left border-collapse text-xs">
-                <tbody className="divide-y divide-[#E4E2EC]">
+                <tbody className="divide-y divide-sim-border">
                   {factFind.cashflowSummary.map((item) => (
                     <tr key={item.label} className="align-top">
                       <td className="py-2.5 px-3">
-                        <div className="font-medium text-[#1E1B2E]">{item.label}</div>
+                        <div className="font-medium text-sim-ink">{item.label}</div>
                         {item.notes ? (
-                          <div className="text-[#5B586E] mt-0.5">{item.notes}</div>
+                          <div className="text-sim-muted mt-0.5">{item.notes}</div>
                         ) : null}
                       </td>
-                      <td className="py-2.5 px-3 text-right tabular-nums font-semibold text-[#1E1B2E] whitespace-nowrap">
+                      <td className="py-2.5 px-3 text-right tabular-nums font-semibold text-sim-ink whitespace-nowrap">
                         {item.value}
                       </td>
                     </tr>
@@ -375,29 +375,29 @@ export function CrmPane({
             </div>
 
             {/* Existing Insurance */}
-            <div className="bg-white border border-[#E4E2EC] rounded-md overflow-hidden">
-              <div className="px-4 py-2.5 bg-[#F9F8FC] border-b border-[#E4E2EC]">
-                <h3 className="text-xs font-semibold text-[#43307A]">
+            <div className="bg-white border border-sim-border rounded-md overflow-hidden">
+              <div className="px-4 py-2.5 bg-sim-canvas border-b border-sim-border">
+                <h3 className="text-xs font-semibold text-sim-primary">
                   Existing Personal Insurance
                 </h3>
               </div>
-              <div className="divide-y divide-[#E4E2EC] text-xs">
+              <div className="divide-y divide-sim-border text-xs">
                 {factFind.existingInsurance.map((pol) => (
                   <div key={`${pol.owner}-${pol.policy}`} className="p-3.5 space-y-1">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <span className="font-semibold text-[#1E1B2E]">
+                      <span className="font-semibold text-sim-ink">
                         {pol.owner} — {pol.policy}
                       </span>
-                      <span className="tabular-nums text-[#1E1B2E] font-medium">
+                      <span className="tabular-nums text-sim-ink font-medium">
                         Premium: {formatAudCurrency(pol.annualPremium)} p.a.
                       </span>
                     </div>
-                    <div className="tabular-nums text-[#1E1B2E]">
+                    <div className="tabular-nums text-sim-ink">
                       Life: {formatAudCurrency(pol.lifeCover)} · TPD:{' '}
                       {formatAudCurrency(pol.tpdCover)}
                     </div>
                     {pol.notes ? (
-                      <p className="text-[#5B586E] leading-relaxed">{pol.notes}</p>
+                      <p className="text-sim-muted leading-relaxed">{pol.notes}</p>
                     ) : null}
                   </div>
                 ))}
@@ -409,23 +409,23 @@ export function CrmPane({
         {activeTab === 'modellingFigures' ? (
           <>
             {/* Valuation Basis & Regulatory Parameters */}
-            <div className="bg-white border border-[#E4E2EC] rounded-md p-4 space-y-3 text-xs">
+            <div className="bg-white border border-sim-border rounded-md p-4 space-y-3 text-xs">
               <div>
-                <h3 className="font-semibold text-[#43307A]">Valuation Basis</h3>
-                <p className="text-[#1E1B2E] mt-1 leading-relaxed">
+                <h3 className="font-semibold text-sim-primary">Valuation Basis</h3>
+                <p className="text-sim-ink mt-1 leading-relaxed">
                   {modellingFigures.valuationBasis}
                 </p>
               </div>
-              <div className="pt-2 border-t border-[#E4E2EC]">
-                <h3 className="font-semibold text-[#43307A] mb-2">Regulatory Parameters</h3>
-                <dl className="divide-y divide-[#E4E2EC]/70">
+              <div className="pt-2 border-t border-sim-border">
+                <h3 className="font-semibold text-sim-primary mb-2">Regulatory Parameters</h3>
+                <dl className="divide-y divide-sim-border/70">
                   {modellingFigures.regulatoryParameters.map((param) => (
                     <div
                       key={param.parameter}
                       className="py-1.5 flex flex-col sm:flex-row sm:justify-between gap-1"
                     >
-                      <dt className="text-[#5B586E]">{param.parameter}</dt>
-                      <dd className="tabular-nums text-[#1E1B2E] font-semibold sm:text-right">
+                      <dt className="text-sim-muted">{param.parameter}</dt>
+                      <dd className="tabular-nums text-sim-ink font-semibold sm:text-right">
                         {param.value}
                       </dd>
                     </div>
@@ -438,10 +438,10 @@ export function CrmPane({
             {modellingFigures.sections.map((section) => (
               <div
                 key={section.id}
-                className="bg-white border border-[#E4E2EC] rounded-md overflow-hidden"
+                className="bg-white border border-sim-border rounded-md overflow-hidden"
               >
-                <div className="px-4 py-2.5 bg-[#F9F8FC] border-b border-[#E4E2EC]">
-                  <h3 className="text-xs font-semibold text-[#43307A]">{section.title}</h3>
+                <div className="px-4 py-2.5 bg-sim-canvas border-b border-sim-border">
+                  <h3 className="text-xs font-semibold text-sim-primary">{section.title}</h3>
                 </div>
 
                 {/* Anti-Spoiler Guard: ONLY render highlightFlag after full review is unlocked */}
@@ -463,16 +463,16 @@ export function CrmPane({
                 ) : null}
 
                 <table className="w-full text-left border-collapse text-xs">
-                  <tbody className="divide-y divide-[#E4E2EC]">
+                  <tbody className="divide-y divide-sim-border">
                     {section.rows.map((row) => (
                       <tr key={row.metric} className="align-top">
                         <td className="py-2.5 px-3">
-                          <div className="font-medium text-[#1E1B2E]">{row.metric}</div>
+                          <div className="font-medium text-sim-ink">{row.metric}</div>
                           {row.notes ? (
-                            <div className="text-[#5B586E] mt-0.5 leading-relaxed">{row.notes}</div>
+                            <div className="text-sim-muted mt-0.5 leading-relaxed">{row.notes}</div>
                           ) : null}
                         </td>
-                        <td className="py-2.5 px-3 text-right tabular-nums font-semibold text-[#1E1B2E] whitespace-nowrap">
+                        <td className="py-2.5 px-3 text-right tabular-nums font-semibold text-sim-ink whitespace-nowrap">
                           {row.value}
                         </td>
                       </tr>
@@ -483,34 +483,34 @@ export function CrmPane({
             ))}
 
             {/* Reconciled Fee Schedule */}
-            <div className="bg-white border border-[#E4E2EC] rounded-md p-4 space-y-2.5 text-xs">
-              <h3 className="font-semibold text-[#43307A] pb-1.5 border-b border-[#E4E2EC]">
+            <div className="bg-white border border-sim-border rounded-md p-4 space-y-2.5 text-xs">
+              <h3 className="font-semibold text-sim-primary pb-1.5 border-b border-sim-border">
                 Reconciled Advice Fee Schedule
               </h3>
               <dl className="grid grid-cols-2 gap-3">
                 <div>
-                  <dt className="text-[#5B586E]">Initial Fee (incl. GST)</dt>
-                  <dd className="tabular-nums font-semibold text-[#1E1B2E] text-sm mt-0.5">
+                  <dt className="text-sim-muted">Initial Fee (incl. GST)</dt>
+                  <dd className="tabular-nums font-semibold text-sim-ink text-sm mt-0.5">
                     {formatAudCurrency(modellingFigures.feeScheduleReconciled.initialFeeInclGST)}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[#5B586E]">Ongoing Annual Fee (incl. GST)</dt>
-                  <dd className="tabular-nums font-semibold text-[#1E1B2E] text-sm mt-0.5">
+                  <dt className="text-sim-muted">Ongoing Annual Fee (incl. GST)</dt>
+                  <dd className="tabular-nums font-semibold text-sim-ink text-sm mt-0.5">
                     {formatAudCurrency(
                       modellingFigures.feeScheduleReconciled.ongoingAnnualFeeInclGST
                     )}
                   </dd>
                 </div>
                 <div className="col-span-2">
-                  <dt className="text-[#5B586E]">Funding Source</dt>
-                  <dd className="text-[#1E1B2E] mt-0.5">
+                  <dt className="text-sim-muted">Funding Source</dt>
+                  <dd className="text-sim-ink mt-0.5">
                     {modellingFigures.feeScheduleReconciled.fundingSource}
                   </dd>
                 </div>
                 <div className="col-span-2">
-                  <dt className="text-[#5B586E]">Breakdown &amp; Consent Notes</dt>
-                  <dd className="text-[#5B586E] mt-0.5 leading-relaxed">
+                  <dt className="text-sim-muted">Breakdown &amp; Consent Notes</dt>
+                  <dd className="text-sim-muted mt-0.5 leading-relaxed">
                     {modellingFigures.feeScheduleReconciled.breakdownNotes}
                   </dd>
                 </div>
@@ -522,45 +522,45 @@ export function CrmPane({
         {activeTab === 'adviserBriefAndFileNotes' ? (
           <>
             {/* Adviser Brief */}
-            <div className="bg-white border border-[#E4E2EC] rounded-md p-4 space-y-2 text-xs">
-              <h3 className="font-semibold text-[#43307A] pb-1.5 border-b border-[#E4E2EC]">
+            <div className="bg-white border border-sim-border rounded-md p-4 space-y-2 text-xs">
+              <h3 className="font-semibold text-sim-primary pb-1.5 border-b border-sim-border">
                 Adviser Brief Summary
               </h3>
-              <p className="text-[#1E1B2E] leading-relaxed">
+              <p className="text-sim-ink leading-relaxed">
                 {adviserBriefAndFileNotes.adviserBriefSummary}
               </p>
             </div>
 
             {/* ATO Contribution History */}
-            <div className="bg-white border border-[#E4E2EC] rounded-md overflow-hidden">
-              <div className="px-4 py-2.5 bg-[#F9F8FC] border-b border-[#E4E2EC]">
-                <h3 className="text-xs font-semibold text-[#43307A]">
+            <div className="bg-white border border-sim-border rounded-md overflow-hidden">
+              <div className="px-4 py-2.5 bg-sim-canvas border-b border-sim-border">
+                <h3 className="text-xs font-semibold text-sim-primary">
                   ATO Contribution &amp; TSB History
                 </h3>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="border-b border-[#E4E2EC] text-[#5B586E]">
+                    <tr className="border-b border-sim-border text-sim-muted">
                       <th className="py-2 px-3 font-semibold">Client / FY</th>
                       <th className="py-2 px-3 font-semibold text-right">Concessional</th>
                       <th className="py-2 px-3 font-semibold text-right">Non-Concessional</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#E4E2EC]">
+                  <tbody className="divide-y divide-sim-border">
                     {adviserBriefAndFileNotes.atoContributionHistory.map((row) => (
                       <tr key={`${row.client}-${row.financialYear}`} className="align-top">
                         <td className="py-2.5 px-3">
-                          <div className="font-semibold text-[#1E1B2E]">{row.client}</div>
-                          <div className="text-[#5B586E] tabular-nums">{row.financialYear}</div>
-                          <p className="text-[#5B586E] mt-1 leading-relaxed">{row.note}</p>
+                          <div className="font-semibold text-sim-ink">{row.client}</div>
+                          <div className="text-sim-muted tabular-nums">{row.financialYear}</div>
+                          <p className="text-sim-muted mt-1 leading-relaxed">{row.note}</p>
                         </td>
-                        <td className="py-2.5 px-3 text-right tabular-nums font-medium text-[#1E1B2E] whitespace-nowrap">
+                        <td className="py-2.5 px-3 text-right tabular-nums font-medium text-sim-ink whitespace-nowrap">
                           {typeof row.concessional === 'number'
                             ? formatAudCurrency(row.concessional)
                             : row.concessional}
                         </td>
-                        <td className="py-2.5 px-3 text-right tabular-nums font-medium text-[#1E1B2E] whitespace-nowrap">
+                        <td className="py-2.5 px-3 text-right tabular-nums font-medium text-sim-ink whitespace-nowrap">
                           {typeof row.nonConcessional === 'number'
                             ? formatAudCurrency(row.nonConcessional)
                             : row.nonConcessional}
@@ -573,18 +573,18 @@ export function CrmPane({
             </div>
 
             {/* Verification File Notes Timeline */}
-            <div className="bg-white border border-[#E4E2EC] rounded-md overflow-hidden">
-              <div className="px-4 py-2.5 bg-[#F9F8FC] border-b border-[#E4E2EC]">
-                <h3 className="text-xs font-semibold text-[#43307A]">Verification File Notes</h3>
+            <div className="bg-white border border-sim-border rounded-md overflow-hidden">
+              <div className="px-4 py-2.5 bg-sim-canvas border-b border-sim-border">
+                <h3 className="text-xs font-semibold text-sim-primary">Verification File Notes</h3>
               </div>
-              <div className="divide-y divide-[#E4E2EC] text-xs">
+              <div className="divide-y divide-sim-border text-xs">
                 {adviserBriefAndFileNotes.verificationFileNotes.map((note) => (
                   <article key={`${note.date}-${note.source}`} className="p-4 space-y-1">
                     <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h4 className="font-semibold text-[#1E1B2E]">{note.source}</h4>
-                      <span className="tabular-nums text-[#5B586E] font-medium">{note.date}</span>
+                      <h4 className="font-semibold text-sim-ink">{note.source}</h4>
+                      <span className="tabular-nums text-sim-muted font-medium">{note.date}</span>
                     </div>
-                    <p className="text-[#1E1B2E] leading-relaxed">{note.detail}</p>
+                    <p className="text-sim-ink leading-relaxed">{note.detail}</p>
                   </article>
                 ))}
               </div>

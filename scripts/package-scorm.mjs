@@ -36,6 +36,8 @@ const SINGLE_SCO_PACKAGES = [
 
 const IGNORED_FILES = new Set(['imsmanifest.xml', '.DS_Store', 'Thumbs.db']);
 const TEXT_EXTS = new Set(['.html', '.js', '.css', '.json']);
+const BRAND_AUDIT_EXTS = new Set(['.html', '.js', '.css']);
+const PORTFOLIO_HEX_RE = /#(?:43307a|6d4cc2|fde68a)\b/gi;
 const EXTERNAL_URL_RE = /(?:https?:\/\/[^\s"'`<>)]+|fonts\.googleapis|fonts\.gstatic|unpkg\.com|jsdelivr)/gi;
 const ALLOWED_NON_NETWORK_URL_RE = /^https?:\/\/(?:www\.w3\.org\/|react\.dev\/errors|reactjs\.org\/|tailwindcss\.com(?:\/|$))/i;
 
@@ -87,6 +89,38 @@ function scanDistForExternalCdns(relFiles) {
   }
 }
 
+function scanDistForPortfolioHexLeaks(relFiles) {
+  const violations = [];
+
+  for (const rel of relFiles) {
+    const ext = path.extname(rel).toLowerCase();
+    if (!BRAND_AUDIT_EXTS.has(ext)) continue;
+    const content = fs.readFileSync(path.join(DIST_DIR, rel), 'utf-8');
+    const matches = content.match(PORTFOLIO_HEX_RE);
+    if (!matches) continue;
+    const unique = [...new Set(matches.map((m) => m.toUpperCase()))];
+    violations.push(`${rel}: ${unique.join(', ')} (${matches.length} occurrence(s))`);
+  }
+
+  if (violations.length > 0) {
+    throw new Error(`Portfolio hex leak audit failed in dist/:\n${violations.join('\n')}`);
+  }
+}
+
+function parseEditionArg(argv) {
+  const eqArg = argv.find((a) => a.startsWith('--edition='));
+  if (eqArg) {
+    return eqArg.slice('--edition='.length).trim().toLowerCase();
+  }
+  const idx = argv.indexOf('--edition');
+  if (idx !== -1 && argv[idx + 1]) {
+    return argv[idx + 1].trim().toLowerCase();
+  }
+  if (argv.includes('--neutral')) return 'neutral';
+  if (argv.includes('--company')) return 'company';
+  return (process.env.VITE_EDITION ?? 'portfolio').trim().toLowerCase();
+}
+
 function buildSingleScoManifestXml(pkg, distFiles) {
   const paramAttr = pkg.parameters ? ` parameters="${escapeXml(pkg.parameters)}"` : '';
   const fileTags = distFiles.map((f) => `      <file href="${escapeXml(f)}"/>`).join('\n');
@@ -107,7 +141,6 @@ function buildSingleScoManifestXml(pkg, distFiles) {
       <title>${escapeXml(pkg.title)}</title>
       <item identifier="${escapeXml(pkg.itemId)}" identifierref="RES_APP"${paramAttr}>
         <title>${escapeXml(pkg.title)}</title>
-        <adlcp:masteryscore>80</adlcp:masteryscore>
       </item>
     </organization>
   </organizations>
@@ -130,6 +163,9 @@ function validateManifestXml(xml, pkg, distFiles) {
   if (xml.includes('scormType=')) {
     throw new Error(`Manifest for ${pkg.zipName} contains non-compliant camelCase scormType=.`);
   }
+  if (/masteryscore/i.test(xml)) {
+    throw new Error(`Manifest for ${pkg.zipName} must not include <adlcp:masteryscore> (causes Moodle 4.5 Review Mode lock).`);
+  }
   const itemMatches = xml.match(/<item\b/g) ?? [];
   if (itemMatches.length !== 1) {
     throw new Error(`Single-SCO manifest for ${pkg.zipName} must have exactly 1 <item>, found ${itemMatches.length}.`);
@@ -149,8 +185,25 @@ function validateManifestXml(xml, pkg, distFiles) {
 
 function main() {
   const skipBuild = process.argv.includes('--skip-build');
+  const requireBrand = process.argv.includes('--require-brand');
+  const edition = parseEditionArg(process.argv.slice(2));
+
+  if (!['portfolio', 'neutral', 'company'].includes(edition)) {
+    throw new Error(
+      `Unsupported edition "${edition}". Expected "portfolio", "neutral", or "company".`
+    );
+  }
+
   if (!skipBuild) {
-    execFileSync('npm', ['run', 'build'], { cwd: ROOT_DIR, stdio: 'inherit' });
+    execFileSync('npm', ['run', 'build'], {
+      cwd: ROOT_DIR,
+      stdio: 'inherit',
+      env: {
+        ...process.env,
+        VITE_EDITION: edition,
+        ...(requireBrand ? { VITE_REQUIRE_BRAND: '1' } : {}),
+      },
+    });
   }
 
   if (!fs.existsSync(path.join(DIST_DIR, 'index.html'))) {
@@ -162,6 +215,11 @@ function main() {
 
   const distFiles = collectDistFiles(DIST_DIR);
   scanDistForExternalCdns(distFiles);
+  if (edition === 'neutral' || edition === 'company') {
+    scanDistForPortfolioHexLeaks(distFiles);
+  }
+
+  console.log(`Packaging SCORM 1.2 ZIPs (edition=${edition})...`);
 
   fs.mkdirSync(RELEASE_DIR, { recursive: true });
 

@@ -549,7 +549,7 @@ export default function App() {
         : 'notice';
 
   return (
-    <div className="min-h-screen lg:h-screen flex flex-col bg-[#F9F8FC] text-[#1E1B2E]">
+    <div className="min-h-screen lg:h-screen flex flex-col bg-sim-canvas text-sim-ink">
       <DisclaimerBanner text={disclaimerText} />
 
       <TopBar
@@ -568,23 +568,23 @@ export default function App() {
       />
 
       {topBarMode === 'workspace' && cartridge && caseBriefOpen ? (
-        <div className="bg-[#F5F3FF] border-b border-[#6D4CC2]/30 px-4 lg:px-6 py-3 shrink-0">
-          <div className="max-w-[1600px] mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 text-xs text-[#1E1B2E]">
+        <div className="bg-sim-hover-tint border-b border-sim-accent/30 px-4 lg:px-6 py-3 shrink-0">
+          <div className="max-w-[1600px] mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 text-xs text-sim-ink">
             <div className="space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-semibold text-[#43307A]">{cartridge.meta.difficulty}</span>
-                <span className="text-[#5B586E]">·</span>
-                <span className="text-[#5B586E]">{cartridge.meta.targetExperience}</span>
-                <span className="text-[#5B586E]">·</span>
-                <span className="font-medium text-[#1E1B2E]">
+                <span className="font-semibold text-sim-primary">{cartridge.meta.difficulty}</span>
+                <span className="text-sim-muted">·</span>
+                <span className="text-sim-muted">{cartridge.meta.targetExperience}</span>
+                <span className="text-sim-muted">·</span>
+                <span className="font-medium text-sim-ink">
                   Advice Areas: {cartridge.meta.domains.join(' · ')}
                 </span>
               </div>
-              <p className="text-[#1E1B2E]">
+              <p className="text-sim-ink">
                 <strong>Mastery Target:</strong> Score {cartridge.scoringRules.passThresholdPct}%+
                 and catch at least {cartridge.scoringRules.minFlawsRequiredToPass} of{' '}
                 {cartridge.draftClauses.filter((c) => c.isFlaw).length} hidden compliance issues.{' '}
-                <span className="text-[#5B586E]">
+                <span className="text-sim-muted">
                   (+{cartridge.scoringRules.truePositiveExactMatchPoints} exact category, +
                   {cartridge.scoringRules.truePositiveWrongCategoryPoints} wrong category, -
                   {cartridge.scoringRules.falsePositiveDeduction} incorrect flag on a compliant
@@ -595,7 +595,7 @@ export default function App() {
             <button
               type="button"
               onClick={() => setCaseBriefOpen(false)}
-              className="self-start lg:self-center text-xs font-semibold text-[#43307A] hover:underline cursor-pointer whitespace-nowrap shrink-0"
+              className="self-start lg:self-center text-xs font-semibold text-sim-primary hover:underline cursor-pointer whitespace-nowrap shrink-0"
             >
               Hide Case Brief
             </button>
@@ -606,11 +606,11 @@ export default function App() {
       {/* Loading Manifest State */}
       {manifestLoading ? (
         <main className="flex-1 flex items-center justify-center p-8">
-          <div className="max-w-md w-full bg-white border border-[#E4E2EC] rounded-lg p-6 space-y-3">
+          <div className="max-w-md w-full bg-white border border-sim-border rounded-lg p-6 space-y-3">
             <div className="h-5 w-48 bg-slate-200 rounded animate-pulse" />
             <div className="h-3.5 w-full bg-slate-100 rounded animate-pulse" />
             <div className="h-3.5 w-3/4 bg-slate-100 rounded animate-pulse" />
-            <p className="text-xs text-[#5B586E] pt-1">Loading practice scenarios...</p>
+            <p className="text-xs text-sim-muted pt-1">Loading practice scenarios...</p>
           </div>
         </main>
       ) : manifestError || !manifest ? (
@@ -660,11 +660,11 @@ export default function App() {
         />
       ) : cartridgeLoading ? (
         <main className="flex-1 flex items-center justify-center p-8">
-          <div className="max-w-lg w-full bg-white border border-[#E4E2EC] rounded-lg p-6 space-y-3">
+          <div className="max-w-lg w-full bg-white border border-sim-border rounded-lg p-6 space-y-3">
             <div className="h-5 w-64 bg-slate-200 rounded animate-pulse" />
             <div className="h-3.5 w-full bg-slate-100 rounded animate-pulse" />
             <div className="h-3.5 w-5/6 bg-slate-100 rounded animate-pulse" />
-            <p className="text-xs text-[#5B586E] pt-1">Loading client CRM and draft SOA...</p>
+            <p className="text-xs text-sim-muted pt-1">Loading client CRM and draft SOA...</p>
           </div>
         </main>
       ) : cartridgeError || !cartridge ? (
@@ -678,14 +678,14 @@ export default function App() {
       ) : (
         <main className="flex-1 flex flex-col min-h-0">
           {/* Narrow-Viewport Pane Switcher (< 1024px) */}
-          <div className="lg:hidden bg-[#F9F8FC] border-b border-[#E4E2EC] px-4 py-2 flex items-center gap-2 shrink-0">
+          <div className="lg:hidden bg-sim-canvas border-b border-sim-border px-4 py-2 flex items-center gap-2 shrink-0">
             <button
               type="button"
               onClick={() => setMobilePane('crm')}
-              className={`flex-1 py-1.5 text-xs font-semibold rounded transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#6D4CC2] ${
+              className={`flex-1 py-1.5 text-xs font-semibold rounded transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-sim-accent ${
                 mobilePane === 'crm'
-                  ? 'bg-[#6D4CC2] text-white shadow-xs'
-                  : 'bg-white border border-[#E4E2EC] text-[#1E1B2E] hover:bg-[#F5F3FF] hover:text-[#6D4CC2]'
+                  ? 'bg-sim-accent text-white shadow-xs'
+                  : 'bg-white border border-sim-border text-sim-ink hover:bg-sim-hover-tint hover:text-sim-accent'
               }`}
             >
               Client CRM (3 Tabs)
@@ -693,10 +693,10 @@ export default function App() {
             <button
               type="button"
               onClick={() => setMobilePane('soa')}
-              className={`flex-1 py-1.5 text-xs font-semibold rounded transition-all duration-150 cursor-pointer tabular-nums focus-visible:outline-2 focus-visible:outline-[#6D4CC2] ${
+              className={`flex-1 py-1.5 text-xs font-semibold rounded transition-all duration-150 cursor-pointer tabular-nums focus-visible:outline-2 focus-visible:outline-sim-accent ${
                 mobilePane === 'soa'
-                  ? 'bg-[#6D4CC2] text-white shadow-xs'
-                  : 'bg-white border border-[#E4E2EC] text-[#1E1B2E] hover:bg-[#F5F3FF] hover:text-[#6D4CC2]'
+                  ? 'bg-sim-accent text-white shadow-xs'
+                  : 'bg-white border border-sim-border text-sim-ink hover:bg-sim-hover-tint hover:text-sim-accent'
               }`}
             >
               Draft SOA ({Object.keys(activeFlags).length} Flagged)

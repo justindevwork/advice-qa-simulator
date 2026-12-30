@@ -80,7 +80,7 @@ export interface ScormSubmissionReport {
   active: boolean;
   committed: boolean;
   reportedScore: number;
-  reportedStatus: 'passed' | 'failed';
+  reportedStatus: 'passed' | 'incomplete';
   suspendDataLength: number;
 }
 
@@ -217,8 +217,8 @@ export function createScormSession(win?: WindowLike): ScormSession {
   }): ScormSubmissionReport => {
     const rec = store.scenarios[scenarioId];
     const reportedScore = rec?.bestScore ?? currentResult.scorePct;
-    const reportedStatus: 'passed' | 'failed' =
-      (rec?.everPassed ?? currentResult.passed) ? 'passed' : 'failed';
+    const reportedStatus: 'passed' | 'incomplete' =
+      (rec?.everPassed ?? currentResult.passed) ? 'passed' : 'incomplete';
     const suspendData = encodeScormSuspendData(store, canonicalCategories, scenarioId);
 
     if (suspendData.length > MAX_SCORM_SUSPEND_DATA_CHARS) {
@@ -249,18 +249,29 @@ export function createScormSession(win?: WindowLike): ScormSession {
     }
 
     try {
+      const existingRawStr = String(api.LMSGetValue('cmi.core.score.raw') ?? '').trim();
+      const existingRaw = existingRawStr === '' ? NaN : Number(existingRawStr);
+      const existingStatus = String(api.LMSGetValue('cmi.core.lesson_status') ?? '')
+        .trim()
+        .toLowerCase();
+      const finalScore = Number.isFinite(existingRaw)
+        ? Math.max(existingRaw, reportedScore)
+        : reportedScore;
+      const finalStatus: 'passed' | 'incomplete' =
+        existingStatus === 'passed' || reportedStatus === 'passed' ? 'passed' : 'incomplete';
+
       api.LMSSetValue('cmi.core.score.min', '0');
       api.LMSSetValue('cmi.core.score.max', '100');
-      api.LMSSetValue('cmi.core.score.raw', String(reportedScore));
-      api.LMSSetValue('cmi.core.lesson_status', reportedStatus);
+      api.LMSSetValue('cmi.core.score.raw', String(finalScore));
+      api.LMSSetValue('cmi.core.lesson_status', finalStatus);
       api.LMSSetValue('cmi.core.exit', 'suspend');
       api.LMSSetValue('cmi.suspend_data', suspendData);
       const committed = api.LMSCommit('');
       return {
         active: true,
         committed: isScormTrue(committed),
-        reportedScore,
-        reportedStatus,
+        reportedScore: finalScore,
+        reportedStatus: finalStatus,
         suspendDataLength: suspendData.length,
       };
     } catch {

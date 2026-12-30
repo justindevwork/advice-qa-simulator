@@ -455,6 +455,52 @@ function runPhase3Regressions(): void {
         );
       },
     },
+    {
+      id: 'REG-08',
+      label: 'SCORM 1.2 scores < 80 write lesson_status="incomplete" (never "failed") to prevent Moodle 4.5 Review Mode lock',
+      fn: () => {
+        const cmi: Record<string, string> = {};
+        const api: Scorm12Api = {
+          LMSInitialize: () => 'true',
+          LMSFinish: () => 'true',
+          LMSGetValue: (k) => cmi[k] ?? '',
+          LMSSetValue: (k, v) => {
+            cmi[k] = v;
+            return 'true';
+          },
+          LMSCommit: () => 'true',
+        };
+        const session = createScormSession({ API: api } as WindowLike);
+        session.initialize();
+
+        const partialFlags: LearnerFlagsMap = {
+          'c1-04': { clauseId: 'c1-04', category: 'Superannuation Caps & Legislation', note: '' },
+          'c1-06': { clauseId: 'c1-06', category: 'Replacement of Product & Insurance Loss (s947D)', note: '' },
+          'c1-09': { clauseId: 'c1-09', category: 'Risk Profile & Asset Allocation', note: '' },
+        };
+        const partialResult = evaluateAttempt(case01, partialFlags);
+        assert(partialResult.scorePct === 60 && partialResult.passed === false, 'Expected 60% non-passing attempt');
+
+        const store = createEmptyPersistedStore();
+        store.scenarios['case-01'] = recordSubmittedAttempt(undefined, partialResult, partialFlags);
+
+        const report = session.reportSubmission({
+          store,
+          canonicalCategories: manifest.canonicalFlawCategories,
+          scenarioId: 'case-01',
+          currentResult: partialResult,
+        });
+
+        assert(
+          report.reportedStatus === 'incomplete' && cmi['cmi.core.lesson_status'] === 'incomplete',
+          `Expected lesson_status="incomplete" for 60% score, got "${cmi['cmi.core.lesson_status']}"`
+        );
+        assert(
+          cmi['cmi.core.score.raw'] === '60',
+          `Expected score.raw="60", got "${cmi['cmi.core.score.raw']}"`
+        );
+      },
+    },
   ];
 
   const results: RegressionResult[] = tests.map((t) => {

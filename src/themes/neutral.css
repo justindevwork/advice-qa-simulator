@@ -1,0 +1,18 @@
+@layer base {
+  :root {
+    --sim-canvas: #f8fafc;
+    --sim-crm-surface: #f1f5f9;
+    --sim-paper: #ffffff;
+    --sim-border: #e2e8f0;
+    --sim-primary: #1e3a5f;
+    --sim-accent: #2563eb;
+    --sim-ink: #0f172a;
+    --sim-highlight: #93c5fd;
+    --sim-highlight-muted: #94a3b8;
+    --sim-muted: #475569;
+    --sim-hover-tint: #eff6ff;
+    --sim-card-hover: #f8fafc;
+    --sim-shadow-cta: rgba(30, 58, 95, 0.22);
+    --sim-shadow-card: rgba(30, 58, 95, 0.08);
+  }
+}
