@@ -155,12 +155,18 @@ export function ScenarioHub({
               </button>
             </div>
 
-            {scoringExpanded ? (
-              <p className="mt-2 pt-2 border-t border-white/15 text-xs text-slate-200 leading-relaxed">
-                Choose the matching compliance category for full marks; flagging compliant clauses
-                deducts points to discourage guesswork.
-              </p>
-            ) : null}
+            <div
+              data-open={scoringExpanded}
+              aria-hidden={!scoringExpanded}
+              className="sim-collapse"
+            >
+              <div className="sim-collapse-inner">
+                <p className="mt-2 pt-2 border-t border-white/15 text-xs text-slate-200 leading-relaxed">
+                  Choose the matching compliance category for full marks; flagging compliant clauses
+                  deducts points to discourage guesswork.
+                </p>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -216,8 +222,7 @@ export function ScenarioHub({
               return (
                 <article
                   key={entry.id}
-                  onClick={() => onLaunchScenario(entry.id)}
-                  className="group bg-white border border-sim-border hover:border-sim-accent hover:bg-sim-card-hover hover:shadow-[0_4px_14px_var(--sim-shadow-card)] rounded-lg p-5 flex flex-col justify-between gap-4 transition-all duration-150 cursor-pointer"
+                  className="group relative bg-white border border-sim-border hover:border-sim-accent hover:bg-sim-card-hover hover:shadow-[0_4px_14px_var(--sim-shadow-card)] rounded-lg p-5 flex flex-col justify-between gap-4 transition-all duration-150"
                 >
                   <div className="space-y-3">
                     {/* Crisp Top Metadata Row (No Duplicate Level Labels) */}
@@ -295,11 +300,8 @@ export function ScenarioHub({
 
                     <button
                       type="button"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onLaunchScenario(entry.id);
-                      }}
-                      className="inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-sim-primary group-hover:bg-sim-accent hover:bg-sim-accent hover:-translate-y-px hover:shadow-[0_4px_12px_var(--sim-shadow-cta)] active:translate-y-0 rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
+                      onClick={() => onLaunchScenario(entry.id)}
+                      className="inline-flex items-center justify-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-sim-primary group-hover:bg-sim-accent hover:bg-sim-accent hover:shadow-[0_4px_12px_var(--sim-shadow-cta)] active:scale-[0.985] rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2 after:content-[''] after:absolute after:inset-0 after:rounded-lg"
                     >
                       {draftCount > 0 && !rec?.isSubmittedView
                         ? 'Resume Practice Case'
@@ -367,7 +369,7 @@ export function ScenarioHub({
         ) : null}
 
         {/* Quiet Bottom Footer Bar: Collapsible Local Progress Utilities + Trainer Audit Stamp */}
-        <footer className="mt-auto pt-4 border-t border-sim-border space-y-3">
+        <footer className="mt-auto pt-4 border-t border-sim-border">
           <div className="flex flex-wrap items-center justify-between gap-3">
             {/* Left Side: Standalone Local Mode Collapsible Utility Toggle (Auto-hidden in SCORM mode) */}
             <div>
@@ -399,100 +401,109 @@ export function ScenarioHub({
           </div>
 
           {/* Expanded Standalone Backup / Restore / Reset Panel */}
-          {!scormActive && storagePanelOpen ? (
-            <div className="bg-white border border-sim-border rounded-md p-4 space-y-3">
-              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                <p className="text-xs text-sim-muted">
-                  Progress is stored locally in this browser. Export a backup file to transfer
-                  records or clear local data below.
-                </p>
+          {!scormActive ? (
+            <div
+              data-open={storagePanelOpen}
+              aria-hidden={!storagePanelOpen}
+              inert={!storagePanelOpen || undefined}
+              className="sim-collapse"
+            >
+              <div className="sim-collapse-inner">
+                <div className="mt-3 bg-white border border-sim-border rounded-md p-4 space-y-3">
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                    <p className="text-xs text-sim-muted">
+                      Progress is stored locally in this browser. Export a backup file to transfer
+                      records or clear local data below.
+                    </p>
 
-                <div className="flex flex-wrap items-center gap-2 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onExportBackup();
-                      setUtilityFeedback({
-                        tone: 'success',
-                        message: 'Versioned JSON progress backup downloaded.',
-                      });
-                    }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-sim-primary bg-white border border-sim-primary hover:bg-sim-hover-tint hover:border-sim-accent rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
-                  >
-                    <Download className="w-3.5 h-3.5" aria-hidden="true" />
-                    Export JSON Backup
-                  </button>
-
-                  <input
-                    ref={fileInputRef}
-                    type="file"
-                    accept="application/json,.json"
-                    onChange={handleFileChange}
-                    className="hidden"
-                    aria-label="Import JSON progress backup file"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => fileInputRef.current?.click()}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-sim-ink bg-white border border-sim-ink/40 hover:bg-sim-hover-tint hover:border-sim-accent hover:text-sim-primary rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
-                  >
-                    <Upload className="w-3.5 h-3.5" aria-hidden="true" />
-                    Restore JSON Backup
-                  </button>
-
-                  {!confirmingReset ? (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setConfirmingReset(true);
-                        setUtilityFeedback(null);
-                      }}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#B91C1C] bg-white border border-[#B91C1C]/40 hover:bg-red-50 hover:border-[#B91C1C] rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
-                      Reset Local Progress
-                    </button>
-                  ) : (
-                    <div className="inline-flex items-center gap-2 bg-red-50 border border-red-200 rounded-md px-2.5 py-1">
-                      <span className="text-xs text-[#B91C1C] font-medium whitespace-nowrap">
-                        Clear all local scores &amp; drafts?
-                      </span>
+                    <div className="flex flex-wrap items-center gap-2 shrink-0">
                       <button
                         type="button"
                         onClick={() => {
-                          onResetAllProgress();
-                          setConfirmingReset(false);
+                          onExportBackup();
                           setUtilityFeedback({
                             tone: 'success',
-                            message: 'All local progress and drafts have been cleared.',
+                            message: 'Versioned JSON progress backup downloaded.',
                           });
                         }}
-                        className="px-2.5 py-1 text-xs font-semibold text-white bg-[#B91C1C] hover:bg-red-800 rounded transition-colors duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-sim-primary bg-white border border-sim-primary hover:bg-sim-hover-tint hover:border-sim-accent rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
                       >
-                        Confirm Reset
+                        <Download className="w-3.5 h-3.5" aria-hidden="true" />
+                        Export JSON Backup
                       </button>
+
+                      <input
+                        ref={fileInputRef}
+                        type="file"
+                        accept="application/json,.json"
+                        onChange={handleFileChange}
+                        className="hidden"
+                        aria-label="Import JSON progress backup file"
+                      />
                       <button
                         type="button"
-                        onClick={() => setConfirmingReset(false)}
-                        className="px-2 py-1 text-xs font-medium text-sim-ink hover:text-sim-accent transition-colors duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sim-accent rounded"
+                        onClick={() => fileInputRef.current?.click()}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-sim-ink bg-white border border-sim-ink/40 hover:bg-sim-hover-tint hover:border-sim-accent hover:text-sim-primary rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
                       >
-                        Cancel
+                        <Upload className="w-3.5 h-3.5" aria-hidden="true" />
+                        Restore JSON Backup
                       </button>
+
+                      {!confirmingReset ? (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setConfirmingReset(true);
+                            setUtilityFeedback(null);
+                          }}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#B91C1C] bg-white border border-[#B91C1C]/40 hover:bg-red-50 hover:border-[#B91C1C] rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
+                        >
+                          <Trash2 className="w-3.5 h-3.5" aria-hidden="true" />
+                          Reset Local Progress
+                        </button>
+                      ) : (
+                        <div className="sim-status-ack inline-flex items-center gap-2 bg-red-50 border border-red-200 rounded-md px-2.5 py-1">
+                          <span className="text-xs text-[#B91C1C] font-medium whitespace-nowrap">
+                            Clear all local scores &amp; drafts?
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              onResetAllProgress();
+                              setConfirmingReset(false);
+                              setUtilityFeedback({
+                                tone: 'success',
+                                message: 'All local progress and drafts have been cleared.',
+                              });
+                            }}
+                            className="px-2.5 py-1 text-xs font-semibold text-white bg-[#B91C1C] hover:bg-red-800 rounded transition-colors duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
+                          >
+                            Confirm Reset
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setConfirmingReset(false)}
+                            className="px-2 py-1 text-xs font-medium text-sim-ink hover:text-sim-accent transition-colors duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sim-accent rounded"
+                          >
+                            Cancel
+                          </button>
+                        </div>
+                      )}
                     </div>
-                  )}
+                  </div>
+
+                  {utilityFeedback ? (
+                    <p
+                      role="status"
+                      className={`sim-status-ack text-xs font-medium ${
+                        utilityFeedback.tone === 'success' ? 'text-[#15803D]' : 'text-[#B91C1C]'
+                      }`}
+                    >
+                      {utilityFeedback.message}
+                    </p>
+                  ) : null}
                 </div>
               </div>
-
-              {utilityFeedback ? (
-                <p
-                  role="status"
-                  className={`text-xs font-medium ${
-                    utilityFeedback.tone === 'success' ? 'text-[#15803D]' : 'text-[#B91C1C]'
-                  }`}
-                >
-                  {utilityFeedback.message}
-                </p>
-              ) : null}
             </div>
           ) : null}
         </footer>

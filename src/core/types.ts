@@ -280,6 +280,7 @@ export interface PersistedScenarioRecord {
   lastSubmittedAt: string | null;
   lastSubmittedFlags: LearnerFlagsMap;
   inProgressFlags: LearnerFlagsMap;
+  clearedClauseIds?: string[];
   isSubmittedView: boolean;
 }
 

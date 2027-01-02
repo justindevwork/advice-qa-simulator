@@ -1,0 +1,299 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2027-01-02T08:05:00.000Z",
+  "title": "Design System: PlanCheck — Australian Paraplanning QA Simulator",
+  "extensions": {
+    "colorMeta": {
+      "plum-indigo": {
+        "role": "primary",
+        "displayName": "Plum-Indigo",
+        "canonical": "#43307a",
+        "tonalRamp": ["#191130", "#291d4c", "#372766", "#43307a", "#5d469c", "#846ec0", "#b7a7e0", "#ebe6f7"]
+      },
+      "iris-violet": {
+        "role": "primary",
+        "displayName": "Iris-Violet",
+        "canonical": "#6d4cc2",
+        "tonalRamp": ["#211442", "#352169", "#4e3394", "#6d4cc2", "#886bd4", "#a992e4", "#cfc2f2", "#f0ecfb"]
+      },
+      "midnight-ink": {
+        "role": "neutral",
+        "displayName": "Midnight Ink",
+        "canonical": "#1e1b2e",
+        "tonalRamp": ["#12101c", "#1e1b2e", "#2e2a45", "#433e61", "#615b82", "#8983a8", "#b9b5cf", "#e9e7f2"]
+      },
+      "champagne-gold": {
+        "role": "secondary",
+        "displayName": "Champagne Gold",
+        "canonical": "#fde68a",
+        "tonalRamp": ["#3b2c06", "#664c0c", "#997314", "#cc9c24", "#e8be4a", "#f7d66b", "#fde68a", "#fef7d6"]
+      },
+      "lilac-mist": {
+        "role": "secondary",
+        "displayName": "Lilac Mist",
+        "canonical": "#a78bfa",
+        "tonalRamp": ["#241747", "#3d2775", "#5a3ca6", "#7a56d4", "#9473ed", "#a78bfa", "#cfc0fc", "#f1ecfe"]
+      },
+      "slate-muted": {
+        "role": "neutral",
+        "displayName": "Slate Muted",
+        "canonical": "#5b586e",
+        "tonalRamp": ["#1b1a24", "#2e2c3a", "#434152", "#5b586e", "#78758c", "#9a97ad", "#c4c2d1", "#ededf2"]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": ["#242426", "#45454a", "#6e6e75", "#96969e", "#bdbdc4", "#dcdce0", "#f2f2f5", "#ffffff"]
+      },
+      "whisper-canvas": {
+        "role": "neutral",
+        "displayName": "Whisper Canvas",
+        "canonical": "#f9f8fc",
+        "tonalRamp": ["#22202b", "#403d4f", "#646078", "#8b87a1", "#b2afc4", "#d6d4e3", "#ecebf5", "#f9f8fc"]
+      },
+      "cool-surface": {
+        "role": "neutral",
+        "displayName": "Cool Surface",
+        "canonical": "#f3f2f7",
+        "tonalRamp": ["#1f1e29", "#3b394a", "#5c5970", "#827f99", "#a9a6bd", "#ceccd9", "#e5e3ed", "#f3f2f7"]
+      },
+      "hairline-border": {
+        "role": "neutral",
+        "displayName": "Hairline Border",
+        "canonical": "#e4e2ec",
+        "tonalRamp": ["#201f29", "#393747", "#57556b", "#7a7791", "#9f9cb3", "#c4c1d4", "#e4e2ec", "#f5f4f8"]
+      },
+      "hover-tint": {
+        "role": "neutral",
+        "displayName": "Hover Tint",
+        "canonical": "#f5f3ff",
+        "tonalRamp": ["#211c33", "#3a3159", "#584a85", "#7b6bb0", "#a193d4", "#c7bdf0", "#e3ddfa", "#f5f3ff"]
+      },
+      "card-hover": {
+        "role": "neutral",
+        "displayName": "Card Hover",
+        "canonical": "#faf9ff",
+        "tonalRamp": ["#232030", "#3e3954", "#5e577d", "#837ba6", "#a9a3c9", "#cfcbe3", "#eae8f7", "#faf9ff"]
+      },
+      "status-pass": {
+        "role": "semantic",
+        "displayName": "Compliance Pass",
+        "canonical": "#15803d",
+        "tonalRamp": ["#0a2915", "#0f4723", "#126330", "#15803d", "#24a353", "#52c47c", "#9be0b5", "#e6f7ec"]
+      },
+      "status-pass-surface": {
+        "role": "semantic",
+        "displayName": "Pass Surface",
+        "canonical": "#f0fdf4",
+        "tonalRamp": ["#112b19", "#1e4d2c", "#2f7344", "#489961", "#70bd87", "#a3dbb4", "#d2f2dc", "#f0fdf4"]
+      },
+      "status-warning": {
+        "role": "semantic",
+        "displayName": "Caution / Partial",
+        "canonical": "#b45309",
+        "tonalRamp": ["#331703", "#5e2b05", "#8a3f07", "#b45309", "#d9751c", "#ed9d4c", "#f7c78f", "#fdf0de"]
+      },
+      "status-warning-surface": {
+        "role": "semantic",
+        "displayName": "Warning Surface",
+        "canonical": "#fffbeb",
+        "tonalRamp": ["#332607", "#5c4610", "#8a6b1c", "#b89332", "#dbba5c", "#f0d98e", "#faecc0", "#fffbeb"]
+      },
+      "status-error": {
+        "role": "semantic",
+        "displayName": "Breach / Error",
+        "canonical": "#b91c1c",
+        "tonalRamp": ["#360808", "#610f0f", "#8f1515", "#b91c1c", "#dc3b3b", "#eb6e6e", "#f5a9a9", "#fde8e8"]
+      },
+      "status-error-surface": {
+        "role": "semantic",
+        "displayName": "Error Surface",
+        "canonical": "#fef2f2",
+        "tonalRamp": ["#331212", "#5c2121", "#8a3535", "#b85454", "#d97e7e", "#eda8a8", "#fad2d2", "#fef2f2"]
+      }
+    },
+    "typographyMeta": {
+      "score-display": {
+        "displayName": "Score Display",
+        "purpose": "Final percentage score in the post-submission QA Review Results panel."
+      },
+      "hero-title": {
+        "displayName": "Hero Title",
+        "purpose": "PlanCheck title in the compact Hub hero banner and RouteNotice headings."
+      },
+      "section-heading": {
+        "displayName": "Section Heading",
+        "purpose": "Scenario Hub section headings, Scenario Card titles, and ToolkitModal header title."
+      },
+      "pane-heading": {
+        "displayName": "Pane & Group Heading",
+        "purpose": "TopBar brand lockup, CRM/SOA pane titles, SOA section dividers, and Toolkit domain headers."
+      },
+      "clause-body": {
+        "displayName": "Clause Body",
+        "purpose": "Draft SOA clause prose inside a 74ch reading column for sustained compliance reading."
+      },
+      "body": {
+        "displayName": "Standard Body",
+        "purpose": "Primary buttons, modal checklists, triage matrix rows, and form inputs."
+      },
+      "ui-meta": {
+        "displayName": "UI Meta & Tables",
+        "purpose": "CRM tables, definition lists, tabs, badges, inline drawer labels, and post-submission audit rationales."
+      },
+      "micro-stamp": {
+        "displayName": "Micro Stamp",
+        "purpose": "Top synthetic disclaimer bar, helper captions, category mapping tags, and the quiet footer stamp."
+      }
+    },
+    "shadows": [
+      {
+        "name": "cta-hover",
+        "value": "0 4px 12px rgba(67, 48, 122, 0.22)",
+        "purpose": "Subtle brand-tinted lift paired with a -1px hover nudge on primary action buttons."
+      },
+      {
+        "name": "card-hover",
+        "value": "0 4px 14px rgba(67, 48, 122, 0.08)",
+        "purpose": "Soft elevation applied only when hovering interactive Scenario Hub cards."
+      },
+      {
+        "name": "control-active",
+        "value": "0 1px 2px rgba(30, 27, 46, 0.06)",
+        "purpose": "Minimal separation on active segmented filter pills and open clause drawers."
+      },
+      {
+        "name": "modal-overlay",
+        "value": "0 20px 25px -5px rgba(30, 27, 46, 0.16), 0 8px 10px -6px rgba(30, 27, 46, 0.12)",
+        "purpose": "Overlay elevation reserved strictly for the ToolkitModal dialog."
+      }
+    ],
+    "motion": [
+      {
+        "name": "transition-standard",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Default state transition for buttons, borders, tabs, and chevron rotations."
+      },
+      {
+        "name": "cta-lift",
+        "value": "translateY(-1px)",
+        "purpose": "Subtle upward hover feedback on primary CTAs; disabled under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary CTA Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary action button for submitting reviews, launching scenarios, and saving flags.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\"><svg class=\"ds-icon\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/></svg><span>Submit Review</span></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border: none; border-radius: 6px; background: var(--sim-primary, #43307a); color: var(--sim-paper, #ffffff); font-family: \"Segoe UI\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Arial, sans-serif; font-size: 14px; font-weight: 600; line-height: 1.4; cursor: pointer; transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-primary:hover { background: var(--sim-accent, #6d4cc2); transform: translateY(-1px); box-shadow: 0 4px 12px var(--sim-shadow-cta, rgba(67, 48, 122, 0.22)); } .ds-btn-primary:active { transform: translateY(0); } .ds-btn-primary:focus-visible { outline: 2px solid var(--sim-accent, #6d4cc2); outline-offset: 2px; } .ds-icon { width: 16px; height: 16px; flex-shrink: 0; }"
+    },
+    {
+      "name": "Secondary Outline Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Secondary action for QA Job Aid, Copy QA Summary, and Export JSON Backup.",
+      "html": "<button type=\"button\" class=\"ds-btn-secondary\"><svg class=\"ds-icon-sm\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z\"/><path d=\"M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z\"/></svg><span>QA Job Aid</span></button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--sim-primary, #43307a); border-radius: 6px; background: var(--sim-paper, #ffffff); color: var(--sim-primary, #43307a); font-family: \"Segoe UI\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Arial, sans-serif; font-size: 12px; font-weight: 600; line-height: 1.4; cursor: pointer; transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-secondary:hover { background: var(--sim-hover-tint, #f5f3ff); border-color: var(--sim-accent, #6d4cc2); color: var(--sim-accent, #6d4cc2); } .ds-btn-secondary:active { background: var(--sim-hover-tint, #f5f3ff); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--sim-accent, #6d4cc2); outline-offset: 2px; } .ds-icon-sm { width: 14px; height: 14px; flex-shrink: 0; }"
+    },
+    {
+      "name": "Destructive Button",
+      "kind": "button",
+      "refersTo": "button-destructive",
+      "description": "Protected semantic red outline trigger for resetting local progress or removing flags.",
+      "html": "<button type=\"button\" class=\"ds-btn-destructive\"><svg class=\"ds-icon-sm\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 6h18\"/><path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\"/><path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\"/></svg><span>Reset Local Progress</span></button>",
+      "css": ".ds-btn-destructive { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid rgba(185, 28, 28, 0.4); border-radius: 6px; background: var(--sim-paper, #ffffff); color: #b91c1c; font-family: \"Segoe UI\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Arial, sans-serif; font-size: 12px; font-weight: 500; line-height: 1.4; cursor: pointer; transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-destructive:hover { background: #fef2f2; border-color: #b91c1c; } .ds-btn-destructive:active { background: #fee2e2; } .ds-btn-destructive:focus-visible { outline: 2px solid var(--sim-accent, #6d4cc2); outline-offset: 2px; } .ds-icon-sm { width: 14px; height: 14px; flex-shrink: 0; }"
+    },
+    {
+      "name": "CRM Tab Bar",
+      "kind": "nav",
+      "refersTo": "crm-tab-active",
+      "description": "3-tab Mini-CRM switcher with active bottom underline and unvisited Iris-Violet indicator dot.",
+      "html": "<div role=\"tablist\" class=\"ds-tablist\"><button type=\"button\" role=\"tab\" aria-selected=\"true\" class=\"ds-tab ds-tab-active\"><span>Fact Find</span></button><button type=\"button\" role=\"tab\" aria-selected=\"false\" class=\"ds-tab\"><span>Modelling Figures</span><span class=\"ds-tab-dot\" aria-label=\"Not yet viewed\"></span></button><button type=\"button\" role=\"tab\" aria-selected=\"false\" class=\"ds-tab\"><span>Adviser Brief &amp; File Notes</span><span class=\"ds-tab-count\">(4)</span></button></div>",
+      "css": ".ds-tablist { display: flex; align-items: flex-end; gap: 4px; padding: 4px 12px 0; background: var(--sim-canvas, #f9f8fc); border-bottom: 1px solid var(--sim-border, #e4e2ec); font-family: \"Segoe UI\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Arial, sans-serif; } .ds-tab { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: none; border-bottom: 2px solid transparent; border-radius: 6px 6px 0 0; background: transparent; color: var(--sim-muted, #5b586e); font-size: 12px; font-weight: 500; cursor: pointer; transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-tab:hover { background: var(--sim-hover-tint, #f5f3ff); color: var(--sim-accent, #6d4cc2); } .ds-tab:focus-visible { outline: 2px solid var(--sim-accent, #6d4cc2); outline-offset: -2px; } .ds-tab-active { background: var(--sim-paper, #ffffff); border-bottom-color: var(--sim-primary, #43307a); color: var(--sim-ink, #1e1b2e); font-weight: 600; } .ds-tab-dot { width: 6px; height: 6px; border-radius: 9999px; background: var(--sim-accent, #6d4cc2); } .ds-tab-count { font-size: 11px; color: var(--sim-muted, #5b586e); font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Scenario Hub Card",
+      "kind": "card",
+      "refersTo": "scenario-card",
+      "description": "Interactive practice case card displaying difficulty, rules chip, advice areas, and launch status.",
+      "html": "<article class=\"ds-case-card\"><div class=\"ds-case-meta\"><span class=\"ds-badge-level\">Level 1 · Foundational</span><span class=\"ds-badge-rules\">FY2026–27 Rules</span></div><h3 class=\"ds-case-title\">Mid-Career Accumulators — Daniel &amp; Priya Mercer</h3><p class=\"ds-case-scope\"><strong>Advice Areas:</strong> Superannuation · Non-Super Investments · Cashflow</p><div class=\"ds-case-footer\"><span class=\"ds-case-status\">15 SOA clauses · 5 hidden issues</span><span class=\"ds-case-cta\">Start Practice Case →</span></div></article>",
+      "css": ".ds-case-card { background: var(--sim-paper, #ffffff); border: 1px solid var(--sim-border, #e4e2ec); border-radius: 8px; padding: 20px; font-family: \"Segoe UI\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Arial, sans-serif; cursor: pointer; transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-case-card:hover { background: var(--sim-card-hover, #faf9ff); border-color: var(--sim-accent, #6d4cc2); box-shadow: 0 4px 14px var(--sim-shadow-card, rgba(67, 48, 122, 0.08)); } .ds-case-meta { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; font-size: 12px; } .ds-badge-level { background: rgba(167, 139, 250, 0.2); color: var(--sim-ink, #1e1b2e); font-weight: 600; padding: 2px 8px; border-radius: 4px; } .ds-badge-rules { background: var(--sim-hover-tint, #f5f3ff); color: var(--sim-primary, #43307a); font-weight: 600; padding: 2px 8px; border-radius: 4px; font-variant-numeric: tabular-nums; } .ds-case-title { margin: 0 0 8px; font-size: 18px; font-weight: 600; color: var(--sim-primary, #43307a); line-height: 1.375; } .ds-case-card:hover .ds-case-title { color: var(--sim-accent, #6d4cc2); } .ds-case-scope { margin: 0 0 16px; font-size: 12px; color: var(--sim-muted, #5b586e); line-height: 1.5; } .ds-case-scope strong { color: var(--sim-ink, #1e1b2e); } .ds-case-footer { padding-top: 14px; border-top: 1px solid var(--sim-border, #e4e2ec); display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 12px; } .ds-case-status { color: var(--sim-muted, #5b586e); font-variant-numeric: tabular-nums; } .ds-case-cta { padding: 8px 14px; border-radius: 6px; background: var(--sim-primary, #43307a); color: #ffffff; font-weight: 600; }"
+    },
+    {
+      "name": "Draft SOA Clause Card (Flagged)",
+      "kind": "custom",
+      "refersTo": "clause-card-flagged",
+      "description": "Signature clickable SOA clause card showing flagged breach category, prose, and learner return note.",
+      "html": "<div class=\"ds-clause ds-clause-flagged\"><div class=\"ds-clause-head\"><span class=\"ds-clause-num\">Clause 4</span><span class=\"ds-clause-flag\"><svg class=\"ds-icon-sm\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z\"/><line x1=\"4\" x2=\"4\" y1=\"22\" y2=\"15\"/></svg><span>Flagged · Superannuation Caps &amp; Legislation</span></span></div><p class=\"ds-clause-text\">We recommend a personal deductible contribution of $18,000 for Daniel in FY2026–27 to utilise the $30,000 concessional cap.</p><p class=\"ds-clause-note\"><strong>Your note:</strong> Employer SG + $18k exceeds the FY2026–27 $32,500 cap.</p></div>",
+      "css": ".ds-clause { border: 1px solid #fca5a5; background: rgba(254, 242, 242, 0.45); border-radius: 6px; padding: 16px; font-family: \"Segoe UI\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Arial, sans-serif; transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer; } .ds-clause:hover { border-color: #b91c1c; background: rgba(254, 242, 242, 0.65); } .ds-clause-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 12px; } .ds-clause-num { color: var(--sim-muted, #5b586e); font-weight: 500; font-variant-numeric: tabular-nums; } .ds-clause-flag { display: inline-flex; align-items: center; gap: 4px; color: #b91c1c; font-weight: 600; } .ds-clause-text { margin: 0; font-size: 15px; line-height: 1.65; color: var(--sim-ink, #1e1b2e); } .ds-clause-note { margin: 8px 0 0; padding-top: 8px; border-top: 1px solid rgba(254, 202, 202, 0.7); font-size: 12px; color: var(--sim-muted, #5b586e); } .ds-clause-note strong { color: var(--sim-ink, #1e1b2e); } .ds-icon-sm { width: 14px; height: 14px; flex-shrink: 0; }"
+    },
+    {
+      "name": "Compliance Category Select",
+      "kind": "input",
+      "refersTo": "form-input",
+      "description": "Required category selector inside the inline QA drawer with focus ring and helper caption.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"ds-cat\">Compliance Issue Category (required)</label><select id=\"ds-cat\" class=\"ds-select\"><option>Superannuation Caps &amp; Legislation</option><option>Replacement of Product &amp; Insurance Loss (s947D)</option><option>Fee Reconciliation &amp; Disclosure</option></select><span class=\"ds-helper\">Pick the category that best describes the root compliance issue.</span></div>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 4px; font-family: \"Segoe UI\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", Arial, sans-serif; } .ds-label { font-size: 12px; font-weight: 600; color: var(--sim-ink, #1e1b2e); } .ds-select { width: 100%; padding: 8px 12px; border: 1px solid var(--sim-border, #e4e2ec); border-radius: 6px; background: var(--sim-paper, #ffffff); color: var(--sim-ink, #1e1b2e); font-size: 14px; cursor: pointer; transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-select:hover { border-color: var(--sim-accent, #6d4cc2); } .ds-select:focus-visible { outline: 2px solid var(--sim-accent, #6d4cc2); outline-offset: 0; } .ds-helper { font-size: 11px; color: var(--sim-muted, #5b586e); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Compliance Desk",
+    "overview": "PlanCheck is designed like a well-lit Australian paraplanning desk: a quiet, cool-tinted evidence file on the left and a crisp white Statement of Advice document on the right. Every visual choice serves sustained financial reading and cross-checking—giving trainee paraplanners room to compare Superannuation caps, Centrelink balance sheets, and draft advice clauses without fighting noisy chrome or decorative UI.\n\nIn the default Portfolio Edition (**Editorial Midnight & Champagne**), deep Plum-Indigo headers, Iris-Violet interactive states, Midnight Ink utility bars, and dark-surface Champagne Gold eyebrows deliver executive authority while keeping ~90% of the workspace pure white paper and whisper-neutral canvas. Because PlanCheck also ships into Moodle 4.5 LMS environments, every UI component consumes semantic `--sim-*` CSS custom properties resolved at build time via `@theme-tokens` (`src/themes/portfolio.css`, `src/themes/neutral.css`, or a gitignored `src/themes/company.local.css`), ensuring clean brand isolation across editions with zero portfolio hex leakage.\n\nWe explicitly reject heavy drop shadows, neon gradients, static pill clutter, and dark-mode dashboard chrome. Status colors are strictly protected for grading and compliance triage, always paired with icons and plain-English labels.",
+    "keyCharacteristics": [
+      "90 / 10 paper-first workspace: Crisp white document surfaces paired with whisper-tinted neutral panes keep cognitive focus on client numbers and advice prose.",
+      "Semantic token architecture: All components read --sim-* tokens (src/index.css) so Portfolio, Neutral Corporate, and Company LMS editions swap cleanly at build time.",
+      "Protected status vocabulary: Emerald, Amber, and Crimson appear only for pass/warning/error states and clause outcomes, never for decorative branding.",
+      "Moodle-iframe resilience: Compact chrome (48px top bar, <= 140px hub hero), zero external CDNs, and a clean < 1024px pane switcher keep the simulator legible inside constrained LMS frames."
+    ],
+    "rules": [
+      {
+        "name": "The 90 / 10 Paper Discipline Rule",
+        "body": "Keep at least 90% of every workspace screen on Paper (#ffffff) and Whisper Canvas (#f9f8fc), reserving Plum-Indigo, Iris-Violet, and Champagne Gold for headers, primary actions, active states, and targeted callouts so dense financial tables remain effortless to scan.",
+        "section": "colors"
+      },
+      {
+        "name": "The Dark-Surface Champagne Rule",
+        "body": "Use Champagne Gold (#fde68a) exclusively on dark Midnight Ink (#1e1b2e) or Plum-Indigo (#43307a) surfaces where contrast exceeds 8.8:1; never render it on Paper or Whisper Canvas.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three-Edition Token Isolation Rule",
+        "body": "Never hardcode portfolio hex values inside src/ui/ components. All brand surfaces and accents must reference --sim-* semantic utilities so VITE_EDITION=neutral (src/themes/neutral.css: #1e3a5f / #2563eb / #0f172a / #93c5fd) and VITE_EDITION=company pass automated Zero-CDN and portfolio-hex leak audits.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Numerals Rule",
+        "body": "Apply .tabular-nums (font-variant-numeric: tabular-nums) to every currency figure, date, age, clause counter, flag tally, attempt count, and percentage score so numbers align vertically across CRM tables and scorecards.",
+        "section": "typography"
+      },
+      {
+        "name": "The Earned Lift Rule",
+        "body": "Keep static panes, tables, and resting cards completely flat with 1px hairline borders; reserve elevation shadows exclusively for hoverable primary CTAs, interactive launch cards, and modal overlays.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do reference --sim-* semantic Tailwind utilities (bg-sim-primary, text-sim-ink, border-sim-border) for all brand and neutral styling so portfolio, neutral, and company editions isolate cleanly.",
+      "Do pair every semantic status color (#15803d, #b45309, #b91c1c) with an explicit text label and Lucide icon for WCAG 2.1 AA color-blind accessibility.",
+      "Do apply .tabular-nums to all AUD currency figures, dates, scores, attempt counts, and clause/flag tallies.",
+      "Do keep 150ms transitions and honor @media (prefers-reduced-motion: reduce) across all interactive controls.",
+      "Do use inline confirmation banners (role=\"alert\") rather than blocking browser window.confirm dialogs."
+    ],
+    "donts": [
+      "Don't hardcode portfolio hexes (#43307a, #6d4cc2, #fde68a) inside src/ui/ components or leaks will fail the neutral and company SCORM packager audits.",
+      "Don't place Champagne Gold (#fde68a) text or icons on Paper (#ffffff) or Whisper Canvas (#f9f8fc) backgrounds.",
+      "Don't introduce external font, icon, or script CDNs; all typography and Lucide SVG icons must bundle locally.",
+      "Don't add decorative shadows, neon gradients, or static pill clutter to CRM tables or Draft SOA prose panes.",
+      "Don't render CRM Modelling highlightFlag callouts in the DOM prior to submission or before Progressive Answer Reveal unlocks them."
+    ]
+  }
+}

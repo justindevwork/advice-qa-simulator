@@ -104,8 +104,22 @@ export function createDefaultScenarioRecord(scenarioId: string): PersistedScenar
     lastSubmittedAt: null,
     lastSubmittedFlags: {},
     inProgressFlags: {},
+    clearedClauseIds: [],
     isSubmittedView: false,
   };
+}
+
+function sanitizeClearedClauseIds(raw: unknown): string[] {
+  if (!Array.isArray(raw)) return [];
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const item of raw) {
+    if (typeof item === 'string' && item.trim().length > 0 && !seen.has(item)) {
+      seen.add(item);
+      out.push(item);
+    }
+  }
+  return out;
 }
 
 function sanitizeFlagsMap(raw: unknown): LearnerFlagsMap {
@@ -166,6 +180,7 @@ export function migratePersistedStore(input: unknown): PersistedStoreV1 {
       lastSubmittedAt: typeof rawRec.lastSubmittedAt === 'string' ? rawRec.lastSubmittedAt : null,
       lastSubmittedFlags: sanitizeFlagsMap(rawRec.lastSubmittedFlags),
       inProgressFlags: sanitizeFlagsMap(rawRec.inProgressFlags),
+      clearedClauseIds: sanitizeClearedClauseIds(rawRec.clearedClauseIds),
       isSubmittedView: Boolean(rawRec.isSubmittedView),
     };
   }

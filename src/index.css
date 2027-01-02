@@ -30,13 +30,181 @@
   }
 }
 
+/* Purposeful Motion Primitives — "The Compliance Desk"
+ * Operate-mode discipline: crisp, fast transitions that explain state,
+ * continuity, and feedback without decorative choreography.
+ */
+:root {
+  --sim-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --sim-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --sim-dur-fast: 140ms;
+  --sim-dur-base: 220ms;
+  --sim-dur-panel: 260ms;
+}
+
+@keyframes sim-fade-settle {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sim-drawer-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sim-banner-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sim-status-ack {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sim-opacity-only {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.sim-panel-enter {
+  animation: sim-fade-settle var(--sim-dur-base) var(--sim-ease-out) both;
+}
+
+.sim-results-enter {
+  animation: sim-fade-settle var(--sim-dur-panel) var(--sim-ease-out) both;
+}
+
+.sim-drawer-enter {
+  animation: sim-drawer-enter var(--sim-dur-base) var(--sim-ease-out) both;
+}
+
+.sim-banner-enter {
+  animation: sim-banner-enter 180ms var(--sim-ease-out) both;
+}
+
+.sim-status-ack {
+  animation: sim-status-ack 180ms var(--sim-ease-out) both;
+}
+
+/* Smooth CSS Grid accordion disclosure (0fr <-> 1fr, no JS height measurement) */
+.sim-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 160ms var(--sim-ease-in),
+    opacity 130ms ease-out;
+}
+
+.sim-collapse[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows var(--sim-dur-base) var(--sim-ease-out),
+    opacity 180ms ease-out;
+}
+
+.sim-collapse-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Modal overlay + dialog transitions */
+.sim-modal-backdrop {
+  opacity: 0;
+  backdrop-filter: blur(0px);
+  transition:
+    opacity 150ms ease-out,
+    backdrop-filter 150ms ease-out;
+}
+
+.sim-modal-backdrop[data-open="true"] {
+  opacity: 1;
+  backdrop-filter: blur(2px);
+  transition:
+    opacity var(--sim-dur-base) var(--sim-ease-out),
+    backdrop-filter var(--sim-dur-base) var(--sim-ease-out);
+}
+
+.sim-modal-panel {
+  opacity: 0;
+  transform: translateY(8px) scale(0.985);
+  transition:
+    opacity 140ms var(--sim-ease-in),
+    transform 140ms var(--sim-ease-in);
+}
+
+.sim-modal-backdrop[data-open="true"] .sim-modal-panel {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity var(--sim-dur-base) var(--sim-ease-out),
+    transform var(--sim-dur-base) var(--sim-ease-out);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  html {
     scroll-behavior: auto !important;
+  }
+
+  /* Replace spatial movement with gentle opacity-only transitions so state feedback stays legible */
+  .sim-panel-enter,
+  .sim-results-enter,
+  .sim-drawer-enter,
+  .sim-banner-enter,
+  .sim-status-ack {
+    animation-name: sim-opacity-only;
+    animation-duration: 120ms;
+    animation-timing-function: ease-out;
+  }
+
+  .sim-collapse,
+  .sim-collapse[data-open="true"] {
+    transition: opacity 120ms ease-out;
+  }
+
+  .sim-modal-backdrop,
+  .sim-modal-backdrop[data-open="true"] {
+    backdrop-filter: none;
+    transition: opacity 120ms ease-out;
+  }
+
+  .sim-modal-panel,
+  .sim-modal-backdrop[data-open="true"] .sim-modal-panel {
+    transform: none;
+    transition: opacity 120ms ease-out;
+  }
+
+  .animate-pulse {
+    animation: none !important;
   }
 }

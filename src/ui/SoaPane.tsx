@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type MutableRefObject } from 'react';
 import {
   AlertTriangle,
   Check,
@@ -42,17 +42,12 @@ interface SoaPaneProps {
   feedbackVisibility: FeedbackVisibility | null;
   scenarioRecord: PersistedScenarioRecord | undefined;
   scormActive: boolean;
-  confirmingZeroSubmit: boolean;
-  unvisitedCrmTabs: string[];
-  onCancelZeroSubmit: () => void;
-  onConfirmZeroSubmit: () => void;
-  onCancelUnvisitedSubmit: () => void;
-  onConfirmUnvisitedSubmit: () => void;
+  flushOpenDrawerRef: MutableRefObject<(() => boolean) | null>;
   onRequestSubmit: () => void;
   onOpenToolkit: () => void;
   onSaveFlag: (clauseId: string, category: string, note: string) => void;
   onRemoveFlag: (clauseId: string, markCleared?: boolean) => void;
-  onRetry: () => void;
+  onRetry: (preserveFlags?: boolean) => void;
   onUnlockStudyMode: () => void;
 }
 
@@ -72,12 +67,7 @@ export function SoaPane({
   feedbackVisibility,
   scenarioRecord,
   scormActive,
-  confirmingZeroSubmit,
-  unvisitedCrmTabs,
-  onCancelZeroSubmit,
-  onConfirmZeroSubmit,
-  onCancelUnvisitedSubmit,
-  onConfirmUnvisitedSubmit,
+  flushOpenDrawerRef,
   onRequestSubmit,
   onOpenToolkit,
   onSaveFlag,
@@ -90,6 +80,7 @@ export function SoaPane({
   const [draftCategory, setDraftCategory] = useState('');
   const [draftNote, setDraftNote] = useState('');
   const [drawerValidationError, setDrawerValidationError] = useState<string | null>(null);
+  const openDrawerRef = useRef<HTMLDivElement | null>(null);
 
   const [reviewFilter, setReviewFilter] = useState<ReviewFilter>('all');
   const [copyStatus, setCopyStatus] = useState<'idle' | 'copied' | 'fallback'>('idle');
@@ -127,11 +118,59 @@ export function SoaPane({
     return map;
   }, [scoringResult]);
 
+  const flushOpenDrawer = useCallback((): boolean => {
+    if (!openClauseId || isSubmitted) return true;
+    const existing = flags[openClauseId];
+    const existingFlagged = Boolean(existing);
+    const existingCategory = existing?.category ?? '';
+    const existingNote = (existing?.note ?? '').trim();
+    const trimmedDraftNote = draftNote.trim();
+
+    const isDirty =
+      draftFlagged !== existingFlagged ||
+      (draftFlagged && (draftCategory !== existingCategory || trimmedDraftNote !== existingNote));
+
+    if (!isDirty) return true;
+
+    if (draftFlagged && !draftCategory) {
+      setDrawerValidationError(
+        'Select a compliance category to save this flag, or click Cancel to discard your edits.'
+      );
+      openDrawerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      return false;
+    }
+
+    if (draftFlagged && draftCategory) {
+      onSaveFlag(openClauseId, draftCategory, trimmedDraftNote);
+      setOpenClauseId(null);
+      setDrawerValidationError(null);
+      return true;
+    }
+
+    // Learner unchecked an existing saved flag without explicitly clicking Mark Cleared or Cancel
+    setDrawerValidationError(
+      'Click "Mark Cleared" to remove this flag, or click "Cancel" to keep your saved flag.'
+    );
+    openDrawerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    return false;
+  }, [openClauseId, isSubmitted, flags, draftFlagged, draftCategory, draftNote, onSaveFlag]);
+
+  useEffect(() => {
+    flushOpenDrawerRef.current = flushOpenDrawer;
+    return () => {
+      flushOpenDrawerRef.current = null;
+    };
+  }, [flushOpenDrawerRef, flushOpenDrawer]);
+
   const openDrawerForClause = (clauseId: string) => {
     if (isSubmitted) return;
     if (openClauseId === clauseId) {
+      if (!flushOpenDrawer()) return;
       setOpenClauseId(null);
       setDrawerValidationError(null);
+      return;
+    }
+    if (openClauseId && !flushOpenDrawer()) {
       return;
     }
     const existing = flags[clauseId];
@@ -267,7 +306,7 @@ export function SoaPane({
             {draftSaveStatus === 'saved' ? (
               <span
                 role="status"
-                className="inline-flex items-center gap-1 text-xs font-medium text-[#15803D] whitespace-nowrap"
+                className="sim-status-ack inline-flex items-center gap-1 text-xs font-medium text-[#15803D] whitespace-nowrap"
               >
                 <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 Draft saved
@@ -275,7 +314,7 @@ export function SoaPane({
             ) : draftSaveStatus === 'error' ? (
               <span
                 role="status"
-                className="inline-flex items-center gap-1 text-xs font-medium text-[#B45309] whitespace-nowrap"
+                className="sim-status-ack inline-flex items-center gap-1 text-xs font-medium text-[#B45309] whitespace-nowrap"
               >
                 <AlertTriangle className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                 Draft not synced
@@ -288,81 +327,12 @@ export function SoaPane({
         ) : null}
       </div>
 
-      {/* Inline Confirmation Banner for Zero-Flag Submission (No window.confirm) */}
-      {!isSubmitted && confirmingZeroSubmit ? (
-        <div
-          role="alert"
-          className="bg-amber-50 border-b border-amber-200 px-5 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0"
-        >
-          <div className="flex items-start gap-2 text-xs text-amber-900">
-            <AlertTriangle
-              className="w-4 h-4 text-[#B45309] shrink-0 mt-0.5"
-              aria-hidden="true"
-            />
-            <span>
-              You have flagged <strong>0 clauses</strong>. Submitting now will score 0%. Continue?
-            </span>
-          </div>
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={onConfirmZeroSubmit}
-              className="px-3 py-1.5 text-xs font-semibold text-white bg-sim-primary hover:bg-sim-accent rounded transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
-            >
-              Confirm Submit
-            </button>
-            <button
-              type="button"
-              onClick={onCancelZeroSubmit}
-              className="px-3 py-1.5 text-xs font-medium text-sim-ink bg-white border border-sim-ink/40 hover:bg-sim-hover-tint hover:border-sim-accent hover:text-sim-primary rounded transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
-            >
-              Keep Reviewing
-            </button>
-          </div>
-        </div>
-      ) : null}
-
-      {/* Inline Confirmation Banner for Unvisited CRM Tabs */}
-      {!isSubmitted && unvisitedCrmTabs.length > 0 ? (
-        <div
-          role="alert"
-          className="bg-amber-50 border-b border-amber-200 px-5 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0"
-        >
-          <div className="flex items-start gap-2 text-xs text-amber-900">
-            <AlertTriangle
-              className="w-4 h-4 text-[#B45309] shrink-0 mt-0.5"
-              aria-hidden="true"
-            />
-            <span>
-              You haven&apos;t checked <strong>{unvisitedCrmTabs.join(' or ')}</strong> yet—key
-              numbers and file notes live there. Submit anyway?
-            </span>
-          </div>
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={onConfirmUnvisitedSubmit}
-              className="px-3 py-1.5 text-xs font-semibold text-white bg-sim-primary hover:bg-sim-accent rounded transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
-            >
-              Submit Anyway
-            </button>
-            <button
-              type="button"
-              onClick={onCancelUnvisitedSubmit}
-              className="px-3 py-1.5 text-xs font-medium text-sim-ink bg-white border border-sim-ink/40 hover:bg-sim-hover-tint hover:border-sim-accent hover:text-sim-primary rounded transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
-            >
-              Keep Reviewing
-            </button>
-          </div>
-        </div>
-      ) : null}
-
       {/* Scrollable Document / Review Area */}
       <div className="flex-1 overflow-y-auto px-5 lg:px-7 py-5 min-h-0">
         <div className="max-w-[74ch] mx-auto space-y-6">
           {/* Post-Submission Summary Panel */}
           {isSubmitted && scoringResult ? (
-            <div className="bg-sim-canvas border border-sim-border rounded-lg p-5 space-y-4">
+            <div className="sim-results-enter bg-sim-canvas border border-sim-border rounded-lg p-5 space-y-4">
               <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
@@ -508,19 +478,28 @@ export function SoaPane({
                   </button>
                   <button
                     type="button"
-                    onClick={onRetry}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-sim-primary hover:bg-sim-accent hover:-translate-y-px hover:shadow-[0_4px_12px_var(--sim-shadow-cta)] active:translate-y-0 rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
+                    onClick={() => onRetry(!scoringResult.passed)}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-sim-primary hover:bg-sim-accent hover:shadow-[0_4px_12px_var(--sim-shadow-cta)] active:scale-[0.985] rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
                   >
                     <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-                    Retry Scenario
+                    {scoringResult.passed ? 'Retry Scenario' : 'Revise & Retry'}
                   </button>
+                  {!scoringResult.passed && scoringResult.flaggedCount > 0 ? (
+                    <button
+                      type="button"
+                      onClick={() => onRetry(false)}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-sim-ink bg-white border border-sim-ink/40 hover:bg-sim-hover-tint hover:border-sim-accent hover:text-sim-primary rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
+                    >
+                      Start Fresh
+                    </button>
+                  ) : null}
                 </div>
 
                 {/* Interactive Filter Tabs */}
                 <div
                   role="group"
                   aria-label="Filter clause review"
-                  className="flex items-center gap-1 p-1 bg-white border border-sim-border rounded-md"
+                  className="flex flex-wrap items-center gap-1 p-1 max-w-full bg-white border border-sim-border rounded-md"
                 >
                   {(
                     [
@@ -531,7 +510,7 @@ export function SoaPane({
                       { id: 'flagged', label: `Your Flags (${scoringResult.flaggedCount})` },
                       {
                         id: 'errors',
-                        label: `Needs Review (${
+                        label: `${fullRevealUnlocked ? 'Needs Review' : 'Flag Fixes'} (${
                           fullRevealUnlocked
                             ? scoringResult.missedFlaws +
                               scoringResult.falsePositives +
@@ -545,6 +524,7 @@ export function SoaPane({
                     <button
                       key={btn.id}
                       type="button"
+                      aria-pressed={activeReviewFilter === btn.id}
                       onClick={() => setReviewFilter(btn.id)}
                       className={`px-2.5 py-1 text-xs font-semibold rounded transition-all duration-150 cursor-pointer whitespace-nowrap tabular-nums focus-visible:outline-2 focus-visible:outline-sim-accent ${
                         activeReviewFilter === btn.id
@@ -659,12 +639,18 @@ export function SoaPane({
                                 Clause {clauseNumber}
                               </span>
                               {existingFlag ? (
-                                <span className="inline-flex items-center gap-1 font-semibold text-[#B91C1C]">
+                                <span
+                                  key={`flagged-${existingFlag.category}`}
+                                  className="sim-status-ack inline-flex items-center gap-1 font-semibold text-[#B91C1C]"
+                                >
                                   <Flag className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                                   Flagged · {existingFlag.category}
                                 </span>
                               ) : isCleared ? (
-                                <span className="inline-flex items-center gap-1 font-semibold text-[#15803D]">
+                                <span
+                                  key="cleared"
+                                  className="sim-status-ack inline-flex items-center gap-1 font-semibold text-[#15803D]"
+                                >
                                   <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
                                   Cleared
                                 </span>
@@ -823,7 +809,10 @@ export function SoaPane({
 
                         {/* Inline QA Comment Drawer (Pre-Submission) */}
                         {isOpen ? (
-                          <div className="border-t border-sim-border bg-sim-canvas p-4 space-y-4">
+                          <div
+                            ref={openDrawerRef}
+                            className="sim-drawer-enter border-t border-sim-border bg-sim-canvas p-4 space-y-4"
+                          >
                             <div className="flex items-center justify-between gap-3">
                               <label className="inline-flex items-center gap-2.5 text-sm font-semibold text-sim-ink cursor-pointer select-none">
                                 <input
@@ -850,81 +839,95 @@ export function SoaPane({
                               </button>
                             </div>
 
-                            {draftFlagged ? (
-                              <div className="space-y-3">
-                                <div>
-                                  <label
-                                    htmlFor={`cat-select-${clause.id}`}
-                                    className="block text-xs font-semibold text-sim-ink mb-1"
-                                  >
-                                    Compliance Issue Category (required)
-                                  </label>
-                                  <select
-                                    id={`cat-select-${clause.id}`}
-                                    value={draftCategory}
-                                    onChange={(e) => {
-                                      setDraftCategory(e.target.value);
-                                      setDrawerValidationError(null);
-                                    }}
-                                    className="w-full bg-white border border-sim-border hover:border-sim-accent rounded-md px-3 py-2 text-sm text-sim-ink transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-sim-accent"
-                                  >
-                                    <option value="">
-                                      — Select a compliance issue category —
-                                    </option>
-                                    {cartridge.scoringRules.flawCategories.map((cat) => (
-                                      <option key={cat} value={cat}>
-                                        {cat}
-                                      </option>
-                                    ))}
-                                  </select>
-                                  <div className="mt-1.5 flex flex-wrap items-baseline justify-between gap-2 text-[11px] text-sim-muted">
-                                    <span>
-                                      {draftCategory && CATEGORY_SCOPE_DESCRIPTIONS[draftCategory]
-                                        ? CATEGORY_SCOPE_DESCRIPTIONS[draftCategory]
-                                        : 'Pick the category that best describes the root compliance issue.'}
-                                    </span>
-                                    <button
-                                      type="button"
-                                      onClick={onOpenToolkit}
-                                      className="font-semibold text-sim-primary hover:underline cursor-pointer whitespace-nowrap shrink-0"
-                                    >
-                                      Not sure? Open QA Job Aid
-                                    </button>
+                            <div>
+                              <div
+                                data-open={draftFlagged}
+                                aria-hidden={!draftFlagged}
+                                inert={!draftFlagged || undefined}
+                                className="sim-collapse"
+                              >
+                                <div className="sim-collapse-inner">
+                                  <div className="space-y-3">
+                                    <div>
+                                      <label
+                                        htmlFor={`cat-select-${clause.id}`}
+                                        className="block text-xs font-semibold text-sim-ink mb-1"
+                                      >
+                                        Compliance Issue Category (required)
+                                      </label>
+                                      <select
+                                        id={`cat-select-${clause.id}`}
+                                        value={draftCategory}
+                                        onChange={(e) => {
+                                          setDraftCategory(e.target.value);
+                                          setDrawerValidationError(null);
+                                        }}
+                                        className="w-full bg-white border border-sim-border hover:border-sim-accent rounded-md px-3 py-2 text-sm text-sim-ink transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-sim-accent"
+                                      >
+                                        <option value="">
+                                          — Select a compliance issue category —
+                                        </option>
+                                        {cartridge.scoringRules.flawCategories.map((cat) => (
+                                          <option key={cat} value={cat}>
+                                            {cat}
+                                          </option>
+                                        ))}
+                                      </select>
+                                      <div className="mt-1.5 flex flex-wrap items-baseline justify-between gap-2 text-[11px] text-sim-muted">
+                                        <span>
+                                          {draftCategory && CATEGORY_SCOPE_DESCRIPTIONS[draftCategory]
+                                            ? CATEGORY_SCOPE_DESCRIPTIONS[draftCategory]
+                                            : 'Pick the category that best describes the root compliance issue.'}
+                                        </span>
+                                        <button
+                                          type="button"
+                                          onClick={onOpenToolkit}
+                                          className="font-semibold text-sim-primary hover:underline cursor-pointer whitespace-nowrap shrink-0"
+                                        >
+                                          Not sure? Open QA Job Aid
+                                        </button>
+                                      </div>
+                                    </div>
+
+                                    <div>
+                                      <label
+                                        htmlFor={`note-input-${clause.id}`}
+                                        className="block text-xs font-semibold text-sim-ink mb-1"
+                                      >
+                                        Return Note to Paraplanner / Adviser (Optional)
+                                      </label>
+                                      <textarea
+                                        id={`note-input-${clause.id}`}
+                                        rows={3}
+                                        value={draftNote}
+                                        onChange={(e) => setDraftNote(e.target.value)}
+                                        placeholder="Briefly note what needs to be fixed before adviser sign-off..."
+                                        className="w-full bg-white border border-sim-border hover:border-sim-accent rounded-md px-3 py-2 text-sm text-sim-ink placeholder:text-sim-muted/70 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-sim-accent"
+                                      />
+                                      {scormActive ? (
+                                        <p className="text-[11px] text-sim-muted mt-1 tabular-nums">
+                                          Flags save automatically; notes up to {MAX_SCORM_NOTE_CHARS}{' '}
+                                          characters are saved if you close this window.
+                                        </p>
+                                      ) : null}
+                                    </div>
                                   </div>
                                 </div>
-
-                                <div>
-                                  <label
-                                    htmlFor={`note-input-${clause.id}`}
-                                    className="block text-xs font-semibold text-sim-ink mb-1"
-                                  >
-                                    Return Note to Paraplanner / Adviser (Optional)
-                                  </label>
-                                  <textarea
-                                    id={`note-input-${clause.id}`}
-                                    rows={3}
-                                    value={draftNote}
-                                    onChange={(e) => setDraftNote(e.target.value)}
-                                    placeholder="Briefly note what needs to be fixed before adviser sign-off..."
-                                    className="w-full bg-white border border-sim-border hover:border-sim-accent rounded-md px-3 py-2 text-sm text-sim-ink placeholder:text-sim-muted/70 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-sim-accent"
-                                  />
-                                  {scormActive ? (
-                                    <p className="text-[11px] text-sim-muted mt-1 tabular-nums">
-                                      Flags save automatically; notes up to {MAX_SCORM_NOTE_CHARS}{' '}
-                                      characters are saved if you close this window.
-                                    </p>
-                                  ) : null}
-                                </div>
                               </div>
-                            ) : (
-                              <p className="text-xs text-sim-muted">
-                                Leave unchecked if this clause reconciles cleanly with the Fact
-                                Find, Modelling Figures, and Verification File Notes.
-                              </p>
-                            )}
+
+                              {!draftFlagged ? (
+                                <p className="text-xs text-sim-muted">
+                                  Leave unchecked if this clause reconciles cleanly with the Fact
+                                  Find, Modelling Figures, and Verification File Notes.
+                                </p>
+                              ) : null}
+                            </div>
 
                             {drawerValidationError ? (
-                              <p role="alert" className="text-xs font-semibold text-[#B91C1C]">
+                              <p
+                                role="alert"
+                                className="sim-status-ack text-xs font-semibold text-[#B91C1C]"
+                              >
                                 {drawerValidationError}
                               </p>
                             ) : null}
@@ -943,6 +946,18 @@ export function SoaPane({
                                   >
                                     Remove Flag
                                   </button>
+                                ) : isCleared ? (
+                                  <button
+                                    type="button"
+                                    onClick={() => {
+                                      onRemoveFlag(clause.id, false);
+                                      setOpenClauseId(null);
+                                      setDrawerValidationError(null);
+                                    }}
+                                    className="text-xs font-semibold text-sim-muted hover:text-sim-accent hover:underline cursor-pointer focus-visible:outline-2 focus-visible:outline-sim-accent rounded"
+                                  >
+                                    Unmark Cleared
+                                  </button>
                                 ) : null}
                               </div>
 
@@ -960,7 +975,7 @@ export function SoaPane({
                                 <button
                                   type="button"
                                   onClick={() => handleSaveDrawer(clause.id)}
-                                  className="px-3.5 py-1.5 text-xs font-semibold text-white bg-sim-primary hover:bg-sim-accent hover:-translate-y-px hover:shadow-[0_4px_12px_var(--sim-shadow-cta)] active:translate-y-0 rounded-md transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
+                                  className="px-3.5 py-1.5 text-xs font-semibold text-white bg-sim-primary hover:bg-sim-accent hover:shadow-[0_4px_12px_var(--sim-shadow-cta)] active:scale-[0.985] rounded-md transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
                                 >
                                   {draftFlagged ? 'Save Flag' : 'Mark Cleared'}
                                 </button>
@@ -1004,7 +1019,7 @@ export function SoaPane({
               <button
                 type="button"
                 onClick={onRequestSubmit}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-sim-primary hover:bg-sim-accent hover:-translate-y-px hover:shadow-[0_4px_12px_var(--sim-shadow-cta)] active:translate-y-0 rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 tabular-nums focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-sim-primary hover:bg-sim-accent hover:shadow-[0_4px_12px_var(--sim-shadow-cta)] active:scale-[0.985] rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 tabular-nums focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
               >
                 <CheckCircle2 className="w-4 h-4" aria-hidden="true" />
                 Submit Pre-Vet Review ({flaggedCount} Flagged)

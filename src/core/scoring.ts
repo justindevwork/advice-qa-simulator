@@ -135,22 +135,32 @@ export function recordSubmittedAttempt(
     lastSubmittedAt: submittedAtIso,
     lastSubmittedFlags: { ...submittedFlags },
     inProgressFlags: {},
+    clearedClauseIds: [],
     isSubmittedView: true,
   };
 }
 
 /**
  * Resets an active attempt for unlimited practice retry while preserving bestScore, everPassed,
- * and attemptCount.
+ * and attemptCount. Pass `{ preserveLastSubmittedFlags: true }` for "Revise & Retry" so learners
+ * can refine prior flags and return notes instead of retyping from scratch.
  */
 export function resetScenarioForRetry(
   existing: PersistedScenarioRecord | undefined,
-  scenarioId: string
+  scenarioId: string,
+  options?: { preserveLastSubmittedFlags?: boolean }
 ): PersistedScenarioRecord {
   const base = existing ?? createDefaultScenarioRecord(scenarioId);
+  const nextInProgress: LearnerFlagsMap = {};
+  if (options?.preserveLastSubmittedFlags) {
+    for (const [clauseId, flag] of Object.entries(base.lastSubmittedFlags)) {
+      nextInProgress[clauseId] = { ...flag };
+    }
+  }
   return {
     ...base,
-    inProgressFlags: {},
+    inProgressFlags: nextInProgress,
+    clearedClauseIds: [],
     isSubmittedView: false,
   };
 }

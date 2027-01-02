@@ -93,7 +93,7 @@ export function RouteNotice({
                 <button
                   type="button"
                   onClick={onReturnHub}
-                  className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-sim-primary hover:bg-sim-accent hover:-translate-y-px hover:shadow-[0_4px_12px_var(--sim-shadow-cta)] active:translate-y-0 rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
+                  className="inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-sim-primary hover:bg-sim-accent hover:shadow-[0_4px_12px_var(--sim-shadow-cta)] active:scale-[0.985] rounded-md transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
                 >
                   <ArrowLeft className="w-4 h-4" aria-hidden="true" />
                   Return to Scenario Hub

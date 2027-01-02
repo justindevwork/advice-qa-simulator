@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AlertTriangle } from 'lucide-react';
 import { fetchManifest, fetchScenarioCartridge } from './adapters/cartridgeLoader.ts';
 import { createScormSession, type ScormSession } from './adapters/scormAdapter.ts';
 import {
@@ -85,7 +86,6 @@ export default function App() {
 
   const [crmTab, setCrmTab] = useState<CrmTabId>('factFind');
   const [visitedCrmTabs, setVisitedCrmTabs] = useState<Set<CrmTabId>>(() => new Set(['factFind']));
-  const [clearedClauses, setClearedClauses] = useState<Set<string>>(() => new Set());
   const [confirmingUnvisitedTabs, setConfirmingUnvisitedTabs] = useState(false);
   const [mobilePane, setMobilePane] = useState<'crm' | 'soa'>('soa');
   const [toolkitOpen, setToolkitOpen] = useState(false);
@@ -94,6 +94,8 @@ export default function App() {
   const [studyModeRevealed, setStudyModeRevealed] = useState(false);
   const [draftSaveStatus, setDraftSaveStatus] = useState<'idle' | 'saved' | 'error'>('idle');
   const draftTimerRef = useRef<number | null>(null);
+  const flushOpenDrawerRef = useRef<(() => boolean) | null>(null);
+  const submitAlertRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     return () => {
@@ -199,7 +201,6 @@ export default function App() {
     setDraftSaveStatus('idle');
     setCrmTab('factFind');
     setVisitedCrmTabs(new Set(['factFind']));
-    setClearedClauses(new Set());
 
     try {
       const data = await fetchScenarioCartridge(route.entry);
@@ -221,6 +222,11 @@ export default function App() {
   const activeScenarioId = route?.kind === 'active' ? route.entry.id : null;
   const activeRecord = activeScenarioId ? store.scenarios[activeScenarioId] : undefined;
   const isSubmitted = Boolean(activeRecord?.isSubmittedView);
+
+  const clearedClauses = useMemo(
+    () => new Set(activeRecord?.clearedClauseIds ?? []),
+    [activeRecord?.clearedClauseIds]
+  );
 
   const activeFlags: LearnerFlagsMap = useMemo(() => {
     if (!activeRecord) return {};
@@ -244,10 +250,13 @@ export default function App() {
     });
   }, [feedbackMode, scoringResult, activeRecord, studyModeRevealed]);
 
-  // Conditional beforeunload guard only when learner has active unsubmitted flags in standalone mode
+  // Conditional beforeunload guard when learner has active unsubmitted flags or cleared marks in standalone mode
   useEffect(() => {
     const hasUnsavedWork =
-      Boolean(activeScenarioId) && !isSubmitted && Object.keys(activeFlags).length > 0 && !scormActive;
+      Boolean(activeScenarioId) &&
+      !isSubmitted &&
+      (Object.keys(activeFlags).length > 0 || clearedClauses.size > 0) &&
+      !scormActive;
     if (!hasUnsavedWork) return;
 
     const handleBeforeUnload = (event: BeforeUnloadEvent) => {
@@ -256,7 +265,14 @@ export default function App() {
     };
     window.addEventListener('beforeunload', handleBeforeUnload);
     return () => window.removeEventListener('beforeunload', handleBeforeUnload);
-  }, [activeScenarioId, isSubmitted, activeFlags, scormActive]);
+  }, [activeScenarioId, isSubmitted, activeFlags, clearedClauses, scormActive]);
+
+  // Ensure shared submission confirmation banners scroll into view and receive focus on mobile or scrolled views
+  useEffect(() => {
+    if (!confirmingZeroSubmit && !confirmingUnvisitedTabs) return;
+    submitAlertRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    submitAlertRef.current?.focus({ preventScroll: true });
+  }, [confirmingZeroSubmit, confirmingUnvisitedTabs]);
 
   const flashDraftStatus = useCallback((status: 'saved' | 'error') => {
     setDraftSaveStatus(status);
@@ -272,7 +288,7 @@ export default function App() {
   const persistStoreUpdate = useCallback(
     (
       updater: (prev: PersistedStoreV1) => PersistedStoreV1,
-      options?: { commitScormDraftForScenarioId?: string }
+      options?: { commitScormDraftForScenarioId?: string; flashStandaloneSave?: boolean }
     ) => {
       const next = updater(storeRef.current);
       storeRef.current = next;
@@ -282,7 +298,7 @@ export default function App() {
       if (!scormActive) {
         if (!res.ok && res.error) {
           setStorageWarning(res.error);
-        } else if (options?.commitScormDraftForScenarioId) {
+        } else if (options?.commitScormDraftForScenarioId || options?.flashStandaloneSave) {
           flashDraftStatus('saved');
         }
         return;
@@ -334,15 +350,10 @@ export default function App() {
       if (!activeScenarioId) return;
       setConfirmingZeroSubmit(false);
       setConfirmingUnvisitedTabs(false);
-      setClearedClauses((prev) => {
-        if (!prev.has(clauseId)) return prev;
-        const next = new Set(prev);
-        next.delete(clauseId);
-        return next;
-      });
       persistStoreUpdate(
         (prev) => {
           const existing = prev.scenarios[activeScenarioId] ?? createDefaultScenarioRecord(activeScenarioId);
+          const nextCleared = (existing.clearedClauseIds ?? []).filter((id) => id !== clauseId);
           return {
             ...prev,
             scenarios: {
@@ -350,6 +361,7 @@ export default function App() {
               [activeScenarioId]: {
                 ...existing,
                 isSubmittedView: false,
+                clearedClauseIds: nextCleared,
                 inProgressFlags: {
                   ...existing.inProgressFlags,
                   [clauseId]: { clauseId, category, note },
@@ -358,7 +370,7 @@ export default function App() {
             },
           };
         },
-        { commitScormDraftForScenarioId: activeScenarioId }
+        { commitScormDraftForScenarioId: activeScenarioId, flashStandaloneSave: true }
       );
     },
     [activeScenarioId, persistStoreUpdate]
@@ -367,20 +379,20 @@ export default function App() {
   const handleRemoveFlag = useCallback(
     (clauseId: string, markCleared = false) => {
       if (!activeScenarioId) return;
-      setClearedClauses((prev) => {
-        const next = new Set(prev);
-        if (markCleared) {
-          next.add(clauseId);
-        } else {
-          next.delete(clauseId);
-        }
-        return next;
-      });
+      const hadExistingFlag = Boolean(
+        storeRef.current.scenarios[activeScenarioId]?.inProgressFlags[clauseId]
+      );
       persistStoreUpdate(
         (prev) => {
           const existing = prev.scenarios[activeScenarioId] ?? createDefaultScenarioRecord(activeScenarioId);
           const nextFlags = { ...existing.inProgressFlags };
           delete nextFlags[clauseId];
+          const prevCleared = existing.clearedClauseIds ?? [];
+          const nextCleared = markCleared
+            ? prevCleared.includes(clauseId)
+              ? prevCleared
+              : [...prevCleared, clauseId]
+            : prevCleared.filter((id) => id !== clauseId);
           return {
             ...prev,
             scenarios: {
@@ -388,11 +400,17 @@ export default function App() {
               [activeScenarioId]: {
                 ...existing,
                 inProgressFlags: nextFlags,
+                clearedClauseIds: nextCleared,
               },
             },
           };
         },
-        { commitScormDraftForScenarioId: activeScenarioId }
+        {
+          // Only commit & flash SCORM draft save when an actual SCORM-persisted flag was removed;
+          // standalone mode persists clearedClauseIds in localStorage and confirms the save.
+          commitScormDraftForScenarioId: hadExistingFlag ? activeScenarioId : undefined,
+          flashStandaloneSave: true,
+        }
       );
     },
     [activeScenarioId, persistStoreUpdate]
@@ -451,7 +469,17 @@ export default function App() {
   }, [visitedCrmTabs]);
 
   const handleRequestSubmit = useCallback(() => {
-    const count = Object.keys(activeFlags).length;
+    if (flushOpenDrawerRef.current) {
+      const okToProceed = flushOpenDrawerRef.current();
+      if (!okToProceed) {
+        setMobilePane('soa');
+        return;
+      }
+    }
+    const latestFlags = activeScenarioId
+      ? (storeRef.current.scenarios[activeScenarioId]?.inProgressFlags ?? {})
+      : activeFlags;
+    const count = Object.keys(latestFlags).length;
     if (count === 0) {
       setConfirmingUnvisitedTabs(false);
       setConfirmingZeroSubmit(true);
@@ -463,28 +491,31 @@ export default function App() {
       return;
     }
     executeSubmission();
-  }, [activeFlags, unvisitedCrmTabs, executeSubmission]);
+  }, [activeScenarioId, activeFlags, unvisitedCrmTabs, executeSubmission]);
 
-  const handleRetryScenario = useCallback(() => {
-    if (!activeScenarioId) return;
-    setConfirmingZeroSubmit(false);
-    setConfirmingUnvisitedTabs(false);
-    setStudyModeRevealed(false);
-    setClearedClauses(new Set());
-    persistStoreUpdate(
-      (prev) => ({
-        ...prev,
-        scenarios: {
-          ...prev.scenarios,
-          [activeScenarioId]: resetScenarioForRetry(
-            prev.scenarios[activeScenarioId],
-            activeScenarioId
-          ),
-        },
-      }),
-      { commitScormDraftForScenarioId: activeScenarioId }
-    );
-  }, [activeScenarioId, persistStoreUpdate]);
+  const handleRetryScenario = useCallback(
+    (preserveFlags = false) => {
+      if (!activeScenarioId) return;
+      setConfirmingZeroSubmit(false);
+      setConfirmingUnvisitedTabs(false);
+      setStudyModeRevealed(false);
+      persistStoreUpdate(
+        (prev) => ({
+          ...prev,
+          scenarios: {
+            ...prev.scenarios,
+            [activeScenarioId]: resetScenarioForRetry(
+              prev.scenarios[activeScenarioId],
+              activeScenarioId,
+              { preserveLastSubmittedFlags: preserveFlags }
+            ),
+          },
+        }),
+        { commitScormDraftForScenarioId: activeScenarioId, flashStandaloneSave: true }
+      );
+    },
+    [activeScenarioId, persistStoreUpdate]
+  );
 
   const handleExportBackup = useCallback(() => {
     const json = exportStoreBackupJson(store);
@@ -558,6 +589,7 @@ export default function App() {
         flaggedCount={Object.keys(activeFlags).length}
         totalClauses={cartridge?.draftClauses.length}
         isSubmitted={isSubmitted}
+        lastAttemptPassed={Boolean(scoringResult?.passed)}
         hideHubNav={singleActivityLocked}
         caseBriefOpen={caseBriefOpen}
         onToggleCaseBrief={() => setCaseBriefOpen((prev) => !prev)}
@@ -567,38 +599,126 @@ export default function App() {
         onRetry={handleRetryScenario}
       />
 
-      {topBarMode === 'workspace' && cartridge && caseBriefOpen ? (
-        <div className="bg-sim-hover-tint border-b border-sim-accent/30 px-4 lg:px-6 py-3 shrink-0">
-          <div className="max-w-[1600px] mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 text-xs text-sim-ink">
-            <div className="space-y-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="font-semibold text-sim-primary">{cartridge.meta.difficulty}</span>
-                <span className="text-sim-muted">·</span>
-                <span className="text-sim-muted">{cartridge.meta.targetExperience}</span>
-                <span className="text-sim-muted">·</span>
-                <span className="font-medium text-sim-ink">
-                  Advice Areas: {cartridge.meta.domains.join(' · ')}
-                </span>
-              </div>
-              <p className="text-sim-ink">
-                <strong>Mastery Target:</strong> Score {cartridge.scoringRules.passThresholdPct}%+
-                and catch at least {cartridge.scoringRules.minFlawsRequiredToPass} of{' '}
-                {cartridge.draftClauses.filter((c) => c.isFlaw).length} hidden compliance issues.{' '}
-                <span className="text-sim-muted">
-                  (+{cartridge.scoringRules.truePositiveExactMatchPoints} exact category, +
-                  {cartridge.scoringRules.truePositiveWrongCategoryPoints} wrong category, -
-                  {cartridge.scoringRules.falsePositiveDeduction} incorrect flag on a compliant
-                  clause)
-                </span>
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={() => setCaseBriefOpen(false)}
-              className="self-start lg:self-center text-xs font-semibold text-sim-primary hover:underline cursor-pointer whitespace-nowrap shrink-0"
+      {/* Shared Inline Submission Confirmation Banners (visible from CRM, SOA, and narrow screens) */}
+      {topBarMode === 'workspace' && !isSubmitted && (confirmingZeroSubmit || confirmingUnvisitedTabs) ? (
+        <div ref={submitAlertRef} tabIndex={-1} className="shrink-0 focus:outline-none">
+          {confirmingZeroSubmit ? (
+            <div
+              role="alert"
+              className="sim-banner-enter bg-amber-50 border-b border-amber-200 px-4 lg:px-6 py-3"
             >
-              Hide Case Brief
-            </button>
+              <div className="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-start gap-2 text-xs text-amber-900">
+                  <AlertTriangle
+                    className="w-4 h-4 text-[#B45309] shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    You have flagged <strong>0 clauses</strong>. Submitting now will score 0%.
+                    Continue?
+                  </span>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={executeSubmission}
+                    className="px-3 py-1.5 text-xs font-semibold text-white bg-sim-primary hover:bg-sim-accent active:scale-[0.985] rounded transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
+                  >
+                    Confirm Submit
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmingZeroSubmit(false)}
+                    className="px-3 py-1.5 text-xs font-medium text-sim-ink bg-white border border-sim-ink/40 hover:bg-sim-hover-tint hover:border-sim-accent hover:text-sim-primary rounded transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
+                  >
+                    Keep Reviewing
+                  </button>
+                </div>
+              </div>
+            </div>
+          ) : null}
+
+          {confirmingUnvisitedTabs && unvisitedCrmTabs.length > 0 ? (
+            <div
+              role="alert"
+              className="sim-banner-enter bg-amber-50 border-b border-amber-200 px-4 lg:px-6 py-3"
+            >
+              <div className="max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-start gap-2 text-xs text-amber-900">
+                  <AlertTriangle
+                    className="w-4 h-4 text-[#B45309] shrink-0 mt-0.5"
+                    aria-hidden="true"
+                  />
+                  <span>
+                    You haven&apos;t checked <strong>{unvisitedCrmTabs.join(' or ')}</strong>{' '}
+                    yet—key numbers and file notes live there. Submit anyway?
+                  </span>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <button
+                    type="button"
+                    onClick={executeSubmission}
+                    className="px-3 py-1.5 text-xs font-semibold text-white bg-sim-primary hover:bg-sim-accent active:scale-[0.985] rounded transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
+                  >
+                    Submit Anyway
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setConfirmingUnvisitedTabs(false)}
+                    className="px-3 py-1.5 text-xs font-medium text-sim-ink bg-white border border-sim-ink/40 hover:bg-sim-hover-tint hover:border-sim-accent hover:text-sim-primary rounded transition-all duration-150 cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-2"
+                  >
+                    Keep Reviewing
+                  </button>
+                </div>
+              </div>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+
+      {topBarMode === 'workspace' && cartridge ? (
+        <div
+          data-open={caseBriefOpen}
+          aria-hidden={!caseBriefOpen}
+          inert={!caseBriefOpen || undefined}
+          className="sim-collapse shrink-0"
+        >
+          <div className="sim-collapse-inner">
+            <div className="bg-sim-hover-tint border-b border-sim-accent/30 px-4 lg:px-6 py-3">
+              <div className="max-w-[1600px] mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5 text-xs text-sim-ink">
+                <div className="space-y-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-semibold text-sim-primary">
+                      {cartridge.meta.difficulty}
+                    </span>
+                    <span className="text-sim-muted">·</span>
+                    <span className="text-sim-muted">{cartridge.meta.targetExperience}</span>
+                    <span className="text-sim-muted">·</span>
+                    <span className="font-medium text-sim-ink">
+                      Advice Areas: {cartridge.meta.domains.join(' · ')}
+                    </span>
+                  </div>
+                  <p className="text-sim-ink">
+                    <strong>Mastery Target:</strong> Score {cartridge.scoringRules.passThresholdPct}%+
+                    and catch at least {cartridge.scoringRules.minFlawsRequiredToPass} of{' '}
+                    {cartridge.draftClauses.filter((c) => c.isFlaw).length} hidden compliance issues.{' '}
+                    <span className="text-sim-muted">
+                      (+{cartridge.scoringRules.truePositiveExactMatchPoints} exact category, +
+                      {cartridge.scoringRules.truePositiveWrongCategoryPoints} wrong category, -
+                      {cartridge.scoringRules.falsePositiveDeduction} incorrect flag on a compliant
+                      clause)
+                    </span>
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setCaseBriefOpen(false)}
+                  className="self-start lg:self-center text-xs font-semibold text-sim-primary hover:underline cursor-pointer whitespace-nowrap shrink-0"
+                >
+                  Hide Case Brief
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       ) : null}
@@ -677,10 +797,11 @@ export default function App() {
         />
       ) : (
         <main className="flex-1 flex flex-col min-h-0">
-          {/* Narrow-Viewport Pane Switcher (< 1024px) */}
-          <div className="lg:hidden bg-sim-canvas border-b border-sim-border px-4 py-2 flex items-center gap-2 shrink-0">
+          {/* Sticky Narrow-Viewport Pane Switcher (< 1024px) */}
+          <div className="lg:hidden sticky top-0 z-20 bg-sim-canvas border-b border-sim-border px-4 py-2 flex items-center gap-2 shrink-0 shadow-xs">
             <button
               type="button"
+              aria-pressed={mobilePane === 'crm'}
               onClick={() => setMobilePane('crm')}
               className={`flex-1 py-1.5 text-xs font-semibold rounded transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-sim-accent ${
                 mobilePane === 'crm'
@@ -692,6 +813,7 @@ export default function App() {
             </button>
             <button
               type="button"
+              aria-pressed={mobilePane === 'soa'}
               onClick={() => setMobilePane('soa')}
               className={`flex-1 py-1.5 text-xs font-semibold rounded transition-all duration-150 cursor-pointer tabular-nums focus-visible:outline-2 focus-visible:outline-sim-accent ${
                 mobilePane === 'soa'
@@ -736,12 +858,7 @@ export default function App() {
                 feedbackVisibility={feedbackVisibility}
                 scenarioRecord={activeRecord}
                 scormActive={scormActive}
-                confirmingZeroSubmit={confirmingZeroSubmit}
-                unvisitedCrmTabs={confirmingUnvisitedTabs ? unvisitedCrmTabs : []}
-                onCancelZeroSubmit={() => setConfirmingZeroSubmit(false)}
-                onConfirmZeroSubmit={executeSubmission}
-                onCancelUnvisitedSubmit={() => setConfirmingUnvisitedTabs(false)}
-                onConfirmUnvisitedSubmit={executeSubmission}
+                flushOpenDrawerRef={flushOpenDrawerRef}
                 onRequestSubmit={handleRequestSubmit}
                 onOpenToolkit={() => setToolkitOpen(true)}
                 onSaveFlag={handleSaveFlag}

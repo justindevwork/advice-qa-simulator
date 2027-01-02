@@ -29,7 +29,7 @@ A reusable visual identity system designed for technical, analytical, and domain
 | `--brand-border` | `#E4E2EC` | Hairline borders, table rules, card outlines |
 | `--brand-hover-tint` | `#F5F3FF` | Subtle hover fill, active badge background, contextual info banners |
 | `--brand-card-hover` | `#FAF9FF` | Subtle tint when hovering interactive cards |
-| `--brand-shadow-cta` | `0 4px 12px rgba(67, 48, 122, 0.22)` | Primary button hover lift |
+| `--brand-shadow-cta` | `0 4px 12px rgba(67, 48, 122, 0.22)` | Primary button hover elevation |
 | `--brand-shadow-card` | `0 4px 14px rgba(67, 48, 122, 0.08)` | Interactive card hover elevation |
 
 ### Protected Semantic Status Palette
@@ -51,7 +51,7 @@ Keep these strictly reserved for **validation, grading, alerts, and operational 
 - **DO** pair `#43307A` (base) → `#6D4CC2` (hover) for primary interactive buttons and links so state transitions feel crisp and intentional.
 - **DO** apply `font-variant-numeric: tabular-nums` on all metrics, currency amounts, dates, scores, and KPI tables.
 - **DON'T** flood multi-column data tables or dense prose with colored fills; use crisp `#FFFFFF` paper with `#E4E2EC` dividers and `#1E1B2E` / `#5B586E` typography.
-- **DO** keep motion restrained (`150ms` transitions, `1px` vertical hover lift on primary CTAs) and always honor `@media (prefers-reduced-motion: reduce)`.
+- **DO** keep motion restrained (`140ms`–`260ms` transitions, pointer-safe shadow elevation on hover with `active:scale-[0.985]` press feedback rather than shifting button hitboxes) and always honor `@media (prefers-reduced-motion: reduce)` with gentler opacity-only state cues.
 
 ---
 
@@ -78,7 +78,7 @@ Keep these strictly reserved for **validation, grading, alerts, and operational 
 </section>
 
 <!-- 2. Primary CTA Button -->
-<button class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#43307A] hover:bg-[#6D4CC2] hover:-translate-y-px hover:shadow-[0_4px_12px_rgba(67,48,122,0.22)] active:translate-y-0 rounded-md transition-all duration-150 focus-visible:outline-2 focus-visible:outline-[#6D4CC2] focus-visible:outline-offset-2">
+<button class="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#43307A] hover:bg-[#6D4CC2] hover:shadow-[0_4px_12px_rgba(67,48,122,0.22)] active:scale-[0.985] rounded-md transition-all duration-150 focus-visible:outline-2 focus-visible:outline-[#6D4CC2] focus-visible:outline-offset-2">
   Primary Action
 </button>
 
@@ -156,13 +156,14 @@ Paste into `src/index.css` (or `styles/tokens.css`) in any new web project:
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  /* Replace spatial transforms with gentle opacity transitions so state feedback stays legible */
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    transition-duration: 120ms !important;
   }
 }
 ```

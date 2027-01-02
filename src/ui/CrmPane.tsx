@@ -1,3 +1,4 @@
+import { useRef, type KeyboardEvent } from 'react';
 import { AlertTriangle, FileSpreadsheet, FileText, Users } from 'lucide-react';
 import type { ScenarioCartridge } from '../core/types.ts';
 import { formatAudCurrency } from '../core/validation.ts';
@@ -26,9 +27,30 @@ export function CrmPane({
   revealAuditFlags,
 }: CrmPaneProps) {
   const { factFind, modellingFigures, adviserBriefAndFileNotes } = cartridge.crmTabs;
+  const tabRefs = useRef<Partial<Record<CrmTabId, HTMLButtonElement | null>>>({});
   const hasCentrelinkColumn = factFind.balanceSheet.assets.some(
     (asset) => typeof asset.centrelinkAssessable === 'number'
   );
+
+  const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, currentIndex: number) => {
+    let nextIndex: number | null = null;
+    if (event.key === 'ArrowRight') {
+      nextIndex = (currentIndex + 1) % CRM_TABS.length;
+    } else if (event.key === 'ArrowLeft') {
+      nextIndex = (currentIndex - 1 + CRM_TABS.length) % CRM_TABS.length;
+    } else if (event.key === 'Home') {
+      nextIndex = 0;
+    } else if (event.key === 'End') {
+      nextIndex = CRM_TABS.length - 1;
+    }
+
+    if (nextIndex !== null) {
+      event.preventDefault();
+      const targetTab = CRM_TABS[nextIndex];
+      onSelectTab(targetTab.id);
+      tabRefs.current[targetTab.id]?.focus();
+    }
+  };
 
   return (
     <section
@@ -49,7 +71,7 @@ export function CrmPane({
           aria-label="CRM sections"
           className="px-3 pt-1 bg-sim-canvas border-t border-sim-border flex items-end gap-1 overflow-x-auto"
         >
-          {CRM_TABS.map((tab) => {
+          {CRM_TABS.map((tab, index) => {
             const Icon = tab.icon;
             const selected = activeTab === tab.id;
             const unvisited = !visitedTabs.has(tab.id);
@@ -60,10 +82,17 @@ export function CrmPane({
             return (
               <button
                 key={tab.id}
+                ref={(el) => {
+                  tabRefs.current[tab.id] = el;
+                }}
+                id={`crm-tab-${tab.id}`}
                 type="button"
                 role="tab"
                 aria-selected={selected}
+                aria-controls={`crm-panel-${tab.id}`}
+                tabIndex={selected ? 0 : -1}
                 onClick={() => onSelectTab(tab.id)}
+                onKeyDown={(e) => handleTabKeyDown(e, index)}
                 className={`inline-flex items-center gap-1.5 px-3.5 py-2 text-xs rounded-t-md border-b-2 transition-all duration-150 cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-[-2px] ${
                   selected
                     ? 'bg-white border-sim-primary text-sim-ink font-semibold'
@@ -81,11 +110,14 @@ export function CrmPane({
                   <span className="text-[11px] text-sim-muted tabular-nums">({noteCount})</span>
                 ) : null}
                 {unvisited ? (
-                  <span
-                    title="Not yet viewed"
-                    aria-label="Not yet viewed"
-                    className="w-1.5 h-1.5 rounded-full bg-sim-accent shrink-0"
-                  />
+                  <>
+                    <span
+                      title="Not yet viewed"
+                      aria-hidden="true"
+                      className="w-1.5 h-1.5 rounded-full bg-sim-accent shrink-0"
+                    />
+                    <span className="sr-only"> (not yet viewed)</span>
+                  </>
                 ) : null}
               </button>
             );
@@ -94,7 +126,14 @@ export function CrmPane({
       </div>
 
       {/* Scrollable CRM Tab Content */}
-      <div className="flex-1 overflow-y-auto p-4 space-y-5 min-h-0">
+      <div
+        role="tabpanel"
+        id={`crm-panel-${activeTab}`}
+        aria-labelledby={`crm-tab-${activeTab}`}
+        tabIndex={0}
+        className="flex-1 overflow-y-auto p-4 min-h-0 focus-visible:outline-2 focus-visible:outline-sim-accent focus-visible:outline-offset-[-2px]"
+      >
+        <div key={activeTab} className="space-y-5 sim-panel-enter">
         {activeTab === 'factFind' ? (
           <>
             {/* Practice & Household Summary */}
@@ -591,6 +630,7 @@ export function CrmPane({
             </div>
           </>
         ) : null}
+        </div>
       </div>
     </section>
   );
